@@ -1,0 +1,70 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C03",
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingBudget": 1024
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+  "code_sha256": "81a9da20a6284417004d053c411cfd67e65dec781711b0673d7482fe76a1f5f6",
+  "prompt_sha256": "878f667d168cd90fb32efd9968797ab2e265b03d00dfa56835a5515abe935203",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C03 {\n    static final class Item {\n        final String descricao;\n        final BigDecimal preco;\n        final int quantidade;\n\n        Item(String descricao, String preco, int quantidade) {\n            if (descricao == null || descricao.isBlank() || quantidade < 1) {\n                throw new IllegalArgumentException(\"Item invalido\");\n            }\n            BigDecimal valor = new BigDecimal(preco);\n            if (valor.signum() < 0) {\n                throw new IllegalArgumentException(\"Preco negativo\");\n            }\n            this.descricao = descricao;\n            this.preco = valor;\n            this.quantidade = quantidade;\n        }\n\n        BigDecimal subtotal() {\n            return preco.multiply(BigDecimal.valueOf(quantidade));\n        }\n    }\n\n    static final class Compra {\n        private final List<Item> itens = new ArrayList<>();\n\n        void adicionar(Item item) {\n            if (item == null) {\n                throw new IllegalArgumentException(\"Item ausente\");\n            }\n            itens.add(item);\n        }\n\n        BigDecimal total() {\n            BigDecimal soma = BigDecimal.ZERO;\n            for (Item item : itens) {\n                soma = soma.add(item.subtotal());\n            }\n            return soma.setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String recibo() {\n            StringBuilder texto = new StringBuilder();\n            for (Item item : itens) {\n                texto.append(item.descricao).append(\" x \")\n                        .append(item.quantidade).append('\\n');\n            }\n            return texto.append(\"Total: \").append(total()).toString();\n        }\n    }\n\n    public static void main(String[] args) {\n        Compra compra = new Compra();\n        compra.adicionar(new Item(\"Caderno\", \"12.50\", 2));\n        compra.adicionar(new Item(\"Caneta\", \"3.00\", 3));\n        System.out.println(compra.recibo());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C03 {\n    static final class Item {\n        final String descricao;\n        final BigDecimal preco;\n        final int quantidade;\n\n        Item(String descricao, String preco, int quantidade) {\n            if (descricao == null || descricao.isBlank() || quantidade < 1) {\n                throw new IllegalArgumentException(\"Item invalido\");\n            }\n            BigDecimal valor = new BigDecimal(preco);\n            if (valor.signum() < 0) {\n                throw new IllegalArgumentException(\"Preco negativo\");\n            }\n            this.descricao = descricao;\n            this.preco = valor;\n            this.quantidade = quantidade;\n        }\n\n        BigDecimal subtotal() {\n            return preco.multiply(BigDecimal.valueOf(quantidade));\n        }\n    }\n\n    static final class Compra {\n        private final List<Item> itens = new ArrayList<>();\n\n        void adicionar(Item item) {\n            if (item == null) {\n                throw new IllegalArgumentException(\"Item ausente\");\n            }\n            itens.add(item);\n        }\n\n        BigDecimal total() {\n            BigDecimal soma = BigDecimal.ZERO;\n            for (Item item : itens) {\n                soma = soma.add(item.subtotal());\n            }\n            return soma.setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String recibo() {\n            StringBuilder texto = new StringBuilder();\n            for (Item item : itens) {\n                texto.append(item.descricao).append(\" x \")\n                        .append(item.quantidade).append('\\n');\n            }\n            return texto.append(\"Total: \").append(total()).toString();\n        }\n    }\n\n    public static void main(String[] args) {\n        Compra compra = new Compra();\n        compra.adicionar(new Item(\"Caderno\", \"12.50\", 2));\n        compra.adicionar(new Item(\"Caneta\", \"3.00\", 3));\n        System.out.println(compra.recibo());\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingBudget": 1024
+      }
+    }
+  },
+  "id": "6a2d3bcf6d5c5daa53d0f4aa010c72e9fbbed5f7c19d877ddcfad67e13b4b0df",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-11-25T03:17:28.988567+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-11-25T03:17:28.988740+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 404
+      },
+      "http_status": 404,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\",\n    \"status\": \"NOT_FOUND\"\n  }\n}\n",
+      "ended_at": "2026-11-25T03:17:29.709255+00:00",
+      "elapsed_seconds": 0.706,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "error",
+  "collector_sha256": "c154a2be94f5bb17a9e7c4dc0927f7a5f8978635030483f38a53f39e98fbf9c8",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "",
+  "returned_model": null,
+  "finish_reason": null,
+  "response_issue": null,
+  "updated_at": "2026-11-25T03:17:29.709282+00:00"
+}

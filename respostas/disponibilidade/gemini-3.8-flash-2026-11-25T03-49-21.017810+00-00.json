@@ -1,0 +1,19 @@
+{
+  "mode": "availability_check_not_scientific",
+  "date": "2026-11-25T03:49:21.017779+00:00",
+  "requested_model": "gemini-3.8-flash",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "prompt": "Responda apenas com a palavra OK. Teste de disponibilidade da API.",
+  "http_status": 503,
+  "returned_model": null,
+  "finish_reason": null,
+  "raw_response": "",
+  "raw_http_body": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+}

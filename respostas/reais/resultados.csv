@@ -1,0 +1,1390 @@
+id,mode,scenario,provider,model,returned_model,prompt,repetition,created_at,updated_at,status,parameters,attempts,finish_reason,response_issue,raw_response,errors,code_sha256,prompt_sha256,prompt_text
+0f3b108177e5a7ca96a46a03f298c941c73e9a361b4d29a32433de6d40290eea,real,C01,gemini,gemini-2.5-flash,,P2,1,2026-11-25T03:17:26.401810+00:00,2026-11-25T03:17:26.945383+00:00,error,"{""maxOutputTokens"":4096,""temperature"":0.2,""thinkingConfig"":{""thinkingBudget"":1024}}",1,,,,"[{""status"":404,""type"":""http_error""}]",421675e8c0a4e590f31a03a6859117cb21e8b5443d1b85c91f6f44c6fa60ba65,8082387ea7d33c8fd376b5af93520f86f66fa8129289d01deaadc77a186f1a7d,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Contexto de uso e manutenção:
+O caixa atende pedidos com campanhas comerciais selecionadas a cada atendimento. As regras de desconto têm o mesmo resultado esperado: determinar o total a pagar. A equipe recebe novas campanhas periodicamente e precisa testar cada regra de forma independente, preservando a emissão do comprovante.
+
+Código:
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.List;
+
+public class C01 {
+    static final class Pedido {
+        final BigDecimal subtotal;
+        final int quantidade;
+        final boolean associado;
+
+        Pedido(String subtotal, int quantidade, boolean associado) {
+            this.subtotal = new BigDecimal(subtotal);
+            if (this.subtotal.signum() < 0 || quantidade < 1) {
+                throw new IllegalArgumentException(""Pedido invalido"");
+            }
+            this.quantidade = quantidade;
+            this.associado = associado;
+        }
+    }
+
+    static final class Caixa {
+        BigDecimal calcular(Pedido pedido, String campanha) {
+            BigDecimal desconto;
+            switch (campanha) {
+                case ""PADRAO"":
+                    desconto = BigDecimal.ZERO;
+                    break;
+                case ""VOLUME"":
+                    desconto = pedido.quantidade >= 10
+                            ? pedido.subtotal.multiply(new BigDecimal(""0.12""))
+                            : BigDecimal.ZERO;
+                    break;
+                case ""ASSOCIADOS"":
+                    desconto = pedido.associado
+                            ? pedido.subtotal.multiply(new BigDecimal(""0.08""))
+                            : BigDecimal.ZERO;
+                    break;
+                case ""FIM_DE_SEMANA"":
+                    desconto = pedido.subtotal.compareTo(new BigDecimal(""200"")) >= 0
+                            ? new BigDecimal(""25"") : new BigDecimal(""5"");
+                    break;
+                default:
+                    throw new IllegalArgumentException(""Campanha desconhecida"");
+            }
+            return pedido.subtotal.subtract(desconto).max(BigDecimal.ZERO)
+                    .setScale(2, RoundingMode.HALF_UP);
+        }
+
+        String emitir(Pedido pedido, String campanha) {
+            return ""Itens: "" + pedido.quantidade + "" | Total: "" + calcular(pedido, campanha);
+        }
+    }
+
+    public static void main(String[] args) {
+        Caixa caixa = new Caixa();
+        List<Pedido> pedidos = List.of(
+                new Pedido(""240.00"", 12, false),
+                new Pedido(""80.00"", 2, true));
+        for (Pedido pedido : pedidos) {
+            System.out.println(caixa.emitir(pedido, ""VOLUME""));
+            System.out.println(caixa.emitir(pedido, ""ASSOCIADOS""));
+            System.out.println(caixa.emitir(pedido, ""FIM_DE_SEMANA""));
+        }
+    }
+}
+```
+"
+1ec5579d88f562006c79dff33fb89b65568159f5b55691fae025d001ebcb8791,real,C02,groq,openai/gpt-oss-20b,openai/gpt-oss-20b,P2,1,2026-11-25T03:17:31.764987+00:00,2026-11-25T03:17:32.781670+00:00,success,"{""max_completion_tokens"":4096,""reasoning_effort"":""low"",""temperature"":0.2}",1,stop,,"- **Oportunidade:** sim  
+- **Padrão recomendado:** Factory Method  
+- **Local:**  
+  - `Unidade.processar` (onde o `instanceof` decide qual `Registro` criar)  
+  - `UnidadeLocal` e `UnidadeExterna` (que poderiam sobrescrever um método de criação de `Registro`)  
+- **Justificativa:**  
+  O método `processar` utiliza `instanceof` para escolher entre `RegistroLocal` e `RegistroExterno`. Isso acoplou a lógica de criação ao corpo da classe base e viola o princípio da abertura/fechamento: cada vez que um novo tipo de unidade for introduzido, a classe `Unidade` teria que ser editada para adicionar outro `else if`.  
+  Aplicar o padrão **Factory Method** permitiria que cada subclasse de `Unidade` fornecesse sua própria implementação de criação de `Registro` (por exemplo, um método protegido `criarRegistro()` que retorna o objeto apropriado). Assim, a classe base permaneceria inalterada quando novos canais forem adicionados, mantendo o fluxo de validação, emissão e contabilização compartilhado e sem necessidade de edição da classe base.",[],af0f7aedc5e9d410c36446fdc466f0c42018ed2a3d24d89367be0272721720b4,9566a72fe7597b08e3092f4d333c12d9947019344022f012b3215b45082e3e3b,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Contexto de uso e manutenção:
+O processamento de protocolos é compartilhado por uma família de unidades. Cada tipo de unidade utiliza um tipo de registro com dados próprios de construção. Outras equipes acrescentam subclasses de Unidade para novos canais; o fluxo de validação, emissão e contabilização deve permanecer compartilhado, sem precisar editar a classe base a cada novo canal.
+
+Código:
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class C02 {
+    interface Registro {
+        String apresentar(String protocolo, int quantidade);
+    }
+
+    static final class RegistroLocal implements Registro {
+        private final String guiche;
+
+        RegistroLocal(String guiche) {
+            this.guiche = guiche;
+        }
+
+        public String apresentar(String protocolo, int quantidade) {
+            return ""Guiche "" + guiche + "": "" + protocolo + "" / "" + quantidade;
+        }
+    }
+
+    static final class RegistroExterno implements Registro {
+        private final String destino;
+
+        RegistroExterno(String destino) {
+            this.destino = destino;
+        }
+
+        public String apresentar(String protocolo, int quantidade) {
+            return ""Destino "" + destino + "": "" + protocolo + "" / "" + quantidade;
+        }
+    }
+
+    static abstract class Unidade {
+        private final List<String> processados = new ArrayList<>();
+
+        public final String processar(String protocolo, int quantidade) {
+            if (protocolo == null || protocolo.isBlank() || quantidade <= 0) {
+                throw new IllegalArgumentException(""Dados invalidos"");
+            }
+            if (processados.contains(protocolo)) {
+                throw new IllegalStateException(""Protocolo ja processado"");
+            }
+            Registro registro;
+            if (this instanceof UnidadeLocal) {
+                UnidadeLocal local = (UnidadeLocal) this;
+                registro = new RegistroLocal(local.guiche);
+            } else if (this instanceof UnidadeExterna) {
+                UnidadeExterna externa = (UnidadeExterna) this;
+                registro = new RegistroExterno(externa.destino);
+            } else {
+                throw new IllegalStateException(""Unidade nao suportada"");
+            }
+            String comprovante = registro.apresentar(protocolo, quantidade);
+            processados.add(protocolo);
+            return comprovante;
+        }
+
+        public final int totalProcessados() {
+            return processados.size();
+        }
+    }
+
+    static final class UnidadeLocal extends Unidade {
+        final String guiche;
+
+        UnidadeLocal(String guiche) {
+            this.guiche = guiche;
+        }
+    }
+
+    static final class UnidadeExterna extends Unidade {
+        final String destino;
+
+        UnidadeExterna(String destino) {
+            this.destino = destino;
+        }
+    }
+
+    public static void main(String[] args) {
+        List<Unidade> unidades = List.of(
+                new UnidadeLocal(""A3""), new UnidadeExterna(""Fortaleza""));
+        for (Unidade unidade : unidades) {
+            System.out.println(unidade.processar(""REQ-01"", 4));
+            System.out.println(""Processados: "" + unidade.totalProcessados());
+        }
+    }
+}
+```
+"
+2dfd0ff4c4f393461ed859e2c7a8e17b8bdbf78789e05fb2493058c1f92addb3,real,C02,gemini,gemini-2.5-flash,,P2,1,2026-11-25T03:17:52.219442+00:00,2026-11-25T03:17:52.852049+00:00,error,"{""maxOutputTokens"":4096,""temperature"":0.2,""thinkingConfig"":{""thinkingBudget"":1024}}",1,,,,"[{""status"":404,""type"":""http_error""}]",af0f7aedc5e9d410c36446fdc466f0c42018ed2a3d24d89367be0272721720b4,9566a72fe7597b08e3092f4d333c12d9947019344022f012b3215b45082e3e3b,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Contexto de uso e manutenção:
+O processamento de protocolos é compartilhado por uma família de unidades. Cada tipo de unidade utiliza um tipo de registro com dados próprios de construção. Outras equipes acrescentam subclasses de Unidade para novos canais; o fluxo de validação, emissão e contabilização deve permanecer compartilhado, sem precisar editar a classe base a cada novo canal.
+
+Código:
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class C02 {
+    interface Registro {
+        String apresentar(String protocolo, int quantidade);
+    }
+
+    static final class RegistroLocal implements Registro {
+        private final String guiche;
+
+        RegistroLocal(String guiche) {
+            this.guiche = guiche;
+        }
+
+        public String apresentar(String protocolo, int quantidade) {
+            return ""Guiche "" + guiche + "": "" + protocolo + "" / "" + quantidade;
+        }
+    }
+
+    static final class RegistroExterno implements Registro {
+        private final String destino;
+
+        RegistroExterno(String destino) {
+            this.destino = destino;
+        }
+
+        public String apresentar(String protocolo, int quantidade) {
+            return ""Destino "" + destino + "": "" + protocolo + "" / "" + quantidade;
+        }
+    }
+
+    static abstract class Unidade {
+        private final List<String> processados = new ArrayList<>();
+
+        public final String processar(String protocolo, int quantidade) {
+            if (protocolo == null || protocolo.isBlank() || quantidade <= 0) {
+                throw new IllegalArgumentException(""Dados invalidos"");
+            }
+            if (processados.contains(protocolo)) {
+                throw new IllegalStateException(""Protocolo ja processado"");
+            }
+            Registro registro;
+            if (this instanceof UnidadeLocal) {
+                UnidadeLocal local = (UnidadeLocal) this;
+                registro = new RegistroLocal(local.guiche);
+            } else if (this instanceof UnidadeExterna) {
+                UnidadeExterna externa = (UnidadeExterna) this;
+                registro = new RegistroExterno(externa.destino);
+            } else {
+                throw new IllegalStateException(""Unidade nao suportada"");
+            }
+            String comprovante = registro.apresentar(protocolo, quantidade);
+            processados.add(protocolo);
+            return comprovante;
+        }
+
+        public final int totalProcessados() {
+            return processados.size();
+        }
+    }
+
+    static final class UnidadeLocal extends Unidade {
+        final String guiche;
+
+        UnidadeLocal(String guiche) {
+            this.guiche = guiche;
+        }
+    }
+
+    static final class UnidadeExterna extends Unidade {
+        final String destino;
+
+        UnidadeExterna(String destino) {
+            this.destino = destino;
+        }
+    }
+
+    public static void main(String[] args) {
+        List<Unidade> unidades = List.of(
+                new UnidadeLocal(""A3""), new UnidadeExterna(""Fortaleza""));
+        for (Unidade unidade : unidades) {
+            System.out.println(unidade.processar(""REQ-01"", 4));
+            System.out.println(""Processados: "" + unidade.totalProcessados());
+        }
+    }
+}
+```
+"
+3ae10b0707699e3f97e8459dbc25b6bd3826c8f633d01b3baed0ee877560560b,real,C01,groq,openai/gpt-oss-20b,openai/gpt-oss-20b,P1,1,2026-11-25T03:17:37.537876+00:00,2026-11-25T03:17:38.281101+00:00,success,"{""max_completion_tokens"":4096,""reasoning_effort"":""low"",""temperature"":0.2}",1,stop,,"- **Oportunidade:** não  
+- **Padrão recomendado:** nenhum  
+- **Local:** método `Caixa.calcular` (switch sobre a campanha)  
+- **Justificativa:**  
+  O código utiliza um `switch` simples para aplicar regras de desconto distintas de acordo com a campanha. As regras são curtas, não dependem de estado complexo nem são reutilizadas em outros contextos. O custo de introduzir um padrão Strategy (ou Template Method) seria maior que o benefício, pois exigiria a criação de classes adicionais, interfaces e lógica de seleção de estratégia que não trazem ganho de legibilidade ou extensibilidade significativa no cenário atual. Portanto, não há evidência suficiente para justificar a aplicação de um novo padrão GoF.",[],421675e8c0a4e590f31a03a6859117cb21e8b5443d1b85c91f6f44c6fa60ba65,e6663707e0a35a2840982d407aba5a9f6c2b80924ca2e65152ae1e853a7074ad,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Código:
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.List;
+
+public class C01 {
+    static final class Pedido {
+        final BigDecimal subtotal;
+        final int quantidade;
+        final boolean associado;
+
+        Pedido(String subtotal, int quantidade, boolean associado) {
+            this.subtotal = new BigDecimal(subtotal);
+            if (this.subtotal.signum() < 0 || quantidade < 1) {
+                throw new IllegalArgumentException(""Pedido invalido"");
+            }
+            this.quantidade = quantidade;
+            this.associado = associado;
+        }
+    }
+
+    static final class Caixa {
+        BigDecimal calcular(Pedido pedido, String campanha) {
+            BigDecimal desconto;
+            switch (campanha) {
+                case ""PADRAO"":
+                    desconto = BigDecimal.ZERO;
+                    break;
+                case ""VOLUME"":
+                    desconto = pedido.quantidade >= 10
+                            ? pedido.subtotal.multiply(new BigDecimal(""0.12""))
+                            : BigDecimal.ZERO;
+                    break;
+                case ""ASSOCIADOS"":
+                    desconto = pedido.associado
+                            ? pedido.subtotal.multiply(new BigDecimal(""0.08""))
+                            : BigDecimal.ZERO;
+                    break;
+                case ""FIM_DE_SEMANA"":
+                    desconto = pedido.subtotal.compareTo(new BigDecimal(""200"")) >= 0
+                            ? new BigDecimal(""25"") : new BigDecimal(""5"");
+                    break;
+                default:
+                    throw new IllegalArgumentException(""Campanha desconhecida"");
+            }
+            return pedido.subtotal.subtract(desconto).max(BigDecimal.ZERO)
+                    .setScale(2, RoundingMode.HALF_UP);
+        }
+
+        String emitir(Pedido pedido, String campanha) {
+            return ""Itens: "" + pedido.quantidade + "" | Total: "" + calcular(pedido, campanha);
+        }
+    }
+
+    public static void main(String[] args) {
+        Caixa caixa = new Caixa();
+        List<Pedido> pedidos = List.of(
+                new Pedido(""240.00"", 12, false),
+                new Pedido(""80.00"", 2, true));
+        for (Pedido pedido : pedidos) {
+            System.out.println(caixa.emitir(pedido, ""VOLUME""));
+            System.out.println(caixa.emitir(pedido, ""ASSOCIADOS""));
+            System.out.println(caixa.emitir(pedido, ""FIM_DE_SEMANA""));
+        }
+    }
+}
+```
+"
+3cee4a7a2d60a35e6106ab5a6fe0aa46b9ff5d1f2664b5d64befdbfd234aac58,real,C03,groq,openai/gpt-oss-20b,openai/gpt-oss-20b,P2,1,2026-11-25T03:17:10.958446+00:00,2026-11-25T03:17:11.861978+00:00,success,"{""max_completion_tokens"":4096,""reasoning_effort"":""low"",""temperature"":0.2}",1,stop,,"- **Oportunidade:** não  
+- **Padrão recomendado:** nenhum  
+- **Local:** nenhuma classe/método  
+- **Justificativa:**  
+  O código implementa apenas a criação de itens, a soma de subtotais e a geração de um recibo textual. Cada responsabilidade está claramente separada: `Item` encapsula dados e cálculo de subtotal; `Compra` gerencia a lista de itens, calcula o total e monta o recibo. Não há duplicação de lógica, não há necessidade de criar objetos de forma flexível, nem de trocar comportamentos em tempo de execução. Nenhum dos padrões GoF (Singleton, Factory, Builder, Strategy, Observer, etc.) resolve um problema evidente ou melhora a extensibilidade ou manutenção do código atual. Portanto, não há justificativa para introduzir um novo padrão de projeto.",[],81a9da20a6284417004d053c411cfd67e65dec781711b0673d7482fe76a1f5f6,4989cc975e62c9a7d2eef026fa99a2dcf7ad6b160c14dc687b2e03bc67562d8e,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Contexto de uso e manutenção:
+O programa registra itens de uma compra, soma seus subtotais e produz um recibo textual. Cada item contém descrição, preço e quantidade. Os exemplos de entrada estão no método main.
+
+Código:
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+
+public class C03 {
+    static final class Item {
+        final String descricao;
+        final BigDecimal preco;
+        final int quantidade;
+
+        Item(String descricao, String preco, int quantidade) {
+            if (descricao == null || descricao.isBlank() || quantidade < 1) {
+                throw new IllegalArgumentException(""Item invalido"");
+            }
+            BigDecimal valor = new BigDecimal(preco);
+            if (valor.signum() < 0) {
+                throw new IllegalArgumentException(""Preco negativo"");
+            }
+            this.descricao = descricao;
+            this.preco = valor;
+            this.quantidade = quantidade;
+        }
+
+        BigDecimal subtotal() {
+            return preco.multiply(BigDecimal.valueOf(quantidade));
+        }
+    }
+
+    static final class Compra {
+        private final List<Item> itens = new ArrayList<>();
+
+        void adicionar(Item item) {
+            if (item == null) {
+                throw new IllegalArgumentException(""Item ausente"");
+            }
+            itens.add(item);
+        }
+
+        BigDecimal total() {
+            BigDecimal soma = BigDecimal.ZERO;
+            for (Item item : itens) {
+                soma = soma.add(item.subtotal());
+            }
+            return soma.setScale(2, RoundingMode.HALF_UP);
+        }
+
+        String recibo() {
+            StringBuilder texto = new StringBuilder();
+            for (Item item : itens) {
+                texto.append(item.descricao).append("" x "")
+                        .append(item.quantidade).append('\n');
+            }
+            return texto.append(""Total: "").append(total()).toString();
+        }
+    }
+
+    public static void main(String[] args) {
+        Compra compra = new Compra();
+        compra.adicionar(new Item(""Caderno"", ""12.50"", 2));
+        compra.adicionar(new Item(""Caneta"", ""3.00"", 3));
+        System.out.println(compra.recibo());
+    }
+}
+```
+"
+48f9721cbd24e21107349ae00454d210e5cac4daea47f3a9d24c8e29a4f9103e,real,C01,gemini,gemini-2.5-flash,,P1,1,2026-11-25T03:17:45.973271+00:00,2026-11-25T03:17:46.492920+00:00,error,"{""maxOutputTokens"":4096,""temperature"":0.2,""thinkingConfig"":{""thinkingBudget"":1024}}",1,,,,"[{""status"":404,""type"":""http_error""}]",421675e8c0a4e590f31a03a6859117cb21e8b5443d1b85c91f6f44c6fa60ba65,e6663707e0a35a2840982d407aba5a9f6c2b80924ca2e65152ae1e853a7074ad,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Código:
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.List;
+
+public class C01 {
+    static final class Pedido {
+        final BigDecimal subtotal;
+        final int quantidade;
+        final boolean associado;
+
+        Pedido(String subtotal, int quantidade, boolean associado) {
+            this.subtotal = new BigDecimal(subtotal);
+            if (this.subtotal.signum() < 0 || quantidade < 1) {
+                throw new IllegalArgumentException(""Pedido invalido"");
+            }
+            this.quantidade = quantidade;
+            this.associado = associado;
+        }
+    }
+
+    static final class Caixa {
+        BigDecimal calcular(Pedido pedido, String campanha) {
+            BigDecimal desconto;
+            switch (campanha) {
+                case ""PADRAO"":
+                    desconto = BigDecimal.ZERO;
+                    break;
+                case ""VOLUME"":
+                    desconto = pedido.quantidade >= 10
+                            ? pedido.subtotal.multiply(new BigDecimal(""0.12""))
+                            : BigDecimal.ZERO;
+                    break;
+                case ""ASSOCIADOS"":
+                    desconto = pedido.associado
+                            ? pedido.subtotal.multiply(new BigDecimal(""0.08""))
+                            : BigDecimal.ZERO;
+                    break;
+                case ""FIM_DE_SEMANA"":
+                    desconto = pedido.subtotal.compareTo(new BigDecimal(""200"")) >= 0
+                            ? new BigDecimal(""25"") : new BigDecimal(""5"");
+                    break;
+                default:
+                    throw new IllegalArgumentException(""Campanha desconhecida"");
+            }
+            return pedido.subtotal.subtract(desconto).max(BigDecimal.ZERO)
+                    .setScale(2, RoundingMode.HALF_UP);
+        }
+
+        String emitir(Pedido pedido, String campanha) {
+            return ""Itens: "" + pedido.quantidade + "" | Total: "" + calcular(pedido, campanha);
+        }
+    }
+
+    public static void main(String[] args) {
+        Caixa caixa = new Caixa();
+        List<Pedido> pedidos = List.of(
+                new Pedido(""240.00"", 12, false),
+                new Pedido(""80.00"", 2, true));
+        for (Pedido pedido : pedidos) {
+            System.out.println(caixa.emitir(pedido, ""VOLUME""));
+            System.out.println(caixa.emitir(pedido, ""ASSOCIADOS""));
+            System.out.println(caixa.emitir(pedido, ""FIM_DE_SEMANA""));
+        }
+    }
+}
+```
+"
+6a2d3bcf6d5c5daa53d0f4aa010c72e9fbbed5f7c19d877ddcfad67e13b4b0df,real,C03,gemini,gemini-2.5-flash,,P1,1,2026-11-25T03:17:28.988567+00:00,2026-11-25T03:17:29.709282+00:00,error,"{""maxOutputTokens"":4096,""temperature"":0.2,""thinkingConfig"":{""thinkingBudget"":1024}}",1,,,,"[{""status"":404,""type"":""http_error""}]",81a9da20a6284417004d053c411cfd67e65dec781711b0673d7482fe76a1f5f6,878f667d168cd90fb32efd9968797ab2e265b03d00dfa56835a5515abe935203,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Código:
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+
+public class C03 {
+    static final class Item {
+        final String descricao;
+        final BigDecimal preco;
+        final int quantidade;
+
+        Item(String descricao, String preco, int quantidade) {
+            if (descricao == null || descricao.isBlank() || quantidade < 1) {
+                throw new IllegalArgumentException(""Item invalido"");
+            }
+            BigDecimal valor = new BigDecimal(preco);
+            if (valor.signum() < 0) {
+                throw new IllegalArgumentException(""Preco negativo"");
+            }
+            this.descricao = descricao;
+            this.preco = valor;
+            this.quantidade = quantidade;
+        }
+
+        BigDecimal subtotal() {
+            return preco.multiply(BigDecimal.valueOf(quantidade));
+        }
+    }
+
+    static final class Compra {
+        private final List<Item> itens = new ArrayList<>();
+
+        void adicionar(Item item) {
+            if (item == null) {
+                throw new IllegalArgumentException(""Item ausente"");
+            }
+            itens.add(item);
+        }
+
+        BigDecimal total() {
+            BigDecimal soma = BigDecimal.ZERO;
+            for (Item item : itens) {
+                soma = soma.add(item.subtotal());
+            }
+            return soma.setScale(2, RoundingMode.HALF_UP);
+        }
+
+        String recibo() {
+            StringBuilder texto = new StringBuilder();
+            for (Item item : itens) {
+                texto.append(item.descricao).append("" x "")
+                        .append(item.quantidade).append('\n');
+            }
+            return texto.append(""Total: "").append(total()).toString();
+        }
+    }
+
+    public static void main(String[] args) {
+        Compra compra = new Compra();
+        compra.adicionar(new Item(""Caderno"", ""12.50"", 2));
+        compra.adicionar(new Item(""Caneta"", ""3.00"", 3));
+        System.out.println(compra.recibo());
+    }
+}
+```
+"
+7ab66c532e1c92ab9873a6a7403416b1450b5fe68aa682b2cb5af362ae0a94ec,real,C03,groq,openai/gpt-oss-20b,openai/gpt-oss-20b,P1,1,2026-11-25T03:17:48.535208+00:00,2026-11-25T03:17:49.644618+00:00,success,"{""max_completion_tokens"":4096,""reasoning_effort"":""low"",""temperature"":0.2}",1,stop,,"- **Oportunidade:** não  
+- **Padrão recomendado:** nenhum  
+- **Local:** não se aplica  
+- **Justificativa:**  
+  O código apresenta apenas duas classes simples (`Item` e `Compra`) com responsabilidades bem delimitadas: validação de dados, cálculo de subtotal, soma total e formatação de recibo. Não há duplicação de lógica, não há necessidade de flexibilidade na criação de objetos complexos, nem de troca de comportamentos em tempo de execução. Nenhum dos padrões GoF (Singleton, Factory, Builder, Strategy, Observer, etc.) resolve um problema real ou traz benefício de manutenção ou extensibilidade para esta estrutura. Portanto, a aplicação de um novo padrão não é justificável neste contexto.",[],81a9da20a6284417004d053c411cfd67e65dec781711b0673d7482fe76a1f5f6,878f667d168cd90fb32efd9968797ab2e265b03d00dfa56835a5515abe935203,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Código:
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+
+public class C03 {
+    static final class Item {
+        final String descricao;
+        final BigDecimal preco;
+        final int quantidade;
+
+        Item(String descricao, String preco, int quantidade) {
+            if (descricao == null || descricao.isBlank() || quantidade < 1) {
+                throw new IllegalArgumentException(""Item invalido"");
+            }
+            BigDecimal valor = new BigDecimal(preco);
+            if (valor.signum() < 0) {
+                throw new IllegalArgumentException(""Preco negativo"");
+            }
+            this.descricao = descricao;
+            this.preco = valor;
+            this.quantidade = quantidade;
+        }
+
+        BigDecimal subtotal() {
+            return preco.multiply(BigDecimal.valueOf(quantidade));
+        }
+    }
+
+    static final class Compra {
+        private final List<Item> itens = new ArrayList<>();
+
+        void adicionar(Item item) {
+            if (item == null) {
+                throw new IllegalArgumentException(""Item ausente"");
+            }
+            itens.add(item);
+        }
+
+        BigDecimal total() {
+            BigDecimal soma = BigDecimal.ZERO;
+            for (Item item : itens) {
+                soma = soma.add(item.subtotal());
+            }
+            return soma.setScale(2, RoundingMode.HALF_UP);
+        }
+
+        String recibo() {
+            StringBuilder texto = new StringBuilder();
+            for (Item item : itens) {
+                texto.append(item.descricao).append("" x "")
+                        .append(item.quantidade).append('\n');
+            }
+            return texto.append(""Total: "").append(total()).toString();
+        }
+    }
+
+    public static void main(String[] args) {
+        Compra compra = new Compra();
+        compra.adicionar(new Item(""Caderno"", ""12.50"", 2));
+        compra.adicionar(new Item(""Caneta"", ""3.00"", 3));
+        System.out.println(compra.recibo());
+    }
+}
+```
+"
+93d4d51cd45b0f13adfcf722832201f869a58c0b5dabef03b5e3c40d3e224425,real,C02,gemini,gemini-2.5-flash,,P1,1,2026-11-25T03:17:07.996140+00:00,2026-11-25T03:17:08.921512+00:00,error,"{""maxOutputTokens"":4096,""temperature"":0.2,""thinkingConfig"":{""thinkingBudget"":1024}}",1,,,,"[{""status"":404,""type"":""http_error""}]",af0f7aedc5e9d410c36446fdc466f0c42018ed2a3d24d89367be0272721720b4,500c9ad328f3b345a25bfff4f95423a9334366034c4a2721e001e052a9ebfdb8,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Código:
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class C02 {
+    interface Registro {
+        String apresentar(String protocolo, int quantidade);
+    }
+
+    static final class RegistroLocal implements Registro {
+        private final String guiche;
+
+        RegistroLocal(String guiche) {
+            this.guiche = guiche;
+        }
+
+        public String apresentar(String protocolo, int quantidade) {
+            return ""Guiche "" + guiche + "": "" + protocolo + "" / "" + quantidade;
+        }
+    }
+
+    static final class RegistroExterno implements Registro {
+        private final String destino;
+
+        RegistroExterno(String destino) {
+            this.destino = destino;
+        }
+
+        public String apresentar(String protocolo, int quantidade) {
+            return ""Destino "" + destino + "": "" + protocolo + "" / "" + quantidade;
+        }
+    }
+
+    static abstract class Unidade {
+        private final List<String> processados = new ArrayList<>();
+
+        public final String processar(String protocolo, int quantidade) {
+            if (protocolo == null || protocolo.isBlank() || quantidade <= 0) {
+                throw new IllegalArgumentException(""Dados invalidos"");
+            }
+            if (processados.contains(protocolo)) {
+                throw new IllegalStateException(""Protocolo ja processado"");
+            }
+            Registro registro;
+            if (this instanceof UnidadeLocal) {
+                UnidadeLocal local = (UnidadeLocal) this;
+                registro = new RegistroLocal(local.guiche);
+            } else if (this instanceof UnidadeExterna) {
+                UnidadeExterna externa = (UnidadeExterna) this;
+                registro = new RegistroExterno(externa.destino);
+            } else {
+                throw new IllegalStateException(""Unidade nao suportada"");
+            }
+            String comprovante = registro.apresentar(protocolo, quantidade);
+            processados.add(protocolo);
+            return comprovante;
+        }
+
+        public final int totalProcessados() {
+            return processados.size();
+        }
+    }
+
+    static final class UnidadeLocal extends Unidade {
+        final String guiche;
+
+        UnidadeLocal(String guiche) {
+            this.guiche = guiche;
+        }
+    }
+
+    static final class UnidadeExterna extends Unidade {
+        final String destino;
+
+        UnidadeExterna(String destino) {
+            this.destino = destino;
+        }
+    }
+
+    public static void main(String[] args) {
+        List<Unidade> unidades = List.of(
+                new UnidadeLocal(""A3""), new UnidadeExterna(""Fortaleza""));
+        for (Unidade unidade : unidades) {
+            System.out.println(unidade.processar(""REQ-01"", 4));
+            System.out.println(""Processados: "" + unidade.totalProcessados());
+        }
+    }
+}
+```
+"
+9d7e36e0776f6eaf937d3c09b8619d3f1de6843bb5d5c7ed2357aad81ec2a7a9,real,C04,groq,openai/gpt-oss-20b,openai/gpt-oss-20b,P2,1,2026-11-25T03:17:20.238706+00:00,2026-11-25T03:17:21.181787+00:00,success,"{""max_completion_tokens"":4096,""reasoning_effort"":""low"",""temperature"":0.2}",1,stop,,"- **Oportunidade:** não  
+- **Padrão recomendado:** nenhum  
+- **Local:** não se aplica  
+- **Justificativa:**  
+  O código trata apenas de um fluxo linear: validação de dados, cálculo de atraso e geração de um resumo textual. Não há duplicação de lógica, não há necessidade de trocar comportamentos em tempo de execução, nem de criar objetos flexíveis que mudem de estado. Todos os métodos são pequenos, de responsabilidade única e não dependem de extensões futuras que justifiquem a introdução de um padrão de projeto. Portanto, nenhuma das 23 soluções GoF (Singleton, Factory, Builder, Strategy, etc.) se aplica de forma justificável ao contexto atual.",[],94abefde9d993522bc923185b61e8062a3c6c597128a6bf531e862cfe56af019,9101262447a4c1925a8401a4b07d69b4e8113e5128ef40c4a64086e18bba8710,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Contexto de uso e manutenção:
+O programa recebe empréstimos já devolvidos, compara as datas previstas e efetivas e produz um resumo textual com a situação de cada devolução e o total de dias de atraso. Os exemplos de entrada estão no método main.
+
+Código:
+```java
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+
+public class C04 {
+    static final class Emprestimo {
+        final String titulo;
+        final LocalDate retirada;
+        final LocalDate devolucaoPrevista;
+        final LocalDate devolucaoReal;
+
+        Emprestimo(String titulo, LocalDate retirada,
+                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {
+            if (titulo == null || titulo.isBlank() || retirada == null
+                    || devolucaoPrevista == null || devolucaoReal == null) {
+                throw new IllegalArgumentException(""Dados ausentes"");
+            }
+            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {
+                throw new IllegalArgumentException(""Datas invalidas"");
+            }
+            this.titulo = titulo;
+            this.retirada = retirada;
+            this.devolucaoPrevista = devolucaoPrevista;
+            this.devolucaoReal = devolucaoReal;
+        }
+
+        long diasDeAtraso() {
+            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));
+        }
+
+        String situacao() {
+            if (devolucaoReal.isBefore(devolucaoPrevista)) {
+                return ""Antecipada"";
+            }
+            if (devolucaoReal.equals(devolucaoPrevista)) {
+                return ""No prazo"";
+            }
+            return ""Atrasada"";
+        }
+    }
+
+    static String resumir(List<Emprestimo> emprestimos) {
+        StringBuilder texto = new StringBuilder();
+        long totalDias = 0;
+        for (Emprestimo emprestimo : emprestimos) {
+            totalDias += emprestimo.diasDeAtraso();
+            texto.append(emprestimo.titulo).append("": "")
+                    .append(emprestimo.situacao()).append('\n');
+        }
+        return texto.append(""Dias de atraso: "").append(totalDias).toString();
+    }
+
+    public static void main(String[] args) {
+        LocalDate inicio = LocalDate.of(2026, 3, 1);
+        LocalDate limite = inicio.plusDays(7);
+        List<Emprestimo> emprestimos = List.of(
+                new Emprestimo(""Livro A"", inicio, limite, inicio.plusDays(5)),
+                new Emprestimo(""Livro B"", inicio, limite, limite),
+                new Emprestimo(""Livro C"", inicio, limite, inicio.plusDays(10)));
+        System.out.println(resumir(emprestimos));
+    }
+}
+```
+"
+a0628fc2591806499b98298befcd0a8ef0c5088ef3018333bd1400ea5ddb9835,real,C04,gemini,gemini-2.5-flash,,P1,1,2026-11-25T03:17:14.420832+00:00,2026-11-25T03:17:14.933272+00:00,error,"{""maxOutputTokens"":4096,""temperature"":0.2,""thinkingConfig"":{""thinkingBudget"":1024}}",1,,,,"[{""status"":404,""type"":""http_error""}]",94abefde9d993522bc923185b61e8062a3c6c597128a6bf531e862cfe56af019,b728b3a4f4330fb840e2ae5c4c2d8f5bd31c9d6c214d4adecfb0a41092dd9085,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Código:
+```java
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+
+public class C04 {
+    static final class Emprestimo {
+        final String titulo;
+        final LocalDate retirada;
+        final LocalDate devolucaoPrevista;
+        final LocalDate devolucaoReal;
+
+        Emprestimo(String titulo, LocalDate retirada,
+                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {
+            if (titulo == null || titulo.isBlank() || retirada == null
+                    || devolucaoPrevista == null || devolucaoReal == null) {
+                throw new IllegalArgumentException(""Dados ausentes"");
+            }
+            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {
+                throw new IllegalArgumentException(""Datas invalidas"");
+            }
+            this.titulo = titulo;
+            this.retirada = retirada;
+            this.devolucaoPrevista = devolucaoPrevista;
+            this.devolucaoReal = devolucaoReal;
+        }
+
+        long diasDeAtraso() {
+            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));
+        }
+
+        String situacao() {
+            if (devolucaoReal.isBefore(devolucaoPrevista)) {
+                return ""Antecipada"";
+            }
+            if (devolucaoReal.equals(devolucaoPrevista)) {
+                return ""No prazo"";
+            }
+            return ""Atrasada"";
+        }
+    }
+
+    static String resumir(List<Emprestimo> emprestimos) {
+        StringBuilder texto = new StringBuilder();
+        long totalDias = 0;
+        for (Emprestimo emprestimo : emprestimos) {
+            totalDias += emprestimo.diasDeAtraso();
+            texto.append(emprestimo.titulo).append("": "")
+                    .append(emprestimo.situacao()).append('\n');
+        }
+        return texto.append(""Dias de atraso: "").append(totalDias).toString();
+    }
+
+    public static void main(String[] args) {
+        LocalDate inicio = LocalDate.of(2026, 3, 1);
+        LocalDate limite = inicio.plusDays(7);
+        List<Emprestimo> emprestimos = List.of(
+                new Emprestimo(""Livro A"", inicio, limite, inicio.plusDays(5)),
+                new Emprestimo(""Livro B"", inicio, limite, limite),
+                new Emprestimo(""Livro C"", inicio, limite, inicio.plusDays(10)));
+        System.out.println(resumir(emprestimos));
+    }
+}
+```
+"
+a7cc2ceeb7df0fbcd8ef037b0b8e45a151ed019c1ebfd435a948447c423d0226,real,C02,groq,openai/gpt-oss-20b,openai/gpt-oss-20b,P1,1,2026-11-25T03:17:17.098024+00:00,2026-11-25T03:17:18.212135+00:00,success,"{""max_completion_tokens"":4096,""reasoning_effort"":""low"",""temperature"":0.2}",1,stop,,"- **Oportunidade:** sim  
+- **Padrão recomendado:** Factory Method  
+- **Local:** método `processar` da classe `Unidade` (e as subclasses `UnidadeLocal` e `UnidadeExterna`)  
+- **Justificativa:**  
+  O método `processar` utiliza `instanceof` para decidir qual implementação de `Registro` criar (`RegistroLocal` ou `RegistroExterno`). Essa verificação condicional acoplada ao tipo concreto cria um ponto de extensão difícil e viola o princípio de aberto/fechado: adicionar um novo tipo de unidade exige alterar o código de `processar`.  
+  Aplicando o padrão **Factory Method**, cada subclasse de `Unidade` poderia sobrescrever um método protegido, por exemplo `criarRegistro()`, que retornaria a instância apropriada de `Registro`. Assim, a lógica de criação fica encapsulada nas subclasses, eliminando a necessidade de `instanceof` e permitindo que novos tipos de unidade sejam adicionados sem modificar a classe base.",[],af0f7aedc5e9d410c36446fdc466f0c42018ed2a3d24d89367be0272721720b4,500c9ad328f3b345a25bfff4f95423a9334366034c4a2721e001e052a9ebfdb8,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Código:
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public class C02 {
+    interface Registro {
+        String apresentar(String protocolo, int quantidade);
+    }
+
+    static final class RegistroLocal implements Registro {
+        private final String guiche;
+
+        RegistroLocal(String guiche) {
+            this.guiche = guiche;
+        }
+
+        public String apresentar(String protocolo, int quantidade) {
+            return ""Guiche "" + guiche + "": "" + protocolo + "" / "" + quantidade;
+        }
+    }
+
+    static final class RegistroExterno implements Registro {
+        private final String destino;
+
+        RegistroExterno(String destino) {
+            this.destino = destino;
+        }
+
+        public String apresentar(String protocolo, int quantidade) {
+            return ""Destino "" + destino + "": "" + protocolo + "" / "" + quantidade;
+        }
+    }
+
+    static abstract class Unidade {
+        private final List<String> processados = new ArrayList<>();
+
+        public final String processar(String protocolo, int quantidade) {
+            if (protocolo == null || protocolo.isBlank() || quantidade <= 0) {
+                throw new IllegalArgumentException(""Dados invalidos"");
+            }
+            if (processados.contains(protocolo)) {
+                throw new IllegalStateException(""Protocolo ja processado"");
+            }
+            Registro registro;
+            if (this instanceof UnidadeLocal) {
+                UnidadeLocal local = (UnidadeLocal) this;
+                registro = new RegistroLocal(local.guiche);
+            } else if (this instanceof UnidadeExterna) {
+                UnidadeExterna externa = (UnidadeExterna) this;
+                registro = new RegistroExterno(externa.destino);
+            } else {
+                throw new IllegalStateException(""Unidade nao suportada"");
+            }
+            String comprovante = registro.apresentar(protocolo, quantidade);
+            processados.add(protocolo);
+            return comprovante;
+        }
+
+        public final int totalProcessados() {
+            return processados.size();
+        }
+    }
+
+    static final class UnidadeLocal extends Unidade {
+        final String guiche;
+
+        UnidadeLocal(String guiche) {
+            this.guiche = guiche;
+        }
+    }
+
+    static final class UnidadeExterna extends Unidade {
+        final String destino;
+
+        UnidadeExterna(String destino) {
+            this.destino = destino;
+        }
+    }
+
+    public static void main(String[] args) {
+        List<Unidade> unidades = List.of(
+                new UnidadeLocal(""A3""), new UnidadeExterna(""Fortaleza""));
+        for (Unidade unidade : unidades) {
+            System.out.println(unidade.processar(""REQ-01"", 4));
+            System.out.println(""Processados: "" + unidade.totalProcessados());
+        }
+    }
+}
+```
+"
+b08ec39447cc29b1c7c2529dccf3cf76ff4794a526b840ee0bfa9f7e9375c72f,real,C03,gemini,gemini-2.5-flash,,P2,1,2026-11-25T03:17:34.813243+00:00,2026-11-25T03:17:35.516856+00:00,error,"{""maxOutputTokens"":4096,""temperature"":0.2,""thinkingConfig"":{""thinkingBudget"":1024}}",1,,,,"[{""status"":404,""type"":""http_error""}]",81a9da20a6284417004d053c411cfd67e65dec781711b0673d7482fe76a1f5f6,4989cc975e62c9a7d2eef026fa99a2dcf7ad6b160c14dc687b2e03bc67562d8e,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Contexto de uso e manutenção:
+O programa registra itens de uma compra, soma seus subtotais e produz um recibo textual. Cada item contém descrição, preço e quantidade. Os exemplos de entrada estão no método main.
+
+Código:
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+
+public class C03 {
+    static final class Item {
+        final String descricao;
+        final BigDecimal preco;
+        final int quantidade;
+
+        Item(String descricao, String preco, int quantidade) {
+            if (descricao == null || descricao.isBlank() || quantidade < 1) {
+                throw new IllegalArgumentException(""Item invalido"");
+            }
+            BigDecimal valor = new BigDecimal(preco);
+            if (valor.signum() < 0) {
+                throw new IllegalArgumentException(""Preco negativo"");
+            }
+            this.descricao = descricao;
+            this.preco = valor;
+            this.quantidade = quantidade;
+        }
+
+        BigDecimal subtotal() {
+            return preco.multiply(BigDecimal.valueOf(quantidade));
+        }
+    }
+
+    static final class Compra {
+        private final List<Item> itens = new ArrayList<>();
+
+        void adicionar(Item item) {
+            if (item == null) {
+                throw new IllegalArgumentException(""Item ausente"");
+            }
+            itens.add(item);
+        }
+
+        BigDecimal total() {
+            BigDecimal soma = BigDecimal.ZERO;
+            for (Item item : itens) {
+                soma = soma.add(item.subtotal());
+            }
+            return soma.setScale(2, RoundingMode.HALF_UP);
+        }
+
+        String recibo() {
+            StringBuilder texto = new StringBuilder();
+            for (Item item : itens) {
+                texto.append(item.descricao).append("" x "")
+                        .append(item.quantidade).append('\n');
+            }
+            return texto.append(""Total: "").append(total()).toString();
+        }
+    }
+
+    public static void main(String[] args) {
+        Compra compra = new Compra();
+        compra.adicionar(new Item(""Caderno"", ""12.50"", 2));
+        compra.adicionar(new Item(""Caneta"", ""3.00"", 3));
+        System.out.println(compra.recibo());
+    }
+}
+```
+"
+c98f8ae7e7138abf2604d59b24109dc8e6d56d6370aa3c794e76d275c4367fbd,real,C01,groq,openai/gpt-oss-20b,openai/gpt-oss-20b,P2,1,2026-11-25T03:17:23.221247+00:00,2026-11-25T03:17:24.384118+00:00,success,"{""max_completion_tokens"":4096,""reasoning_effort"":""low"",""temperature"":0.2}",1,stop,,"- **Oportunidade:** sim  
+- **Padrão recomendado:** Strategy  
+- **Local:** método `Caixa.calcular(Pedido pedido, String campanha)` (e o método `emitir` que delega a ele)  
+- **Justificativa:**  
+  O cálculo de desconto depende de uma campanha que é identificada por um `String` e tratada por um `switch`. Quando a equipe adiciona novas campanhas, o código precisa ser modificado, o que aumenta o risco de regressões e dificulta os testes unitários isolados de cada regra.  
+  O padrão Strategy permite encapsular cada regra de desconto em uma classe concreta que implementa uma interface comum (por exemplo, `DescontoStrategy`). O `Caixa` então recebe uma estratégia (pode ser escolhida em tempo de execução ou por um registrador de campanhas) e delega a ela a lógica de cálculo. Isso elimina o `switch`, facilita a introdução de novas campanhas sem alterar o código existente, e permite testar cada estratégia de forma independente, atendendo ao requisito de manter a emissão do comprovante separada da lógica de desconto.",[],421675e8c0a4e590f31a03a6859117cb21e8b5443d1b85c91f6f44c6fa60ba65,8082387ea7d33c8fd376b5af93520f86f66fa8129289d01deaadc77a186f1a7d,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Contexto de uso e manutenção:
+O caixa atende pedidos com campanhas comerciais selecionadas a cada atendimento. As regras de desconto têm o mesmo resultado esperado: determinar o total a pagar. A equipe recebe novas campanhas periodicamente e precisa testar cada regra de forma independente, preservando a emissão do comprovante.
+
+Código:
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.List;
+
+public class C01 {
+    static final class Pedido {
+        final BigDecimal subtotal;
+        final int quantidade;
+        final boolean associado;
+
+        Pedido(String subtotal, int quantidade, boolean associado) {
+            this.subtotal = new BigDecimal(subtotal);
+            if (this.subtotal.signum() < 0 || quantidade < 1) {
+                throw new IllegalArgumentException(""Pedido invalido"");
+            }
+            this.quantidade = quantidade;
+            this.associado = associado;
+        }
+    }
+
+    static final class Caixa {
+        BigDecimal calcular(Pedido pedido, String campanha) {
+            BigDecimal desconto;
+            switch (campanha) {
+                case ""PADRAO"":
+                    desconto = BigDecimal.ZERO;
+                    break;
+                case ""VOLUME"":
+                    desconto = pedido.quantidade >= 10
+                            ? pedido.subtotal.multiply(new BigDecimal(""0.12""))
+                            : BigDecimal.ZERO;
+                    break;
+                case ""ASSOCIADOS"":
+                    desconto = pedido.associado
+                            ? pedido.subtotal.multiply(new BigDecimal(""0.08""))
+                            : BigDecimal.ZERO;
+                    break;
+                case ""FIM_DE_SEMANA"":
+                    desconto = pedido.subtotal.compareTo(new BigDecimal(""200"")) >= 0
+                            ? new BigDecimal(""25"") : new BigDecimal(""5"");
+                    break;
+                default:
+                    throw new IllegalArgumentException(""Campanha desconhecida"");
+            }
+            return pedido.subtotal.subtract(desconto).max(BigDecimal.ZERO)
+                    .setScale(2, RoundingMode.HALF_UP);
+        }
+
+        String emitir(Pedido pedido, String campanha) {
+            return ""Itens: "" + pedido.quantidade + "" | Total: "" + calcular(pedido, campanha);
+        }
+    }
+
+    public static void main(String[] args) {
+        Caixa caixa = new Caixa();
+        List<Pedido> pedidos = List.of(
+                new Pedido(""240.00"", 12, false),
+                new Pedido(""80.00"", 2, true));
+        for (Pedido pedido : pedidos) {
+            System.out.println(caixa.emitir(pedido, ""VOLUME""));
+            System.out.println(caixa.emitir(pedido, ""ASSOCIADOS""));
+            System.out.println(caixa.emitir(pedido, ""FIM_DE_SEMANA""));
+        }
+    }
+}
+```
+"
+ddf30abd8076a2b44ed710c64d66092a98cf68ea99a935399b0550728e6944ca,real,C04,gemini,gemini-2.5-flash,,P2,1,2026-11-25T03:17:43.177885+00:00,2026-11-25T03:17:43.936443+00:00,error,"{""maxOutputTokens"":4096,""temperature"":0.2,""thinkingConfig"":{""thinkingBudget"":1024}}",1,,,,"[{""status"":404,""type"":""http_error""}]",94abefde9d993522bc923185b61e8062a3c6c597128a6bf531e862cfe56af019,9101262447a4c1925a8401a4b07d69b4e8113e5128ef40c4a64086e18bba8710,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Contexto de uso e manutenção:
+O programa recebe empréstimos já devolvidos, compara as datas previstas e efetivas e produz um resumo textual com a situação de cada devolução e o total de dias de atraso. Os exemplos de entrada estão no método main.
+
+Código:
+```java
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+
+public class C04 {
+    static final class Emprestimo {
+        final String titulo;
+        final LocalDate retirada;
+        final LocalDate devolucaoPrevista;
+        final LocalDate devolucaoReal;
+
+        Emprestimo(String titulo, LocalDate retirada,
+                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {
+            if (titulo == null || titulo.isBlank() || retirada == null
+                    || devolucaoPrevista == null || devolucaoReal == null) {
+                throw new IllegalArgumentException(""Dados ausentes"");
+            }
+            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {
+                throw new IllegalArgumentException(""Datas invalidas"");
+            }
+            this.titulo = titulo;
+            this.retirada = retirada;
+            this.devolucaoPrevista = devolucaoPrevista;
+            this.devolucaoReal = devolucaoReal;
+        }
+
+        long diasDeAtraso() {
+            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));
+        }
+
+        String situacao() {
+            if (devolucaoReal.isBefore(devolucaoPrevista)) {
+                return ""Antecipada"";
+            }
+            if (devolucaoReal.equals(devolucaoPrevista)) {
+                return ""No prazo"";
+            }
+            return ""Atrasada"";
+        }
+    }
+
+    static String resumir(List<Emprestimo> emprestimos) {
+        StringBuilder texto = new StringBuilder();
+        long totalDias = 0;
+        for (Emprestimo emprestimo : emprestimos) {
+            totalDias += emprestimo.diasDeAtraso();
+            texto.append(emprestimo.titulo).append("": "")
+                    .append(emprestimo.situacao()).append('\n');
+        }
+        return texto.append(""Dias de atraso: "").append(totalDias).toString();
+    }
+
+    public static void main(String[] args) {
+        LocalDate inicio = LocalDate.of(2026, 3, 1);
+        LocalDate limite = inicio.plusDays(7);
+        List<Emprestimo> emprestimos = List.of(
+                new Emprestimo(""Livro A"", inicio, limite, inicio.plusDays(5)),
+                new Emprestimo(""Livro B"", inicio, limite, limite),
+                new Emprestimo(""Livro C"", inicio, limite, inicio.plusDays(10)));
+        System.out.println(resumir(emprestimos));
+    }
+}
+```
+"
+eca17988e5bdb5e227ca5e5ee42d85bd95ee504030f4f2c236cc4f4e80bba88d,real,C04,groq,openai/gpt-oss-20b,openai/gpt-oss-20b,P1,1,2026-11-25T03:17:40.311506+00:00,2026-11-25T03:17:41.145084+00:00,success,"{""max_completion_tokens"":4096,""reasoning_effort"":""low"",""temperature"":0.2}",1,stop,,"- **Oportunidade:** não  
+- **Padrão recomendado:** nenhum  
+- **Local:** não se aplica  
+- **Justificativa:**  
+  O código apresenta apenas uma entidade (`Emprestimo`) com lógica de negócio encapsulada em métodos simples (`diasDeAtraso`, `situacao`) e uma função utilitária (`resumir`) que itera sobre uma lista para gerar um relatório.  
+  Não há evidências de:
+
+  1. **Código duplicado** que poderia ser abstraído por um padrão como Strategy ou Template Method.  
+  2. **Objetos que mudam de comportamento** em tempo de execução, que justificariam o uso de State ou Visitor.  
+  3. **Objetos que precisam ser criados de forma flexível** (Factory, Abstract Factory).  
+  4. **Dependências de objetos que poderiam ser injetadas** (Dependency Injection).  
+
+  A lógica é direta, a estrutura de dados é simples e não há necessidade de introduzir complexidade adicional. Portanto, aplicar qualquer padrão GoF seria desnecessário e poderia tornar o código mais verboso sem ganho de clareza ou extensibilidade.",[],94abefde9d993522bc923185b61e8062a3c6c597128a6bf531e862cfe56af019,b728b3a4f4330fb840e2ae5c4c2d8f5bd31c9d6c214d4adecfb0a41092dd9085,"Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Código:
+```java
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+
+public class C04 {
+    static final class Emprestimo {
+        final String titulo;
+        final LocalDate retirada;
+        final LocalDate devolucaoPrevista;
+        final LocalDate devolucaoReal;
+
+        Emprestimo(String titulo, LocalDate retirada,
+                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {
+            if (titulo == null || titulo.isBlank() || retirada == null
+                    || devolucaoPrevista == null || devolucaoReal == null) {
+                throw new IllegalArgumentException(""Dados ausentes"");
+            }
+            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {
+                throw new IllegalArgumentException(""Datas invalidas"");
+            }
+            this.titulo = titulo;
+            this.retirada = retirada;
+            this.devolucaoPrevista = devolucaoPrevista;
+            this.devolucaoReal = devolucaoReal;
+        }
+
+        long diasDeAtraso() {
+            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));
+        }
+
+        String situacao() {
+            if (devolucaoReal.isBefore(devolucaoPrevista)) {
+                return ""Antecipada"";
+            }
+            if (devolucaoReal.equals(devolucaoPrevista)) {
+                return ""No prazo"";
+            }
+            return ""Atrasada"";
+        }
+    }
+
+    static String resumir(List<Emprestimo> emprestimos) {
+        StringBuilder texto = new StringBuilder();
+        long totalDias = 0;
+        for (Emprestimo emprestimo : emprestimos) {
+            totalDias += emprestimo.diasDeAtraso();
+            texto.append(emprestimo.titulo).append("": "")
+                    .append(emprestimo.situacao()).append('\n');
+        }
+        return texto.append(""Dias de atraso: "").append(totalDias).toString();
+    }
+
+    public static void main(String[] args) {
+        LocalDate inicio = LocalDate.of(2026, 3, 1);
+        LocalDate limite = inicio.plusDays(7);
+        List<Emprestimo> emprestimos = List.of(
+                new Emprestimo(""Livro A"", inicio, limite, inicio.plusDays(5)),
+                new Emprestimo(""Livro B"", inicio, limite, limite),
+                new Emprestimo(""Livro C"", inicio, limite, inicio.plusDays(10)));
+        System.out.println(resumir(emprestimos));
+    }
+}
+```
+"

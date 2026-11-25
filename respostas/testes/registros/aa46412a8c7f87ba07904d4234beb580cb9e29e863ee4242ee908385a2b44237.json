@@ -1,0 +1,67 @@
+{
+  "protocol": "piloto-1",
+  "mode": "test_infrastructure",
+  "scenario": "C01",
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "prompt": "P1",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingBudget": 1024
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+  "code_sha256": "421675e8c0a4e590f31a03a6859117cb21e8b5443d1b85c91f6f44c6fa60ba65",
+  "prompt_sha256": "e6663707e0a35a2840982d407aba5a9f6c2b80924ca2e65152ae1e853a7074ad",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\npublic class C01 {\n    static final class Pedido {\n        final BigDecimal subtotal;\n        final int quantidade;\n        final boolean associado;\n\n        Pedido(String subtotal, int quantidade, boolean associado) {\n            this.subtotal = new BigDecimal(subtotal);\n            if (this.subtotal.signum() < 0 || quantidade < 1) {\n                throw new IllegalArgumentException(\"Pedido invalido\");\n            }\n            this.quantidade = quantidade;\n            this.associado = associado;\n        }\n    }\n\n    static final class Caixa {\n        BigDecimal calcular(Pedido pedido, String campanha) {\n            BigDecimal desconto;\n            switch (campanha) {\n                case \"PADRAO\":\n                    desconto = BigDecimal.ZERO;\n                    break;\n                case \"VOLUME\":\n                    desconto = pedido.quantidade >= 10\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.12\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"ASSOCIADOS\":\n                    desconto = pedido.associado\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.08\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"FIM_DE_SEMANA\":\n                    desconto = pedido.subtotal.compareTo(new BigDecimal(\"200\")) >= 0\n                            ? new BigDecimal(\"25\") : new BigDecimal(\"5\");\n                    break;\n                default:\n                    throw new IllegalArgumentException(\"Campanha desconhecida\");\n            }\n            return pedido.subtotal.subtract(desconto).max(BigDecimal.ZERO)\n                    .setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String emitir(Pedido pedido, String campanha) {\n            return \"Itens: \" + pedido.quantidade + \" | Total: \" + calcular(pedido, campanha);\n        }\n    }\n\n    public static void main(String[] args) {\n        Caixa caixa = new Caixa();\n        List<Pedido> pedidos = List.of(\n                new Pedido(\"240.00\", 12, false),\n                new Pedido(\"80.00\", 2, true));\n        for (Pedido pedido : pedidos) {\n            System.out.println(caixa.emitir(pedido, \"VOLUME\"));\n            System.out.println(caixa.emitir(pedido, \"ASSOCIADOS\"));\n            System.out.println(caixa.emitir(pedido, \"FIM_DE_SEMANA\"));\n        }\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\npublic class C01 {\n    static final class Pedido {\n        final BigDecimal subtotal;\n        final int quantidade;\n        final boolean associado;\n\n        Pedido(String subtotal, int quantidade, boolean associado) {\n            this.subtotal = new BigDecimal(subtotal);\n            if (this.subtotal.signum() < 0 || quantidade < 1) {\n                throw new IllegalArgumentException(\"Pedido invalido\");\n            }\n            this.quantidade = quantidade;\n            this.associado = associado;\n        }\n    }\n\n    static final class Caixa {\n        BigDecimal calcular(Pedido pedido, String campanha) {\n            BigDecimal desconto;\n            switch (campanha) {\n                case \"PADRAO\":\n                    desconto = BigDecimal.ZERO;\n                    break;\n                case \"VOLUME\":\n                    desconto = pedido.quantidade >= 10\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.12\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"ASSOCIADOS\":\n                    desconto = pedido.associado\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.08\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"FIM_DE_SEMANA\":\n                    desconto = pedido.subtotal.compareTo(new BigDecimal(\"200\")) >= 0\n                            ? new BigDecimal(\"25\") : new BigDecimal(\"5\");\n                    break;\n                default:\n                    throw new IllegalArgumentException(\"Campanha desconhecida\");\n            }\n            return pedido.subtotal.subtract(desconto).max(BigDecimal.ZERO)\n                    .setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String emitir(Pedido pedido, String campanha) {\n            return \"Itens: \" + pedido.quantidade + \" | Total: \" + calcular(pedido, campanha);\n        }\n    }\n\n    public static void main(String[] args) {\n        Caixa caixa = new Caixa();\n        List<Pedido> pedidos = List.of(\n                new Pedido(\"240.00\", 12, false),\n                new Pedido(\"80.00\", 2, true));\n        for (Pedido pedido : pedidos) {\n            System.out.println(caixa.emitir(pedido, \"VOLUME\"));\n            System.out.println(caixa.emitir(pedido, \"ASSOCIADOS\"));\n            System.out.println(caixa.emitir(pedido, \"FIM_DE_SEMANA\"));\n        }\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingBudget": 1024
+      }
+    }
+  },
+  "id": "aa46412a8c7f87ba07904d4234beb580cb9e29e863ee4242ee908385a2b44237",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-11-25T03:04:53.236327+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-11-25T03:04:53.236493+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"[TESTE DE INFRAESTRUTURA — RESPOSTA SIMULADA; SEM CLASSIFICAÇÃO CIENTÍFICA]\"}]},\"finishReason\":\"STOP\"}],\"modelVersion\":\"SIMULADO/gemini-2.5-flash\"}",
+      "ended_at": "2026-11-25T03:04:53.239172+00:00",
+      "elapsed_seconds": 0.0,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "9a46e8968f755f7af9dd136f3af960444d02db1083b34c30ece19e8ace216610",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "[TESTE DE INFRAESTRUTURA — RESPOSTA SIMULADA; SEM CLASSIFICAÇÃO CIENTÍFICA]",
+  "returned_model": "SIMULADO/gemini-2.5-flash",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-11-25T03:04:53.239192+00:00"
+}

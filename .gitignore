@@ -1,0 +1,10 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+*.class
+build/
+respostas/*/.coleta.lock
+respostas/*/.tmp-*
+analise/.tmp-*

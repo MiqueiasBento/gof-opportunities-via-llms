@@ -1,0 +1,6 @@
+{
+  "C01": "O caixa atende pedidos com campanhas comerciais selecionadas a cada atendimento. As regras de desconto têm o mesmo resultado esperado: determinar o total a pagar. A equipe recebe novas campanhas periodicamente e precisa testar cada regra de forma independente, preservando a emissão do comprovante.",
+  "C02": "O processamento de protocolos é compartilhado por uma família de unidades. Cada tipo de unidade utiliza um tipo de registro com dados próprios de construção. Outras equipes acrescentam subclasses de Unidade para novos canais; o fluxo de validação, emissão e contabilização deve permanecer compartilhado, sem precisar editar a classe base a cada novo canal.",
+  "C03": "O programa registra itens de uma compra, soma seus subtotais e produz um recibo textual. Cada item contém descrição, preço e quantidade. Os exemplos de entrada estão no método main.",
+  "C04": "O programa recebe empréstimos já devolvidos, compara as datas previstas e efetivas e produz um resumo textual com a situação de cada devolução e o total de dias de atraso. Os exemplos de entrada estão no método main."
+}

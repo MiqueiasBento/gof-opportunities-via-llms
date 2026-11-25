@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "test_infrastructure",
+  "scenario": "C03",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "81a9da20a6284417004d053c411cfd67e65dec781711b0673d7482fe76a1f5f6",
+  "prompt_sha256": "878f667d168cd90fb32efd9968797ab2e265b03d00dfa56835a5515abe935203",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C03 {\n    static final class Item {\n        final String descricao;\n        final BigDecimal preco;\n        final int quantidade;\n\n        Item(String descricao, String preco, int quantidade) {\n            if (descricao == null || descricao.isBlank() || quantidade < 1) {\n                throw new IllegalArgumentException(\"Item invalido\");\n            }\n            BigDecimal valor = new BigDecimal(preco);\n            if (valor.signum() < 0) {\n                throw new IllegalArgumentException(\"Preco negativo\");\n            }\n            this.descricao = descricao;\n            this.preco = valor;\n            this.quantidade = quantidade;\n        }\n\n        BigDecimal subtotal() {\n            return preco.multiply(BigDecimal.valueOf(quantidade));\n        }\n    }\n\n    static final class Compra {\n        private final List<Item> itens = new ArrayList<>();\n\n        void adicionar(Item item) {\n            if (item == null) {\n                throw new IllegalArgumentException(\"Item ausente\");\n            }\n            itens.add(item);\n        }\n\n        BigDecimal total() {\n            BigDecimal soma = BigDecimal.ZERO;\n            for (Item item : itens) {\n                soma = soma.add(item.subtotal());\n            }\n            return soma.setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String recibo() {\n            StringBuilder texto = new StringBuilder();\n            for (Item item : itens) {\n                texto.append(item.descricao).append(\" x \")\n                        .append(item.quantidade).append('\\n');\n            }\n            return texto.append(\"Total: \").append(total()).toString();\n        }\n    }\n\n    public static void main(String[] args) {\n        Compra compra = new Compra();\n        compra.adicionar(new Item(\"Caderno\", \"12.50\", 2));\n        compra.adicionar(new Item(\"Caneta\", \"3.00\", 3));\n        System.out.println(compra.recibo());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C03 {\n    static final class Item {\n        final String descricao;\n        final BigDecimal preco;\n        final int quantidade;\n\n        Item(String descricao, String preco, int quantidade) {\n            if (descricao == null || descricao.isBlank() || quantidade < 1) {\n                throw new IllegalArgumentException(\"Item invalido\");\n            }\n            BigDecimal valor = new BigDecimal(preco);\n            if (valor.signum() < 0) {\n                throw new IllegalArgumentException(\"Preco negativo\");\n            }\n            this.descricao = descricao;\n            this.preco = valor;\n            this.quantidade = quantidade;\n        }\n\n        BigDecimal subtotal() {\n            return preco.multiply(BigDecimal.valueOf(quantidade));\n        }\n    }\n\n    static final class Compra {\n        private final List<Item> itens = new ArrayList<>();\n\n        void adicionar(Item item) {\n            if (item == null) {\n                throw new IllegalArgumentException(\"Item ausente\");\n            }\n            itens.add(item);\n        }\n\n        BigDecimal total() {\n            BigDecimal soma = BigDecimal.ZERO;\n            for (Item item : itens) {\n                soma = soma.add(item.subtotal());\n            }\n            return soma.setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String recibo() {\n            StringBuilder texto = new StringBuilder();\n            for (Item item : itens) {\n                texto.append(item.descricao).append(\" x \")\n                        .append(item.quantidade).append('\\n');\n            }\n            return texto.append(\"Total: \").append(total()).toString();\n        }\n    }\n\n    public static void main(String[] args) {\n        Compra compra = new Compra();\n        compra.adicionar(new Item(\"Caderno\", \"12.50\", 2));\n        compra.adicionar(new Item(\"Caneta\", \"3.00\", 3));\n        System.out.println(compra.recibo());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "a5f233271fc35b028c76088cfefd206ff5a7935d84949365e8b142148a1c146b",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-11-25T03:04:53.318951+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-11-25T03:04:53.319086+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"choices\":[{\"finish_reason\":\"stop\",\"message\":{\"content\":\"[TESTE DE INFRAESTRUTURA — RESPOSTA SIMULADA; SEM CLASSIFICAÇÃO CIENTÍFICA]\"}}],\"model\":\"SIMULADO/openai/gpt-oss-20b\"}",
+      "ended_at": "2026-11-25T03:04:53.321654+00:00",
+      "elapsed_seconds": 0.0,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "9a46e8968f755f7af9dd136f3af960444d02db1083b34c30ece19e8ace216610",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "[TESTE DE INFRAESTRUTURA — RESPOSTA SIMULADA; SEM CLASSIFICAÇÃO CIENTÍFICA]",
+  "returned_model": "SIMULADO/openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-11-25T03:04:53.321672+00:00"
+}

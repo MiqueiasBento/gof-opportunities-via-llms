@@ -1,0 +1,70 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C04",
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingBudget": 1024
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+  "code_sha256": "94abefde9d993522bc923185b61e8062a3c6c597128a6bf531e862cfe56af019",
+  "prompt_sha256": "b728b3a4f4330fb840e2ae5c4c2d8f5bd31c9d6c214d4adecfb0a41092dd9085",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C04 {\n    static final class Emprestimo {\n        final String titulo;\n        final LocalDate retirada;\n        final LocalDate devolucaoPrevista;\n        final LocalDate devolucaoReal;\n\n        Emprestimo(String titulo, LocalDate retirada,\n                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {\n            if (titulo == null || titulo.isBlank() || retirada == null\n                    || devolucaoPrevista == null || devolucaoReal == null) {\n                throw new IllegalArgumentException(\"Dados ausentes\");\n            }\n            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {\n                throw new IllegalArgumentException(\"Datas invalidas\");\n            }\n            this.titulo = titulo;\n            this.retirada = retirada;\n            this.devolucaoPrevista = devolucaoPrevista;\n            this.devolucaoReal = devolucaoReal;\n        }\n\n        long diasDeAtraso() {\n            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));\n        }\n\n        String situacao() {\n            if (devolucaoReal.isBefore(devolucaoPrevista)) {\n                return \"Antecipada\";\n            }\n            if (devolucaoReal.equals(devolucaoPrevista)) {\n                return \"No prazo\";\n            }\n            return \"Atrasada\";\n        }\n    }\n\n    static String resumir(List<Emprestimo> emprestimos) {\n        StringBuilder texto = new StringBuilder();\n        long totalDias = 0;\n        for (Emprestimo emprestimo : emprestimos) {\n            totalDias += emprestimo.diasDeAtraso();\n            texto.append(emprestimo.titulo).append(\": \")\n                    .append(emprestimo.situacao()).append('\\n');\n        }\n        return texto.append(\"Dias de atraso: \").append(totalDias).toString();\n    }\n\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 3, 1);\n        LocalDate limite = inicio.plusDays(7);\n        List<Emprestimo> emprestimos = List.of(\n                new Emprestimo(\"Livro A\", inicio, limite, inicio.plusDays(5)),\n                new Emprestimo(\"Livro B\", inicio, limite, limite),\n                new Emprestimo(\"Livro C\", inicio, limite, inicio.plusDays(10)));\n        System.out.println(resumir(emprestimos));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C04 {\n    static final class Emprestimo {\n        final String titulo;\n        final LocalDate retirada;\n        final LocalDate devolucaoPrevista;\n        final LocalDate devolucaoReal;\n\n        Emprestimo(String titulo, LocalDate retirada,\n                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {\n            if (titulo == null || titulo.isBlank() || retirada == null\n                    || devolucaoPrevista == null || devolucaoReal == null) {\n                throw new IllegalArgumentException(\"Dados ausentes\");\n            }\n            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {\n                throw new IllegalArgumentException(\"Datas invalidas\");\n            }\n            this.titulo = titulo;\n            this.retirada = retirada;\n            this.devolucaoPrevista = devolucaoPrevista;\n            this.devolucaoReal = devolucaoReal;\n        }\n\n        long diasDeAtraso() {\n            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));\n        }\n\n        String situacao() {\n            if (devolucaoReal.isBefore(devolucaoPrevista)) {\n                return \"Antecipada\";\n            }\n            if (devolucaoReal.equals(devolucaoPrevista)) {\n                return \"No prazo\";\n            }\n            return \"Atrasada\";\n        }\n    }\n\n    static String resumir(List<Emprestimo> emprestimos) {\n        StringBuilder texto = new StringBuilder();\n        long totalDias = 0;\n        for (Emprestimo emprestimo : emprestimos) {\n            totalDias += emprestimo.diasDeAtraso();\n            texto.append(emprestimo.titulo).append(\": \")\n                    .append(emprestimo.situacao()).append('\\n');\n        }\n        return texto.append(\"Dias de atraso: \").append(totalDias).toString();\n    }\n\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 3, 1);\n        LocalDate limite = inicio.plusDays(7);\n        List<Emprestimo> emprestimos = List.of(\n                new Emprestimo(\"Livro A\", inicio, limite, inicio.plusDays(5)),\n                new Emprestimo(\"Livro B\", inicio, limite, limite),\n                new Emprestimo(\"Livro C\", inicio, limite, inicio.plusDays(10)));\n        System.out.println(resumir(emprestimos));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingBudget": 1024
+      }
+    }
+  },
+  "id": "a0628fc2591806499b98298befcd0a8ef0c5088ef3018333bd1400ea5ddb9835",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-11-25T03:17:14.420832+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-11-25T03:17:14.420962+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 404
+      },
+      "http_status": 404,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).\",\n    \"status\": \"NOT_FOUND\"\n  }\n}\n",
+      "ended_at": "2026-11-25T03:17:14.933246+00:00",
+      "elapsed_seconds": 0.509,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "error",
+  "collector_sha256": "c154a2be94f5bb17a9e7c4dc0927f7a5f8978635030483f38a53f39e98fbf9c8",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "",
+  "returned_model": null,
+  "finish_reason": null,
+  "response_issue": null,
+  "updated_at": "2026-11-25T03:17:14.933272+00:00"
+}

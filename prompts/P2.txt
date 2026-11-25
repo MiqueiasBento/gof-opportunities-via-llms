@@ -1,0 +1,16 @@
+Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.
+Considere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.
+Indique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.
+Responda em português com os campos:
+- Oportunidade: sim, não ou inconclusivo.
+- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.
+- Local: classes e métodos pertinentes, ou não se aplica.
+- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.
+
+Contexto de uso e manutenção:
+{contexto}
+
+Código:
+```java
+{codigo}
+```

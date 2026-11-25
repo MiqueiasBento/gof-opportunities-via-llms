@@ -1,0 +1,67 @@
+{
+  "protocol": "piloto-1",
+  "mode": "test_infrastructure",
+  "scenario": "C03",
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "prompt": "P2",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingBudget": 1024
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+  "code_sha256": "81a9da20a6284417004d053c411cfd67e65dec781711b0673d7482fe76a1f5f6",
+  "prompt_sha256": "4989cc975e62c9a7d2eef026fa99a2dcf7ad6b160c14dc687b2e03bc67562d8e",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa registra itens de uma compra, soma seus subtotais e produz um recibo textual. Cada item contém descrição, preço e quantidade. Os exemplos de entrada estão no método main.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C03 {\n    static final class Item {\n        final String descricao;\n        final BigDecimal preco;\n        final int quantidade;\n\n        Item(String descricao, String preco, int quantidade) {\n            if (descricao == null || descricao.isBlank() || quantidade < 1) {\n                throw new IllegalArgumentException(\"Item invalido\");\n            }\n            BigDecimal valor = new BigDecimal(preco);\n            if (valor.signum() < 0) {\n                throw new IllegalArgumentException(\"Preco negativo\");\n            }\n            this.descricao = descricao;\n            this.preco = valor;\n            this.quantidade = quantidade;\n        }\n\n        BigDecimal subtotal() {\n            return preco.multiply(BigDecimal.valueOf(quantidade));\n        }\n    }\n\n    static final class Compra {\n        private final List<Item> itens = new ArrayList<>();\n\n        void adicionar(Item item) {\n            if (item == null) {\n                throw new IllegalArgumentException(\"Item ausente\");\n            }\n            itens.add(item);\n        }\n\n        BigDecimal total() {\n            BigDecimal soma = BigDecimal.ZERO;\n            for (Item item : itens) {\n                soma = soma.add(item.subtotal());\n            }\n            return soma.setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String recibo() {\n            StringBuilder texto = new StringBuilder();\n            for (Item item : itens) {\n                texto.append(item.descricao).append(\" x \")\n                        .append(item.quantidade).append('\\n');\n            }\n            return texto.append(\"Total: \").append(total()).toString();\n        }\n    }\n\n    public static void main(String[] args) {\n        Compra compra = new Compra();\n        compra.adicionar(new Item(\"Caderno\", \"12.50\", 2));\n        compra.adicionar(new Item(\"Caneta\", \"3.00\", 3));\n        System.out.println(compra.recibo());\n    }\n}\n```\n",
+  "context": "O programa registra itens de uma compra, soma seus subtotais e produz um recibo textual. Cada item contém descrição, preço e quantidade. Os exemplos de entrada estão no método main.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa registra itens de uma compra, soma seus subtotais e produz um recibo textual. Cada item contém descrição, preço e quantidade. Os exemplos de entrada estão no método main.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C03 {\n    static final class Item {\n        final String descricao;\n        final BigDecimal preco;\n        final int quantidade;\n\n        Item(String descricao, String preco, int quantidade) {\n            if (descricao == null || descricao.isBlank() || quantidade < 1) {\n                throw new IllegalArgumentException(\"Item invalido\");\n            }\n            BigDecimal valor = new BigDecimal(preco);\n            if (valor.signum() < 0) {\n                throw new IllegalArgumentException(\"Preco negativo\");\n            }\n            this.descricao = descricao;\n            this.preco = valor;\n            this.quantidade = quantidade;\n        }\n\n        BigDecimal subtotal() {\n            return preco.multiply(BigDecimal.valueOf(quantidade));\n        }\n    }\n\n    static final class Compra {\n        private final List<Item> itens = new ArrayList<>();\n\n        void adicionar(Item item) {\n            if (item == null) {\n                throw new IllegalArgumentException(\"Item ausente\");\n            }\n            itens.add(item);\n        }\n\n        BigDecimal total() {\n            BigDecimal soma = BigDecimal.ZERO;\n            for (Item item : itens) {\n                soma = soma.add(item.subtotal());\n            }\n            return soma.setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String recibo() {\n            StringBuilder texto = new StringBuilder();\n            for (Item item : itens) {\n                texto.append(item.descricao).append(\" x \")\n                        .append(item.quantidade).append('\\n');\n            }\n            return texto.append(\"Total: \").append(total()).toString();\n        }\n    }\n\n    public static void main(String[] args) {\n        Compra compra = new Compra();\n        compra.adicionar(new Item(\"Caderno\", \"12.50\", 2));\n        compra.adicionar(new Item(\"Caneta\", \"3.00\", 3));\n        System.out.println(compra.recibo());\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingBudget": 1024
+      }
+    }
+  },
+  "id": "983ab0b40d0100f3faaf51008701f297de942fa0d509e1572aba111aee6554ef",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-11-25T03:04:53.617042+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-11-25T03:04:53.617138+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"[TESTE DE INFRAESTRUTURA — RESPOSTA SIMULADA; SEM CLASSIFICAÇÃO CIENTÍFICA]\"}]},\"finishReason\":\"STOP\"}],\"modelVersion\":\"SIMULADO/gemini-2.5-flash\"}",
+      "ended_at": "2026-11-25T03:04:53.619694+00:00",
+      "elapsed_seconds": 0.0,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "9a46e8968f755f7af9dd136f3af960444d02db1083b34c30ece19e8ace216610",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "[TESTE DE INFRAESTRUTURA — RESPOSTA SIMULADA; SEM CLASSIFICAÇÃO CIENTÍFICA]",
+  "returned_model": "SIMULADO/gemini-2.5-flash",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-11-25T03:04:53.619708+00:00"
+}

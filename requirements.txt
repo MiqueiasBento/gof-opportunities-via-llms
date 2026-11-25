@@ -1,0 +1,2 @@
+# Python >= 3.10. Somente biblioteca padrão (urllib, json, csv, unittest, fcntl).
+# Sem dependências externas; não é necessário instalar SDKs ou carregar arquivos .env.

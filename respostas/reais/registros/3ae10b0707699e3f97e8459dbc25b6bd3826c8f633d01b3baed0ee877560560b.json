@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C01",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "421675e8c0a4e590f31a03a6859117cb21e8b5443d1b85c91f6f44c6fa60ba65",
+  "prompt_sha256": "e6663707e0a35a2840982d407aba5a9f6c2b80924ca2e65152ae1e853a7074ad",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\npublic class C01 {\n    static final class Pedido {\n        final BigDecimal subtotal;\n        final int quantidade;\n        final boolean associado;\n\n        Pedido(String subtotal, int quantidade, boolean associado) {\n            this.subtotal = new BigDecimal(subtotal);\n            if (this.subtotal.signum() < 0 || quantidade < 1) {\n                throw new IllegalArgumentException(\"Pedido invalido\");\n            }\n            this.quantidade = quantidade;\n            this.associado = associado;\n        }\n    }\n\n    static final class Caixa {\n        BigDecimal calcular(Pedido pedido, String campanha) {\n            BigDecimal desconto;\n            switch (campanha) {\n                case \"PADRAO\":\n                    desconto = BigDecimal.ZERO;\n                    break;\n                case \"VOLUME\":\n                    desconto = pedido.quantidade >= 10\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.12\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"ASSOCIADOS\":\n                    desconto = pedido.associado\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.08\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"FIM_DE_SEMANA\":\n                    desconto = pedido.subtotal.compareTo(new BigDecimal(\"200\")) >= 0\n                            ? new BigDecimal(\"25\") : new BigDecimal(\"5\");\n                    break;\n                default:\n                    throw new IllegalArgumentException(\"Campanha desconhecida\");\n            }\n            return pedido.subtotal.subtract(desconto).max(BigDecimal.ZERO)\n                    .setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String emitir(Pedido pedido, String campanha) {\n            return \"Itens: \" + pedido.quantidade + \" | Total: \" + calcular(pedido, campanha);\n        }\n    }\n\n    public static void main(String[] args) {\n        Caixa caixa = new Caixa();\n        List<Pedido> pedidos = List.of(\n                new Pedido(\"240.00\", 12, false),\n                new Pedido(\"80.00\", 2, true));\n        for (Pedido pedido : pedidos) {\n            System.out.println(caixa.emitir(pedido, \"VOLUME\"));\n            System.out.println(caixa.emitir(pedido, \"ASSOCIADOS\"));\n            System.out.println(caixa.emitir(pedido, \"FIM_DE_SEMANA\"));\n        }\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\npublic class C01 {\n    static final class Pedido {\n        final BigDecimal subtotal;\n        final int quantidade;\n        final boolean associado;\n\n        Pedido(String subtotal, int quantidade, boolean associado) {\n            this.subtotal = new BigDecimal(subtotal);\n            if (this.subtotal.signum() < 0 || quantidade < 1) {\n                throw new IllegalArgumentException(\"Pedido invalido\");\n            }\n            this.quantidade = quantidade;\n            this.associado = associado;\n        }\n    }\n\n    static final class Caixa {\n        BigDecimal calcular(Pedido pedido, String campanha) {\n            BigDecimal desconto;\n            switch (campanha) {\n                case \"PADRAO\":\n                    desconto = BigDecimal.ZERO;\n                    break;\n                case \"VOLUME\":\n                    desconto = pedido.quantidade >= 10\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.12\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"ASSOCIADOS\":\n                    desconto = pedido.associado\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.08\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"FIM_DE_SEMANA\":\n                    desconto = pedido.subtotal.compareTo(new BigDecimal(\"200\")) >= 0\n                            ? new BigDecimal(\"25\") : new BigDecimal(\"5\");\n                    break;\n                default:\n                    throw new IllegalArgumentException(\"Campanha desconhecida\");\n            }\n            return pedido.subtotal.subtract(desconto).max(BigDecimal.ZERO)\n                    .setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String emitir(Pedido pedido, String campanha) {\n            return \"Itens: \" + pedido.quantidade + \" | Total: \" + calcular(pedido, campanha);\n        }\n    }\n\n    public static void main(String[] args) {\n        Caixa caixa = new Caixa();\n        List<Pedido> pedidos = List.of(\n                new Pedido(\"240.00\", 12, false),\n                new Pedido(\"80.00\", 2, true));\n        for (Pedido pedido : pedidos) {\n            System.out.println(caixa.emitir(pedido, \"VOLUME\"));\n            System.out.println(caixa.emitir(pedido, \"ASSOCIADOS\"));\n            System.out.println(caixa.emitir(pedido, \"FIM_DE_SEMANA\"));\n        }\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "3ae10b0707699e3f97e8459dbc25b6bd3826c8f633d01b3baed0ee877560560b",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-11-25T03:17:37.537876+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-11-25T03:17:37.538052+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-0668aa68-051f-435e-b4b1-0e554990480e\",\"object\":\"chat.completion\",\"created\":1795576658,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** método `Caixa.calcular` (switch sobre a campanha)  \\n- **Justificativa:**  \\n  O código utiliza um `switch` simples para aplicar regras de desconto distintas de acordo com a campanha. As regras são curtas, não dependem de estado complexo nem são reutilizadas em outros contextos. O custo de introduzir um padrão Strategy (ou Template Method) seria maior que o benefício, pois exigiria a criação de classes adicionais, interfaces e lógica de seleção de estratégia que não trazem ganho de legibilidade ou extensibilidade significativa no cenário atual. Portanto, não há evidência suficiente para justificar a aplicação de um novo padrão GoF.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code has a switch on campaign type. Could use Strategy pattern. But is it justified? It's a simple switch; could be replaced by strategy. But is it necessary? Might be overkill. So inconclusivo or no. Probably no pattern needed. Provide recommendation: nenhum.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.205682854,\"prompt_tokens\":739,\"prompt_time\":0.041806666,\"completion_tokens\":233,\"completion_time\":0.239539242,\"total_tokens\":972,\"total_time\":0.281345908,\"completion_tokens_details\":{\"reasoning_tokens\":71}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_e11c8bbf69\",\"x_groq\":{\"id\":\"req_01m88baxrwev08as6c9bsdyh94\",\"seed\":45883660},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-11-25T03:17:38.281079+00:00",
+      "elapsed_seconds": 0.722,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "c154a2be94f5bb17a9e7c4dc0927f7a5f8978635030483f38a53f39e98fbf9c8",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** método `Caixa.calcular` (switch sobre a campanha)  \n- **Justificativa:**  \n  O código utiliza um `switch` simples para aplicar regras de desconto distintas de acordo com a campanha. As regras são curtas, não dependem de estado complexo nem são reutilizadas em outros contextos. O custo de introduzir um padrão Strategy (ou Template Method) seria maior que o benefício, pois exigiria a criação de classes adicionais, interfaces e lógica de seleção de estratégia que não trazem ganho de legibilidade ou extensibilidade significativa no cenário atual. Portanto, não há evidência suficiente para justificar a aplicação de um novo padrão GoF.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-11-25T03:17:38.281101+00:00"
+}

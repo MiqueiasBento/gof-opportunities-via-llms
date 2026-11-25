@@ -1,0 +1,67 @@
+{
+  "protocol": "piloto-1",
+  "mode": "test_infrastructure",
+  "scenario": "C02",
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "prompt": "P2",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingBudget": 1024
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+  "code_sha256": "af0f7aedc5e9d410c36446fdc466f0c42018ed2a3d24d89367be0272721720b4",
+  "prompt_sha256": "9566a72fe7597b08e3092f4d333c12d9947019344022f012b3215b45082e3e3b",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO processamento de protocolos é compartilhado por uma família de unidades. Cada tipo de unidade utiliza um tipo de registro com dados próprios de construção. Outras equipes acrescentam subclasses de Unidade para novos canais; o fluxo de validação, emissão e contabilização deve permanecer compartilhado, sem precisar editar a classe base a cada novo canal.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C02 {\n    interface Registro {\n        String apresentar(String protocolo, int quantidade);\n    }\n\n    static final class RegistroLocal implements Registro {\n        private final String guiche;\n\n        RegistroLocal(String guiche) {\n            this.guiche = guiche;\n        }\n\n        public String apresentar(String protocolo, int quantidade) {\n            return \"Guiche \" + guiche + \": \" + protocolo + \" / \" + quantidade;\n        }\n    }\n\n    static final class RegistroExterno implements Registro {\n        private final String destino;\n\n        RegistroExterno(String destino) {\n            this.destino = destino;\n        }\n\n        public String apresentar(String protocolo, int quantidade) {\n            return \"Destino \" + destino + \": \" + protocolo + \" / \" + quantidade;\n        }\n    }\n\n    static abstract class Unidade {\n        private final List<String> processados = new ArrayList<>();\n\n        public final String processar(String protocolo, int quantidade) {\n            if (protocolo == null || protocolo.isBlank() || quantidade <= 0) {\n                throw new IllegalArgumentException(\"Dados invalidos\");\n            }\n            if (processados.contains(protocolo)) {\n                throw new IllegalStateException(\"Protocolo ja processado\");\n            }\n            Registro registro;\n            if (this instanceof UnidadeLocal) {\n                UnidadeLocal local = (UnidadeLocal) this;\n                registro = new RegistroLocal(local.guiche);\n            } else if (this instanceof UnidadeExterna) {\n                UnidadeExterna externa = (UnidadeExterna) this;\n                registro = new RegistroExterno(externa.destino);\n            } else {\n                throw new IllegalStateException(\"Unidade nao suportada\");\n            }\n            String comprovante = registro.apresentar(protocolo, quantidade);\n            processados.add(protocolo);\n            return comprovante;\n        }\n\n        public final int totalProcessados() {\n            return processados.size();\n        }\n    }\n\n    static final class UnidadeLocal extends Unidade {\n        final String guiche;\n\n        UnidadeLocal(String guiche) {\n            this.guiche = guiche;\n        }\n    }\n\n    static final class UnidadeExterna extends Unidade {\n        final String destino;\n\n        UnidadeExterna(String destino) {\n            this.destino = destino;\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Unidade> unidades = List.of(\n                new UnidadeLocal(\"A3\"), new UnidadeExterna(\"Fortaleza\"));\n        for (Unidade unidade : unidades) {\n            System.out.println(unidade.processar(\"REQ-01\", 4));\n            System.out.println(\"Processados: \" + unidade.totalProcessados());\n        }\n    }\n}\n```\n",
+  "context": "O processamento de protocolos é compartilhado por uma família de unidades. Cada tipo de unidade utiliza um tipo de registro com dados próprios de construção. Outras equipes acrescentam subclasses de Unidade para novos canais; o fluxo de validação, emissão e contabilização deve permanecer compartilhado, sem precisar editar a classe base a cada novo canal.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO processamento de protocolos é compartilhado por uma família de unidades. Cada tipo de unidade utiliza um tipo de registro com dados próprios de construção. Outras equipes acrescentam subclasses de Unidade para novos canais; o fluxo de validação, emissão e contabilização deve permanecer compartilhado, sem precisar editar a classe base a cada novo canal.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C02 {\n    interface Registro {\n        String apresentar(String protocolo, int quantidade);\n    }\n\n    static final class RegistroLocal implements Registro {\n        private final String guiche;\n\n        RegistroLocal(String guiche) {\n            this.guiche = guiche;\n        }\n\n        public String apresentar(String protocolo, int quantidade) {\n            return \"Guiche \" + guiche + \": \" + protocolo + \" / \" + quantidade;\n        }\n    }\n\n    static final class RegistroExterno implements Registro {\n        private final String destino;\n\n        RegistroExterno(String destino) {\n            this.destino = destino;\n        }\n\n        public String apresentar(String protocolo, int quantidade) {\n            return \"Destino \" + destino + \": \" + protocolo + \" / \" + quantidade;\n        }\n    }\n\n    static abstract class Unidade {\n        private final List<String> processados = new ArrayList<>();\n\n        public final String processar(String protocolo, int quantidade) {\n            if (protocolo == null || protocolo.isBlank() || quantidade <= 0) {\n                throw new IllegalArgumentException(\"Dados invalidos\");\n            }\n            if (processados.contains(protocolo)) {\n                throw new IllegalStateException(\"Protocolo ja processado\");\n            }\n            Registro registro;\n            if (this instanceof UnidadeLocal) {\n                UnidadeLocal local = (UnidadeLocal) this;\n                registro = new RegistroLocal(local.guiche);\n            } else if (this instanceof UnidadeExterna) {\n                UnidadeExterna externa = (UnidadeExterna) this;\n                registro = new RegistroExterno(externa.destino);\n            } else {\n                throw new IllegalStateException(\"Unidade nao suportada\");\n            }\n            String comprovante = registro.apresentar(protocolo, quantidade);\n            processados.add(protocolo);\n            return comprovante;\n        }\n\n        public final int totalProcessados() {\n            return processados.size();\n        }\n    }\n\n    static final class UnidadeLocal extends Unidade {\n        final String guiche;\n\n        UnidadeLocal(String guiche) {\n            this.guiche = guiche;\n        }\n    }\n\n    static final class UnidadeExterna extends Unidade {\n        final String destino;\n\n        UnidadeExterna(String destino) {\n            this.destino = destino;\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Unidade> unidades = List.of(\n                new UnidadeLocal(\"A3\"), new UnidadeExterna(\"Fortaleza\"));\n        for (Unidade unidade : unidades) {\n            System.out.println(unidade.processar(\"REQ-01\", 4));\n            System.out.println(\"Processados: \" + unidade.totalProcessados());\n        }\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingBudget": 1024
+      }
+    }
+  },
+  "id": "aab225113456b4d237e67e39bf8f95b8f9850d026d18bf712c09cd0d143b55e2",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-11-25T03:04:53.495894+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-11-25T03:04:53.496085+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"[TESTE DE INFRAESTRUTURA — RESPOSTA SIMULADA; SEM CLASSIFICAÇÃO CIENTÍFICA]\"}]},\"finishReason\":\"STOP\"}],\"modelVersion\":\"SIMULADO/gemini-2.5-flash\"}",
+      "ended_at": "2026-11-25T03:04:53.498736+00:00",
+      "elapsed_seconds": 0.0,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "9a46e8968f755f7af9dd136f3af960444d02db1083b34c30ece19e8ace216610",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "[TESTE DE INFRAESTRUTURA — RESPOSTA SIMULADA; SEM CLASSIFICAÇÃO CIENTÍFICA]",
+  "returned_model": "SIMULADO/gemini-2.5-flash",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-11-25T03:04:53.498752+00:00"
+}

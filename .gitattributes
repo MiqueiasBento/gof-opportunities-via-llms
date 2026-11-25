@@ -1,0 +1,6 @@
+# Preservar os bytes dos registros e aceitar CRLF dos arquivos CSV.
+respostas/** -text
+analise/**/*.csv -text
+*.csv whitespace=cr-at-eol
+# Espaços finais nas respostas brutas fazem parte do texto recebido do modelo.
+respostas/**/*.csv whitespace=cr-at-eol,-blank-at-eol
