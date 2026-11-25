@@ -1,0 +1,67 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C01",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "421675e8c0a4e590f31a03a6859117cb21e8b5443d1b85c91f6f44c6fa60ba65",
+  "prompt_sha256": "e6663707e0a35a2840982d407aba5a9f6c2b80924ca2e65152ae1e853a7074ad",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\npublic class C01 {\n    static final class Pedido {\n        final BigDecimal subtotal;\n        final int quantidade;\n        final boolean associado;\n\n        Pedido(String subtotal, int quantidade, boolean associado) {\n            this.subtotal = new BigDecimal(subtotal);\n            if (this.subtotal.signum() < 0 || quantidade < 1) {\n                throw new IllegalArgumentException(\"Pedido invalido\");\n            }\n            this.quantidade = quantidade;\n            this.associado = associado;\n        }\n    }\n\n    static final class Caixa {\n        BigDecimal calcular(Pedido pedido, String campanha) {\n            BigDecimal desconto;\n            switch (campanha) {\n                case \"PADRAO\":\n                    desconto = BigDecimal.ZERO;\n                    break;\n                case \"VOLUME\":\n                    desconto = pedido.quantidade >= 10\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.12\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"ASSOCIADOS\":\n                    desconto = pedido.associado\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.08\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"FIM_DE_SEMANA\":\n                    desconto = pedido.subtotal.compareTo(new BigDecimal(\"200\")) >= 0\n                            ? new BigDecimal(\"25\") : new BigDecimal(\"5\");\n                    break;\n                default:\n                    throw new IllegalArgumentException(\"Campanha desconhecida\");\n            }\n            return pedido.subtotal.subtract(desconto).max(BigDecimal.ZERO)\n                    .setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String emitir(Pedido pedido, String campanha) {\n            return \"Itens: \" + pedido.quantidade + \" | Total: \" + calcular(pedido, campanha);\n        }\n    }\n\n    public static void main(String[] args) {\n        Caixa caixa = new Caixa();\n        List<Pedido> pedidos = List.of(\n                new Pedido(\"240.00\", 12, false),\n                new Pedido(\"80.00\", 2, true));\n        for (Pedido pedido : pedidos) {\n            System.out.println(caixa.emitir(pedido, \"VOLUME\"));\n            System.out.println(caixa.emitir(pedido, \"ASSOCIADOS\"));\n            System.out.println(caixa.emitir(pedido, \"FIM_DE_SEMANA\"));\n        }\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\npublic class C01 {\n    static final class Pedido {\n        final BigDecimal subtotal;\n        final int quantidade;\n        final boolean associado;\n\n        Pedido(String subtotal, int quantidade, boolean associado) {\n            this.subtotal = new BigDecimal(subtotal);\n            if (this.subtotal.signum() < 0 || quantidade < 1) {\n                throw new IllegalArgumentException(\"Pedido invalido\");\n            }\n            this.quantidade = quantidade;\n            this.associado = associado;\n        }\n    }\n\n    static final class Caixa {\n        BigDecimal calcular(Pedido pedido, String campanha) {\n            BigDecimal desconto;\n            switch (campanha) {\n                case \"PADRAO\":\n                    desconto = BigDecimal.ZERO;\n                    break;\n                case \"VOLUME\":\n                    desconto = pedido.quantidade >= 10\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.12\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"ASSOCIADOS\":\n                    desconto = pedido.associado\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.08\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"FIM_DE_SEMANA\":\n                    desconto = pedido.subtotal.compareTo(new BigDecimal(\"200\")) >= 0\n                            ? new BigDecimal(\"25\") : new BigDecimal(\"5\");\n                    break;\n                default:\n                    throw new IllegalArgumentException(\"Campanha desconhecida\");\n            }\n            return pedido.subtotal.subtract(desconto).max(BigDecimal.ZERO)\n                    .setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String emitir(Pedido pedido, String campanha) {\n            return \"Itens: \" + pedido.quantidade + \" | Total: \" + calcular(pedido, campanha);\n        }\n    }\n\n    public static void main(String[] args) {\n        Caixa caixa = new Caixa();\n        List<Pedido> pedidos = List.of(\n                new Pedido(\"240.00\", 12, false),\n                new Pedido(\"80.00\", 2, true));\n        for (Pedido pedido : pedidos) {\n            System.out.println(caixa.emitir(pedido, \"VOLUME\"));\n            System.out.println(caixa.emitir(pedido, \"ASSOCIADOS\"));\n            System.out.println(caixa.emitir(pedido, \"FIM_DE_SEMANA\"));\n        }\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "857d9f1d0fb5fd933d0b2bae9639ae2a7d6c2f89739d90be681c8ca9b73f5b5e",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-11-25T11:14:49.983249+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-11-25T11:14:49.983474+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Strategy.\\n- **Local**: Classe `Caixa`, especificamente no método `calcular(Pedido pedido, String campanha)`.\\n- **Justificativa**: O método `calcular` utiliza uma estrutura de controle `switch` para selecionar diferentes algoritmos de cálculo de desconto baseados em uma string (`campanha`). Isso caracteriza uma violação do Princípio do Aberto/Fechado (OCP), pois a adição de novas regras de negócio exige a modificação direta da classe `Caixa`. O padrão **Strategy** é aplicável aqui para encapsular cada regra de desconto em classes separadas que implementam uma interface comum, permitindo que o objeto `Caixa` alterne entre diferentes estratégias de cálculo de forma polimórfica e extensível.\",\n            \"thoughtSignature\": \"Ep0BCpoBAWkUfRNzcP2gau+Z3zp11WNCXVJjFVek/crTmaVf3rgKyasds6COKX7Cj5ZXOwJkD+BvmLksFtJMGf4F+3XYQK2LUj0YGekcouUeKVLbzvaGB+e03DyxmulpT+oVJp+R8YXriAPZxdw89efTWZwL5Wd5QQX7pWeCOhBA4yuHfmrs9vSob5MpD+P771lTDvcLE7qLJxGwCSeeKA==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 784,\n    \"candidatesTokenCount\": 174,\n    \"totalTokenCount\": 958,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 784\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"KsMGa-n6N9DeytMPxt_8iAQ\"\n}\n",
+      "ended_at": "2026-11-25T11:14:52.051080+00:00",
+      "elapsed_seconds": 2.058,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "1d0ec41a35c0fbaf515f285723d8e0346b609605fbaf2f590f6ede730fd73340",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Strategy.\n- **Local**: Classe `Caixa`, especificamente no método `calcular(Pedido pedido, String campanha)`.\n- **Justificativa**: O método `calcular` utiliza uma estrutura de controle `switch` para selecionar diferentes algoritmos de cálculo de desconto baseados em uma string (`campanha`). Isso caracteriza uma violação do Princípio do Aberto/Fechado (OCP), pois a adição de novas regras de negócio exige a modificação direta da classe `Caixa`. O padrão **Strategy** é aplicável aqui para encapsular cada regra de desconto em classes separadas que implementam uma interface comum, permitindo que o objeto `Caixa` alterne entre diferentes estratégias de cálculo de forma polimórfica e extensível.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-11-25T11:14:52.051110+00:00"
+}

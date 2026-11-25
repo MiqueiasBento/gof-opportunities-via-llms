@@ -22,8 +22,8 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent
 PROTOCOL = "piloto-1"
 MODELS = {
-    "gemini": ("gemini-3.8-flash", "GEMINI_API_KEY",
-               "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"),
+    "gemini": ("gemini-3-flash-preview", "GEMINI_API_KEY",
+               "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent"),
     "groq": ("openai/gpt-oss-20b", "GROQ_API_KEY",
              "https://api.groq.com/openai/v1/chat/completions"),
 }
@@ -137,7 +137,7 @@ def post(spec, key, timeout):
 def simulated_post(spec, key, timeout):
     message = "[TESTE DE INFRAESTRUTURA — RESPOSTA SIMULADA; SEM CLASSIFICAÇÃO CIENTÍFICA]"
     if spec["provider"] == "gemini":
-        body = {"modelVersion": "SIMULADO/gemini-3.8-flash", "candidates": [
+        body = {"modelVersion": "SIMULADO/gemini-3-flash-preview", "candidates": [
             {"content": {"parts": [{"text": message}]}, "finishReason": "STOP"}]}
     else:
         body = {"model": "SIMULADO/openai/gpt-oss-20b", "choices": [
