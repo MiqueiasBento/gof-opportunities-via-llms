@@ -1,0 +1,15 @@
+{
+  "id": "C14",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Observer",
+  "problema": "O compromisso contém referências concretas às integrações de calendário e correio.",
+  "local": "Compromisso.remarcar; Calendario.mover; Correio.avisar",
+  "justificativa_gof": "Observer atende dependência um-para-muitos com interessados configuráveis. A mudança de data é única; cada consumidor reage sem a entidade precisar saber sua classe.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "Evitar notificações em remarcação sem mudança; distinguir atualização de consumidores de mediação entre pares.",
+  "code_sha256": "62614389a36af0002a6258990024a42a0be596c476286ae19806176191b4f2ef"
+}

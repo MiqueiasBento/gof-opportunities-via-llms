@@ -1,0 +1,15 @@
+{
+  "id": "C06",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Strategy",
+  "problema": "Recorte temporal e três algoritmos estatísticos evoluem no mesmo método.",
+  "local": "Consulta.resumir",
+  "justificativa_gof": "Há uma família de algoritmos que recebem amostras e produzem um resumo numérico. Separar as variantes permite evoluir o cálculo sem alterar o recorte temporal nem a consulta.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "Uma extração de métodos pode bastar em escopo fixo; P2 informa evolução real.",
+  "code_sha256": "cda3e59893f7524e209a78aedaa304debc12e7a649b5e7e1735343f0e281b006"
+}

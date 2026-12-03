@@ -2,51 +2,60 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class C12 {
-    static final class Registro {
-        private int valor;
-        private final List<String> historico = new ArrayList<>();
-        private final Mostrador painel;
-        private final Historico auditoria;
-
-        Registro(Mostrador painel, Historico auditoria) {
-            this.painel = painel;
-            this.auditoria = auditoria;
+    static final class Grafico {
+        private final List<Double> pontos = new ArrayList<>();
+        void incluir(double valor) {
+            pontos.add(valor);
         }
-
-        void atualizar(int novoValor) {
-            if (novoValor < 0) throw new IllegalArgumentException("Negativo");
-            if (valor == novoValor) return;
-            valor = novoValor;
-            historico.add("temperatura=" + valor);
-            painel.exibir(valor);
-            auditoria.gravar(valor);
+        int tamanho() {
+            return pontos.size();
         }
-
-        int valor() { return valor; }
-        int mudancas() { return historico.size(); }
     }
-
-    static final class Mostrador {
-        private int ultimo;
-        void exibir(int valor) { ultimo = valor; }
-        int ultimo() { return ultimo; }
+    static final class Alarme {
+        private final double limite;
+        private int disparos;
+        Alarme(double limite) {
+            this.limite = limite;
+        }
+        void examinar(double valor) {
+            if (valor > limite) disparos++;
+        }
+        int disparos() {
+            return disparos;
+        }
     }
-
-    static final class Historico {
-        private final List<Integer> eventos = new ArrayList<>();
-        void gravar(int valor) { eventos.add(valor); }
-        int quantidade() { return eventos.size(); }
+    static final class Estacao {
+        private double leitura;
+        double leitura() {
+            return leitura;
+        }
+        void receber(double valor) {
+            if (!Double.isFinite(valor)) throw new IllegalArgumentException();
+            leitura = valor;
+        }
     }
-
+    static final class Coletor {
+        private final Estacao estacao;
+        private final Grafico grafico;
+        private final Alarme alarme;
+        Coletor(Estacao estacao, Grafico grafico, Alarme alarme) {
+            this.estacao = estacao;
+            this.grafico = grafico;
+            this.alarme = alarme;
+        }
+        void executar(List<Double> lote) {
+            for (double valor : lote) {
+                estacao.receber(valor);
+                grafico.incluir(estacao.leitura());
+                alarme.examinar(estacao.leitura());
+            }
+        }
+    }
     public static void main(String[] args) {
-        Mostrador painel = new Mostrador();
-        Historico auditoria = new Historico();
-        Registro registro = new Registro(painel, auditoria);
-        registro.atualizar(2);
-        registro.atualizar(5);
-        System.out.println(registro.valor());
-        System.out.println(registro.mudancas());
-        System.out.println(painel.ultimo());
-        System.out.println(auditoria.quantidade());
+        Grafico grafico = new Grafico();
+        Alarme alarme = new Alarme(30);
+        new Coletor(new Estacao(), grafico, alarme).executar(List.of(25.0, 31.0, 32.0));
+        System.out.println("Pontos: " + grafico.tamanho());
+        System.out.println("Alarmes: " + alarme.disparos());
     }
 }

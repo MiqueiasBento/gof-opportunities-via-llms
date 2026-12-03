@@ -232,3 +232,7 @@ Após oito erros HTTP 404 informando indisponibilidade do Gemini 2.5 Flash para 
 ## Ampliação para 24 cenários (03/12/2026)
 
 Leia [o inventário e o procedimento de conclusão](analise/INVENTARIO_2026-12-03.md). A extensão C05–C24 e seus gabaritos ainda aguardam revisão humana e congelamento; nenhuma chamada real deve ser iniciada antes disso. A coleta preserva as respostas anteriores e, após a revisão, `python3 coletar.py --repeticoes 3` cobre a matriz completa. `python3 extrair.py` extrai campos declarados pelo modelo para revisão manual.
+
+## Cenários preparados para revisão humana
+
+A extensão C05–C24 foi reescrita para variar os problemas de design. Consulte [REVISAO_CENARIOS.md](REVISAO_CENARIOS.md) antes da rodada de revisão. Os 24 cenários compilaram e executaram localmente e 23 testes passaram. Os novos gabaritos permanecem `PENDENTE_VALIDACAO_HUMANA`; os controles C19–C24 têm 40–48 linhas, exceção justificada no relatório. Não iniciar coleta antes da revisão e do congelamento.

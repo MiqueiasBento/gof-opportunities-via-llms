@@ -1,51 +1,59 @@
+import java.util.List;
+
 public class C18 {
-    interface Conteudo {
-        String ler();
+    interface Trecho {
+        int largura();
+        String desenhar();
     }
-
-    static final class Texto implements Conteudo {
-        private final String base;
-        Texto(String base) {
-            if (base == null) throw new IllegalArgumentException("Texto ausente");
-            this.base = base;
+    static final class Texto implements Trecho {
+        private final String valor;
+        Texto(String valor) {
+            this.valor = valor;
         }
-        public String ler() { return base; }
-    }
-
-    static final class Servico {
-        String preparar(Conteudo conteudo, boolean prefixo, boolean sufixo) {
-            if (conteudo == null) {
-                throw new IllegalArgumentException("Conteúdo ausente");
-            }
-            String saida = conteudo.ler();
-            if (prefixo && sufixo) {
-                saida = "<" + saida + ">";
-                saida = saida + "!";
-            } else if (prefixo) {
-                saida = "<" + saida + ">";
-            } else if (sufixo) {
-                saida = saida + "!";
-            }
-            return saida;
+        public int largura() {
+            return valor.length();
         }
-
-        boolean vazio(Conteudo conteudo, boolean primeira, boolean segunda) {
-            return preparar(conteudo, primeira, segunda).isEmpty();
-        }
-
-        int tamanho(Conteudo conteudo, boolean prefixo, boolean sufixo) {
-            return preparar(conteudo, prefixo, sufixo).length();
+        public String desenhar() {
+            return valor;
         }
     }
-
+    static final class Numero implements Trecho {
+        private final int valor;
+        Numero(int valor) {
+            this.valor = valor;
+        }
+        public int largura() {
+            return Integer.toString(valor).length();
+        }
+        public String desenhar() {
+            return Integer.toString(valor);
+        }
+    }
+    static final class Celula {
+        private final Trecho trecho;
+        private final int margem;
+        private final boolean borda;
+        Celula(Trecho trecho, int margem, boolean borda) {
+            if (margem < 0) throw new IllegalArgumentException();
+            this.trecho = trecho;
+            this.margem = margem;
+            this.borda = borda;
+        }
+        int largura() {
+            return trecho.largura() + margem * 2 + (borda ? 2 : 0);
+        }
+        String desenhar() {
+            String espacos = " ".repeat(margem);
+            String resultado = espacos + trecho.desenhar() + espacos;
+            return borda ? "|" + resultado + "|" : resultado;
+        }
+    }
     public static void main(String[] args) {
-        Conteudo conteudo = new Texto("etiqueta");
-        Servico servico = new Servico();
-        System.out.println(servico.preparar(conteudo, false, false));
-        System.out.println(servico.preparar(conteudo, true, false));
-        System.out.println(servico.preparar(conteudo, false, true));
-        System.out.println(servico.preparar(conteudo, true, true));
-        System.out.println(servico.tamanho(conteudo, true, true));
-        System.out.println(servico.vazio(conteudo, false, false));
+        List<Celula> celulas = List.of(new Celula(new Texto("Total"), 1, true),
+                new Celula(new Numero(42), 2, false));
+        for (Celula celula : celulas) {
+            System.out.println(celula.desenhar());
+            System.out.println("Largura: " + celula.largura());
+        }
     }
 }

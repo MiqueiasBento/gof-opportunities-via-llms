@@ -1,50 +1,45 @@
-import java.util.ArrayList;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 public class C19 {
-    static final class Produto {
-        final String nome;
-        final int quantidade;
-        Produto(String nome, int quantidade) {
-            if (nome == null || nome.isBlank() || quantidade < 0) {
-                throw new IllegalArgumentException("Dados inválidos");
-            }
-            this.nome = nome;
-            this.quantidade = quantidade;
+    static final class Hospedagem {
+        final String hospede;
+        final LocalDate entrada;
+        final LocalDate saida;
+        final int diaria;
+        Hospedagem(String hospede, LocalDate entrada, LocalDate saida, int diaria) {
+            if (!saida.isAfter(entrada) || diaria <= 0) throw new IllegalArgumentException();
+            this.hospede = hospede;
+            this.entrada = entrada;
+            this.saida = saida;
+            this.diaria = diaria;
         }
-        String descrever() {
-            return nome + ": " + quantidade;
+        long noites() {
+            return ChronoUnit.DAYS.between(entrada, saida);
         }
-    }
-
-    static final class Inventario {
-        private final List<Produto> entradas = new ArrayList<>();
-        void adicionar(Produto entrada) {
-            if (entrada == null) throw new IllegalArgumentException("Ausente");
-            entradas.add(entrada);
+        long valor() {
+            return noites() * diaria;
         }
-        int total() {
-            int soma = 0;
-            for (Produto entrada : entradas) soma += entrada.quantidade;
-            return soma;
-        }
-        int quantidadeDeEntradas() {
-            return entradas.size();
-        }
-        String relatorio() {
-            StringBuilder texto = new StringBuilder("inventário\n");
-            for (Produto entrada : entradas) {
-                texto.append(entrada.descrever()).append('\n');
-            }
-            return texto.append("Total: ").append(total()).toString();
+        boolean sobrepoe(Hospedagem outra) {
+            return entrada.isBefore(outra.saida) && outra.entrada.isBefore(saida);
         }
     }
-
+    static boolean disponivel(List<Hospedagem> agenda, Hospedagem pedido) {
+        for (Hospedagem reserva : agenda) {
+            if (reserva.sobrepoe(pedido)) return false;
+        }
+        return true;
+    }
     public static void main(String[] args) {
-        Inventario relatorio = new Inventario();
-        relatorio.adicionar(new Produto("A", 2));
-        relatorio.adicionar(new Produto("B", 3));
-        System.out.println(relatorio.relatorio());
-        System.out.println(relatorio.quantidadeDeEntradas());
+        LocalDate inicio = LocalDate.of(2026, 6, 1);
+        Hospedagem ana = new Hospedagem("Ana", inicio, inicio.plusDays(2), 15000);
+        Hospedagem bia = new Hospedagem("Bia", inicio.plusDays(2), inicio.plusDays(4), 15000);
+        Hospedagem caio = new Hospedagem("Caio", inicio.plusDays(1), inicio.plusDays(3), 15000);
+        List<Hospedagem> agenda = List.of(ana);
+        System.out.println("Noites: " + ana.noites());
+        System.out.println("Centavos: " + ana.valor());
+        System.out.println("Bia: " + disponivel(agenda, bia));
+        System.out.println("Caio: " + disponivel(agenda, caio));
     }
 }

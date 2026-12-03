@@ -1,0 +1,15 @@
+{
+  "id": "C17",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Decorator",
+  "problema": "Transformações opcionais e reversíveis de bytes são centralizadas em ambos os sentidos de E/S.",
+  "local": "Arquivo.salvar; Arquivo.abrir; Canal",
+  "justificativa_gof": "Decorator permite compor responsabilidades sobre a mesma interface de Canal, cada uma aplicando transformação na gravação e inversa na leitura. A composição evita centralizar combinações no arquivo.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "Não chamar inversão de bits de criptografia segura nem marca fixa de verificação de integridade. Ordem e round-trip são essenciais.",
+  "code_sha256": "1f70b5957c0e5f532668987acbac9ae5049445f2336c3900d056fbba5bbfa079"
+}

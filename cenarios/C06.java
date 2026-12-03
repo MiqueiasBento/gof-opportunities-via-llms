@@ -1,55 +1,52 @@
+import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 public class C06 {
-    static final class Entrada {
-        final int valor;
-        final boolean urgente;
-        Entrada(int valor, boolean urgente) {
-            if (valor < 0) throw new IllegalArgumentException("Valor negativo");
+    static final class Medicao {
+        final LocalTime hora;
+        final double valor;
+        Medicao(String hora, double valor) {
+            if (!Double.isFinite(valor)) throw new IllegalArgumentException();
+            this.hora = LocalTime.parse(hora);
             this.valor = valor;
-            this.urgente = urgente;
         }
     }
 
-    static final class Servico {
-        int calcular(Entrada entrada, String regra) {
-            int resultado;
-            switch (regra) {
-                case "BASICA":
-                    resultado = entrada.valor + (entrada.urgente ? 10 : 0);
-                    break;
-                case "DOBRADA":
-                    resultado = entrada.valor * 2;
-                    break;
-                case "BONUS":
-                    resultado = Math.max(0, entrada.valor - 5);
-                    break;
-                default:
-                    throw new IllegalArgumentException("Regra desconhecida");
+    static final class Consulta {
+        double resumir(List<Medicao> serie, LocalTime inicio, String criterio) {
+            List<Double> valores = new ArrayList<>();
+            for (Medicao medicao : serie) {
+                if (!medicao.hora.isBefore(inicio)) valores.add(medicao.valor);
             }
-            return resultado;
-        }
-
-        boolean disponivel(String regra) {
-            return regra != null && !regra.isBlank();
-        }
-
-        String registrar(Entrada entrada, String regra) {
-            if (!disponivel(regra)) {
-                throw new IllegalArgumentException("Regra vazia");
+            if (valores.isEmpty()) throw new IllegalArgumentException("Janela vazia");
+            if (criterio.equals("MEDIA")) {
+                double soma = 0;
+                for (double valor : valores) soma += valor;
+                return soma / valores.size();
             }
-            return "pontuação: " + calcular(entrada, regra);
+            if (criterio.equals("MEDIANA")) {
+                valores.sort(Double::compare);
+                int meio = valores.size() / 2;
+                return valores.size() % 2 == 0
+                        ? (valores.get(meio - 1) + valores.get(meio)) / 2 : valores.get(meio);
+            }
+            if (criterio.equals("PICO")) {
+                double maior = valores.get(0);
+                for (double valor : valores) maior = Math.max(maior, valor);
+                return maior;
+            }
+            throw new IllegalArgumentException("Critério desconhecido");
         }
     }
 
     public static void main(String[] args) {
-        Servico servico = new Servico();
-        List<Entrada> entradas = List.of(new Entrada(12, false),
-                new Entrada(20, true));
-        for (Entrada entrada : entradas) {
-            System.out.println(servico.registrar(entrada, "BASICA"));
-            System.out.println(servico.registrar(entrada, "DOBRADA"));
-            System.out.println(servico.registrar(entrada, "BONUS"));
+        List<Medicao> serie = List.of(new Medicao("08:00", 18),
+                new Medicao("09:00", 20), new Medicao("10:00", 40));
+        Consulta consulta = new Consulta();
+        for (String criterio : List.of("MEDIA", "MEDIANA", "PICO")) {
+            System.out.println(criterio + ": " + consulta.resumir(serie,
+                    LocalTime.of(8, 0), criterio));
         }
     }
 }

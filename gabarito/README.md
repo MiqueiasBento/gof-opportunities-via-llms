@@ -56,3 +56,7 @@ adapte e congele o formulário antes da coleta: este piloto exige os seis campos
 humanos completos para marcar uma linha como avaliada. O piloto não implementa
 maioria por repetição nem métricas inferenciais. Não atribua zeros a dados ainda
 não avaliados e mantenha falhas de API separadas de recomendações conceituais.
+
+## Revisão da extensão C05–C24
+
+A versão preliminar 2 substitui as propostas anteriores da extensão por problemas distintos. Cada entrada existe também em `C05.json` a `C24.json`, com status `PENDENTE_VALIDACAO_HUMANA`. O arquivo `extensao_preliminar.json` continua sendo o agregado lido pela consolidação; mudanças de conteúdo precisam atualizar o individual e o agregado, cuja igualdade é verificada pelos testes. O piloto em `preliminar.json` permanece intacto. Consulte `../REVISAO_CENARIOS.md` para a tabela completa, exceções de tamanho e pontos de atenção por cenário.

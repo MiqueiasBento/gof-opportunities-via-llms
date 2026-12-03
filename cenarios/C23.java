@@ -2,49 +2,47 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class C23 {
-    static final class Lote {
-        final String nome;
-        final int quantidade;
-        Lote(String nome, int quantidade) {
-            if (nome == null || nome.isBlank() || quantidade < 0) {
-                throw new IllegalArgumentException("Dados inválidos");
-            }
-            this.nome = nome;
-            this.quantidade = quantidade;
+    static final class Ponto {
+        final int x;
+        final int y;
+        Ponto(int x, int y) {
+            this.x = x;
+            this.y = y;
         }
-        String descrever() {
-            return nome + ": " + quantidade;
+        public String toString() {
+            return "(" + x + "," + y + ")";
         }
     }
-
-    static final class Controle {
-        private final List<Lote> entradas = new ArrayList<>();
-        void adicionar(Lote entrada) {
-            if (entrada == null) throw new IllegalArgumentException("Ausente");
-            entradas.add(entrada);
+    static final class Percurso {
+        private final List<Ponto> pontos = new ArrayList<>();
+        void adicionar(Ponto ponto) {
+            pontos.add(ponto);
         }
-        int total() {
-            int soma = 0;
-            for (Lote entrada : entradas) soma += entrada.quantidade;
-            return soma;
-        }
-        int quantidadeDeEntradas() {
-            return entradas.size();
-        }
-        String relatorio() {
-            StringBuilder texto = new StringBuilder("lotes\n");
-            for (Lote entrada : entradas) {
-                texto.append(entrada.descrever()).append('\n');
+        double distancia() {
+            double total = 0;
+            for (int i = 1; i < pontos.size(); i++) {
+                Ponto anterior = pontos.get(i - 1);
+                Ponto atual = pontos.get(i);
+                total += Math.hypot((double) atual.x - anterior.x, (double) atual.y - anterior.y);
             }
-            return texto.append("Total: ").append(total()).toString();
+            return total;
+        }
+        List<Ponto> dentro(int limiteX, int limiteY) {
+            if (limiteX < 0 || limiteY < 0) throw new IllegalArgumentException();
+            List<Ponto> encontrados = new ArrayList<>();
+            for (Ponto ponto : pontos) {
+                if (ponto.x >= 0 && ponto.y >= 0 && ponto.x <= limiteX && ponto.y <= limiteY)
+                    encontrados.add(ponto);
+            }
+            return List.copyOf(encontrados);
         }
     }
-
     public static void main(String[] args) {
-        Controle relatorio = new Controle();
-        relatorio.adicionar(new Lote("A", 2));
-        relatorio.adicionar(new Lote("B", 3));
-        System.out.println(relatorio.relatorio());
-        System.out.println(relatorio.quantidadeDeEntradas());
+        Percurso percurso = new Percurso();
+        percurso.adicionar(new Ponto(0, 0));
+        percurso.adicionar(new Ponto(3, 4));
+        percurso.adicionar(new Ponto(6, 4));
+        System.out.println(percurso.distancia());
+        System.out.println(percurso.dentro(4, 5));
     }
 }

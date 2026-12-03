@@ -1,0 +1,15 @@
+{
+  "id": "C05",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Strategy",
+  "problema": "Seleção de bolsistas reúne filtragem e ordenação de editais diferentes em um único método.",
+  "local": "Selecao.selecionar",
+  "justificativa_gof": "Variantes completas de um algoritmo de seleção devem poder ser substituídas. Comparators já usados resolvem só a ordenação; a oportunidade abrange também elegibilidade e desempate.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "Distinguir a troca de um Comparator da substituição da seleção completa.",
+  "code_sha256": "4d2b6a9f05773d2cf11facde56f6c632f1072d0b03d320f479a48d5dfde8dedd"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "C18",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Decorator",
+  "problema": "Borda e margem são responsabilidades combináveis que precisam manter largura e desenho em acordo.",
+  "local": "Celula.largura; Celula.desenhar; Trecho",
+  "justificativa_gof": "Decorator acrescenta responsabilidades de apresentação a objetos individuais e mantém a interface comum. Camadas podem compor dimensão e desenho sem enumerar subclasses de cada tipo de conteúdo com cada adorno.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "Distinguir adornos combináveis de alteração da própria estrutura interna de um trecho.",
+  "code_sha256": "301579b78b60c73670880aebe4d890670388d7bd559c4ade67d49c9c1114b70a"
+}

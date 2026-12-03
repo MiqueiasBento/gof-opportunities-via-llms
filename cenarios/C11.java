@@ -2,51 +2,56 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class C11 {
-    static final class Registro {
-        private int valor;
-        private final List<String> historico = new ArrayList<>();
-        private final Visor painel;
-        private final Log auditoria;
-
-        Registro(Visor painel, Log auditoria) {
+    static final class Painel {
+        private int livres;
+        void mostrar(int livres) {
+            this.livres = livres;
+        }
+        int livres() {
+            return livres;
+        }
+    }
+    static final class ListaDeEspera {
+        private final List<String> avisos = new ArrayList<>();
+        void conferir(int livres) {
+            if (livres > 0) avisos.add("Há vaga disponível");
+        }
+        int avisos() {
+            return avisos.size();
+        }
+    }
+    static final class Turma {
+        private final int capacidade;
+        private int inscritos;
+        private final Painel painel;
+        private final ListaDeEspera espera;
+        Turma(int capacidade, Painel painel, ListaDeEspera espera) {
+            if (capacidade < 1) throw new IllegalArgumentException();
+            this.capacidade = capacidade;
             this.painel = painel;
-            this.auditoria = auditoria;
+            this.espera = espera;
+            painel.mostrar(capacidade);
         }
-
-        void atualizar(int novoValor) {
-            if (novoValor < 0) throw new IllegalArgumentException("Negativo");
-            if (valor == novoValor) return;
-            valor = novoValor;
-            historico.add("estoque=" + valor);
-            painel.exibir(valor);
-            auditoria.gravar(valor);
+        void matricular() {
+            if (inscritos == capacidade) throw new IllegalStateException("Sem vaga");
+            inscritos++;
+            painel.mostrar(capacidade - inscritos);
+            espera.conferir(capacidade - inscritos);
         }
-
-        int valor() { return valor; }
-        int mudancas() { return historico.size(); }
+        void cancelar() {
+            if (inscritos == 0) throw new IllegalStateException("Turma vazia");
+            inscritos--;
+            painel.mostrar(capacidade - inscritos);
+            espera.conferir(capacidade - inscritos);
+        }
     }
-
-    static final class Visor {
-        private int ultimo;
-        void exibir(int valor) { ultimo = valor; }
-        int ultimo() { return ultimo; }
-    }
-
-    static final class Log {
-        private final List<Integer> eventos = new ArrayList<>();
-        void gravar(int valor) { eventos.add(valor); }
-        int quantidade() { return eventos.size(); }
-    }
-
     public static void main(String[] args) {
-        Visor painel = new Visor();
-        Log auditoria = new Log();
-        Registro registro = new Registro(painel, auditoria);
-        registro.atualizar(2);
-        registro.atualizar(5);
-        System.out.println(registro.valor());
-        System.out.println(registro.mudancas());
-        System.out.println(painel.ultimo());
-        System.out.println(auditoria.quantidade());
+        Painel painel = new Painel();
+        ListaDeEspera espera = new ListaDeEspera();
+        Turma turma = new Turma(1, painel, espera);
+        turma.matricular();
+        turma.cancelar();
+        System.out.println("Vagas: " + painel.livres());
+        System.out.println("Avisos: " + espera.avisos());
     }
 }

@@ -2,54 +2,55 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class C10 {
-    interface Saida {
-        String texto(String referencia);
+    interface Bloco {
+        void posicionar(int y);
+        String descrever();
     }
-
-    static final class SaidaLoja implements Saida {
-        public String texto(String referencia) {
-            return "Loja: " + referencia;
+    static final class BlocoFoto implements Bloco {
+        private final String arquivo;
+        private int y;
+        BlocoFoto(String arquivo) {
+            this.arquivo = arquivo;
+        }
+        public void posicionar(int y) {
+            this.y = y;
+        }
+        public String descrever() {
+            return "Foto " + arquivo + " em " + y;
         }
     }
-
-    static final class SaidaParceiro implements Saida {
-        public String texto(String referencia) {
-            return "Parceiro: " + referencia;
+    static final class BlocoLegenda implements Bloco {
+        private final String texto;
+        private int y;
+        BlocoLegenda(String texto) {
+            this.texto = texto;
+        }
+        public void posicionar(int y) {
+            this.y = y;
+        }
+        public String descrever() {
+            return "Legenda " + texto + " em " + y;
         }
     }
-
-    static abstract class Operacao {
-        private final List<String> historico = new ArrayList<>();
-        final String executar(String referencia) {
-            if (referencia == null || referencia.isBlank()) {
-                throw new IllegalArgumentException("Referência vazia");
+    static class Pagina {
+        final List<String> montar(List<String> entradas) {
+            List<String> resultado = new ArrayList<>();
+            int y = 0;
+            for (String entrada : entradas) {
+                Bloco bloco = new BlocoLegenda(entrada);
+                if (this instanceof PaginaFotos) bloco = new BlocoFoto(entrada);
+                bloco.posicionar(y);
+                resultado.add(bloco.descrever());
+                y += 20;
             }
-            Saida saida;
-            if (this instanceof OperacaoLoja) {
-                saida = new SaidaLoja();
-            } else if (this instanceof OperacaoParceiro) {
-                saida = new SaidaParceiro();
-            } else {
-                throw new IllegalStateException("Operação desconhecida");
-            }
-            String texto = saida.texto(referencia);
-            historico.add(texto);
-            return texto;
-        }
-        final int total() {
-            return historico.size();
+            return resultado;
         }
     }
-
-    static final class OperacaoLoja extends Operacao { }
-    static final class OperacaoParceiro extends Operacao { }
-
+    static final class PaginaFotos extends Pagina { }
     public static void main(String[] args) {
-        List<Operacao> operacoes = List.of(new OperacaoLoja(),
-                new OperacaoParceiro());
-        for (Operacao operacao : operacoes) {
-            System.out.println(operacao.executar("pedido-001"));
-            System.out.println(operacao.total());
-        }
+        Pagina texto = new Pagina();
+        Pagina fotos = new PaginaFotos();
+        System.out.println(texto.montar(List.of("Primeiro dia", "Formatura")));
+        System.out.println(fotos.montar(List.of("a.png", "b.png")));
     }
 }

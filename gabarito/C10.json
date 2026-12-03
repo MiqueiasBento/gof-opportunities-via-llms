@@ -1,0 +1,15 @@
+{
+  "id": "C10",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Factory Method",
+  "problema": "O algoritmo de layout de uma página depende de um subtipo concreto para construir blocos.",
+  "local": "Pagina.montar; PaginaFotos",
+  "justificativa_gof": "Factory Method admite implementação padrão de criação na base e redefinição por subclasses. Pagina pode fornecer legendas por padrão; a extensão fotográfica escolhe outro Bloco sem alterar o posicionamento comum.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "A base concreta com produto padrão é intencional; não exigir que ela se torne abstrata.",
+  "code_sha256": "e4f0fce4ed35c324cc742a40a73ec49ffef2b8809be396b41b106b20ce7df0a0"
+}

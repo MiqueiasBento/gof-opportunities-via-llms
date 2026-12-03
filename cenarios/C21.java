@@ -1,50 +1,45 @@
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class C21 {
-    static final class Inscricao {
-        final String nome;
-        final int quantidade;
-        Inscricao(String nome, int quantidade) {
-            if (nome == null || nome.isBlank() || quantidade < 0) {
-                throw new IllegalArgumentException("Dados inválidos");
-            }
-            this.nome = nome;
-            this.quantidade = quantidade;
-        }
-        String descrever() {
-            return nome + ": " + quantidade;
+    static final class Produto {
+        final String codigo;
+        final int minimo;
+        Produto(String codigo, int minimo) {
+            if (codigo.isBlank() || minimo < 0) throw new IllegalArgumentException();
+            this.codigo = codigo;
+            this.minimo = minimo;
         }
     }
-
-    static final class Lista {
-        private final List<Inscricao> entradas = new ArrayList<>();
-        void adicionar(Inscricao entrada) {
-            if (entrada == null) throw new IllegalArgumentException("Ausente");
-            entradas.add(entrada);
+    static final class Estoque {
+        private final Map<String, Integer> saldos = new LinkedHashMap<>();
+        void entrada(String codigo, int quantidade) {
+            if (quantidade <= 0) throw new IllegalArgumentException();
+            saldos.merge(codigo, quantidade, Math::addExact);
         }
-        int total() {
-            int soma = 0;
-            for (Inscricao entrada : entradas) soma += entrada.quantidade;
-            return soma;
+        boolean retirar(String codigo, int quantidade) {
+            if (quantidade <= 0) throw new IllegalArgumentException();
+            int saldo = saldos.getOrDefault(codigo, 0);
+            if (saldo < quantidade) return false;
+            saldos.put(codigo, saldo - quantidade);
+            return true;
         }
-        int quantidadeDeEntradas() {
-            return entradas.size();
+        int saldo(String codigo) {
+            return saldos.getOrDefault(codigo, 0);
         }
-        String relatorio() {
-            StringBuilder texto = new StringBuilder("inscrições\n");
-            for (Inscricao entrada : entradas) {
-                texto.append(entrada.descrever()).append('\n');
+        void imprimirBaixos(List<Produto> produtos) {
+            for (Produto produto : produtos) {
+                if (saldo(produto.codigo) < produto.minimo)
+                    System.out.println(produto.codigo + ": " + saldo(produto.codigo));
             }
-            return texto.append("Total: ").append(total()).toString();
         }
     }
-
     public static void main(String[] args) {
-        Lista relatorio = new Lista();
-        relatorio.adicionar(new Inscricao("A", 2));
-        relatorio.adicionar(new Inscricao("B", 3));
-        System.out.println(relatorio.relatorio());
-        System.out.println(relatorio.quantidadeDeEntradas());
+        Estoque estoque = new Estoque();
+        estoque.entrada("P1", 5);
+        System.out.println(estoque.retirar("P1", 3));
+        System.out.println(estoque.retirar("P1", 4));
+        estoque.imprimirBaixos(List.of(new Produto("P1", 3), new Produto("P2", 1)));
     }
 }

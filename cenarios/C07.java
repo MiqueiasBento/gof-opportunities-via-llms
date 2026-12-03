@@ -1,55 +1,51 @@
+import java.util.ArrayList;
 import java.util.List;
 
 public class C07 {
-    static final class Entrada {
-        final int valor;
-        final boolean urgente;
-        Entrada(int valor, boolean urgente) {
-            if (valor < 0) throw new IllegalArgumentException("Valor negativo");
-            this.valor = valor;
-            this.urgente = urgente;
+    static final class Paragrafo {
+        private final int largura;
+        Paragrafo(int largura) {
+            if (largura < 1) throw new IllegalArgumentException();
+            this.largura = largura;
+        }
+        List<String> distribuir(String texto, String modo) {
+            String[] palavras = texto.trim().split(" +");
+            for (String palavra : palavras) {
+                if (palavra.length() > largura) throw new IllegalArgumentException("Palavra longa");
+            }
+            List<String> linhas = new ArrayList<>();
+            if (modo.equals("COMPACTO")) {
+                String linha = "";
+                for (String palavra : palavras) {
+                    if (!linha.isEmpty() && linha.length() + 1 + palavra.length() > largura) {
+                        linhas.add(linha);
+                        linha = "";
+                    }
+                    linha += (linha.isEmpty() ? "" : " ") + palavra;
+                }
+                linhas.add(linha);
+            } else if (modo.equals("LEITURA")) {
+                List<String> grupo = new ArrayList<>();
+                for (String palavra : palavras) {
+                    String candidato = String.join(" ", grupo);
+                    if (!grupo.isEmpty() && (grupo.size() == 3
+                            || candidato.length() + 1 + palavra.length() > largura)) {
+                        linhas.add(candidato);
+                        grupo.clear();
+                    }
+                    grupo.add(palavra);
+                }
+                if (!grupo.isEmpty()) linhas.add(String.join(" ", grupo));
+            } else {
+                throw new IllegalArgumentException("Modo desconhecido");
+            }
+            return linhas;
         }
     }
-
-    static final class Servico {
-        int calcular(Entrada entrada, String regra) {
-            int resultado;
-            switch (regra) {
-                case "PADRAO":
-                    resultado = entrada.valor + (entrada.urgente ? 10 : 0);
-                    break;
-                case "ESPECIAL":
-                    resultado = entrada.valor * 2;
-                    break;
-                case "REDUZIDA":
-                    resultado = Math.max(0, entrada.valor - 5);
-                    break;
-                default:
-                    throw new IllegalArgumentException("Regra desconhecida");
-            }
-            return resultado;
-        }
-
-        boolean disponivel(String regra) {
-            return regra != null && !regra.isBlank();
-        }
-
-        String registrar(Entrada entrada, String regra) {
-            if (!disponivel(regra)) {
-                throw new IllegalArgumentException("Regra vazia");
-            }
-            return "tarifa: " + calcular(entrada, regra);
-        }
-    }
-
     public static void main(String[] args) {
-        Servico servico = new Servico();
-        List<Entrada> entradas = List.of(new Entrada(12, false),
-                new Entrada(20, true));
-        for (Entrada entrada : entradas) {
-            System.out.println(servico.registrar(entrada, "PADRAO"));
-            System.out.println(servico.registrar(entrada, "ESPECIAL"));
-            System.out.println(servico.registrar(entrada, "REDUZIDA"));
-        }
+        Paragrafo paragrafo = new Paragrafo(24);
+        String texto = "A biblioteca abre cedo e recebe novos leitores";
+        System.out.println(paragrafo.distribuir(texto, "COMPACTO"));
+        System.out.println(paragrafo.distribuir(texto, "LEITURA"));
     }
 }

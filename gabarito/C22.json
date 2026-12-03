@@ -1,0 +1,15 @@
+{
+  "id": "C22",
+  "tipo": "controle",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": false,
+  "padrao_esperado": "nenhum",
+  "problema": "Conversão de três unidades físicas e verificação de limite absoluto.",
+  "local": "Amostra.celsius; converter",
+  "justificativa_gof": "As condicionais são fórmulas fixas determinadas pela representação dos dados. Sem demanda de políticas intercambiáveis ou biblioteca externa incompatível, não se justifica Strategy nem Adapter adicional.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": "As condicionais são fórmulas fixas determinadas pela representação dos dados. Sem demanda de políticas intercambiáveis ou biblioteca externa incompatível, não se justifica Strategy nem Adapter adicional.",
+  "ressalva": "Controle próximo a Strategy: distinguir unidade dos dados de política variável de algoritmo.",
+  "code_sha256": "2321dbc1cf8fbd651280c7441918d2d3e39e2a4cf2e48f3ec3f8ac0c19987bb8"
+}

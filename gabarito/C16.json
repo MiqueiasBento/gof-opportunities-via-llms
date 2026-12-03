@@ -1,0 +1,17 @@
+{
+  "id": "C16",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Decorator",
+  "problema": "Cache e auditoria opcionais são reunidos em uma classe que não oferece a mesma interface do repositório.",
+  "local": "Consulta.buscar; Repositorio",
+  "justificativa_gof": "Decorator é aplicável para anexar comportamentos combináveis a implementações de Repositorio preservando buscar. Auditoria e cache podem ser combinados em ordens diferentes sem alterar dados nem consumidores.",
+  "alternativas_aceitaveis": [
+    "Proxy: aceitável para uma recomendação limitada ao controle de acesso/cache, se reconhecer explicitamente que não resolve por si toda a composição ordenável."
+  ],
+  "alternativas": "Proxy: aceitável para uma recomendação limitada ao controle de acesso/cache, se reconhecer explicitamente que não resolve por si toda a composição ordenável.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "Cache também pode motivar Proxy. Julgar a composição de responsabilidades e a justificativa, não apenas o rótulo.",
+  "code_sha256": "8e776de27506b834251432b6fd6f2bb1f5f2a96bf11ef8b8d624dae07dd0dd80"
+}

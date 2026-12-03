@@ -2,49 +2,44 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class C24 {
-    static final class Tarefa {
-        final String nome;
-        final int quantidade;
-        Tarefa(String nome, int quantidade) {
-            if (nome == null || nome.isBlank() || quantidade < 0) {
-                throw new IllegalArgumentException("Dados inválidos");
-            }
-            this.nome = nome;
-            this.quantidade = quantidade;
-        }
-        String descrever() {
-            return nome + ": " + quantidade;
+    static final class Questao {
+        final char resposta;
+        final int peso;
+        Questao(char resposta, int peso) {
+            if (resposta < 'A' || resposta > 'E' || peso < 1) throw new IllegalArgumentException();
+            this.resposta = resposta;
+            this.peso = peso;
         }
     }
-
-    static final class Quadro {
-        private final List<Tarefa> entradas = new ArrayList<>();
-        void adicionar(Tarefa entrada) {
-            if (entrada == null) throw new IllegalArgumentException("Ausente");
-            entradas.add(entrada);
-        }
-        int total() {
-            int soma = 0;
-            for (Tarefa entrada : entradas) soma += entrada.quantidade;
-            return soma;
-        }
-        int quantidadeDeEntradas() {
-            return entradas.size();
-        }
-        String relatorio() {
-            StringBuilder texto = new StringBuilder("tarefas\n");
-            for (Tarefa entrada : entradas) {
-                texto.append(entrada.descrever()).append('\n');
-            }
-            return texto.append("Total: ").append(total()).toString();
+    static final class Correcao {
+        final int pontos;
+        final int maximo;
+        final List<Integer> erros;
+        Correcao(int pontos, int maximo, List<Integer> erros) {
+            this.pontos = pontos;
+            this.maximo = maximo;
+            this.erros = List.copyOf(erros);
         }
     }
-
+    static Correcao corrigir(List<Questao> prova, String respostas) {
+        if (prova.size() != respostas.length()) throw new IllegalArgumentException("Tamanho");
+        int pontos = 0;
+        int maximo = 0;
+        List<Integer> erros = new ArrayList<>();
+        for (int i = 0; i < prova.size(); i++) {
+            Questao questao = prova.get(i);
+            maximo += questao.peso;
+            if (Character.toUpperCase(respostas.charAt(i)) == questao.resposta)
+                pontos += questao.peso;
+            else erros.add(i + 1);
+        }
+        return new Correcao(pontos, maximo, erros);
+    }
     public static void main(String[] args) {
-        Quadro relatorio = new Quadro();
-        relatorio.adicionar(new Tarefa("A", 2));
-        relatorio.adicionar(new Tarefa("B", 3));
-        System.out.println(relatorio.relatorio());
-        System.out.println(relatorio.quantidadeDeEntradas());
+        List<Questao> prova = List.of(new Questao('A', 2), new Questao('B', 3),
+                new Questao('C', 5));
+        Correcao resultado = corrigir(prova, "adc");
+        System.out.println(resultado.pontos + "/" + resultado.maximo);
+        System.out.println(resultado.erros);
     }
 }

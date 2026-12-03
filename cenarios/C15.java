@@ -1,51 +1,57 @@
+import java.util.List;
+
 public class C15 {
-    interface Conteudo {
-        String ler();
+    interface Bebida {
+        int preco();
+        String descricao();
     }
-
-    static final class Texto implements Conteudo {
-        private final String base;
-        Texto(String base) {
-            if (base == null) throw new IllegalArgumentException("Texto ausente");
-            this.base = base;
+    static final class Cafe implements Bebida {
+        public int preco() {
+            return 400;
         }
-        public String ler() { return base; }
-    }
-
-    static final class Servico {
-        String preparar(Conteudo conteudo, boolean moldura, boolean selo) {
-            if (conteudo == null) {
-                throw new IllegalArgumentException("Conteúdo ausente");
-            }
-            String saida = conteudo.ler();
-            if (moldura && selo) {
-                saida = "<" + saida + ">";
-                saida = saida + "!";
-            } else if (moldura) {
-                saida = "<" + saida + ">";
-            } else if (selo) {
-                saida = saida + "!";
-            }
-            return saida;
-        }
-
-        boolean vazio(Conteudo conteudo, boolean primeira, boolean segunda) {
-            return preparar(conteudo, primeira, segunda).isEmpty();
-        }
-
-        int tamanho(Conteudo conteudo, boolean moldura, boolean selo) {
-            return preparar(conteudo, moldura, selo).length();
+        public String descricao() {
+            return "Café";
         }
     }
-
+    static final class Cha implements Bebida {
+        public int preco() {
+            return 300;
+        }
+        public String descricao() {
+            return "Chá";
+        }
+    }
+    static final class Pedido {
+        private final Bebida bebida;
+        private final int leite;
+        private final int chocolate;
+        Pedido(Bebida bebida, int leite, int chocolate) {
+            if (leite < 0 || chocolate < 0) throw new IllegalArgumentException();
+            this.bebida = bebida;
+            this.leite = leite;
+            this.chocolate = chocolate;
+        }
+        int preco() {
+            return bebida.preco() + leite * 80 + chocolate * 120;
+        }
+        String descricao() {
+            String texto = bebida.descricao();
+            for (int i = 0; i < leite; i++) texto += " + leite";
+            for (int i = 0; i < chocolate; i++) texto += " + chocolate";
+            return texto;
+        }
+        String recibo() {
+            return descricao() + " = " + preco() + " centavos";
+        }
+    }
     public static void main(String[] args) {
-        Conteudo conteudo = new Texto("mensagem");
-        Servico servico = new Servico();
-        System.out.println(servico.preparar(conteudo, false, false));
-        System.out.println(servico.preparar(conteudo, true, false));
-        System.out.println(servico.preparar(conteudo, false, true));
-        System.out.println(servico.preparar(conteudo, true, true));
-        System.out.println(servico.tamanho(conteudo, true, true));
-        System.out.println(servico.vazio(conteudo, false, false));
+        List<Pedido> pedidos = List.of(new Pedido(new Cafe(), 1, 2),
+                new Pedido(new Cha(), 0, 1), new Pedido(new Cafe(), 0, 0));
+        int total = 0;
+        for (Pedido pedido : pedidos) {
+            System.out.println(pedido.recibo());
+            total += pedido.preco();
+        }
+        System.out.println("Total: " + total);
     }
 }

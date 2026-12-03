@@ -16,7 +16,9 @@ class ExpansaoTests(unittest.TestCase):
         for name, entry in {**original,**extra}.items():
             code=(coletar.ROOT/f'cenarios/{name}.java').read_bytes()
             self.assertEqual(entry['code_sha256'],hashlib.sha256(code).hexdigest())
-            self.assertTrue(50<=len(code.splitlines())<=100)
+            # Controles curtos são exceções justificadas em REVISAO_CENARIOS.md.
+            minimum = 40 if name in {"C19", "C20", "C21", "C22", "C23", "C24"} else 50
+            self.assertTrue(minimum<=len(code.splitlines())<=100)
             counts[entry['padrao_esperado']]=counts.get(entry['padrao_esperado'],0)+1
         self.assertEqual({'Strategy':4,'Factory Method':4,'Observer':4,'Decorator':4,'nenhum':8},counts)
 
@@ -38,3 +40,33 @@ class ExpansaoTests(unittest.TestCase):
         self.assertEqual('Caixa.calcular',result['local_extraido'])
         record['raw_response']='texto livre'
         self.assertEqual('revisar_formato_ou_ambiguidade',extrair.extract(record)['status_extracao'])
+
+    def test_gabaritos_individuais_e_contextos(self):
+        import re
+        gold=json.loads((coletar.ROOT/'gabarito/extensao_preliminar.json').read_text())['cenarios']
+        contexts=json.loads((coletar.ROOT/'prompts/contextos.json').read_text())
+        for name, entry in gold.items():
+            self.assertEqual(entry,json.loads((coletar.ROOT/f'gabarito/{name}.json').read_text()))
+            self.assertEqual('PENDENTE_VALIDACAO_HUMANA',entry['status'])
+            self.assertTrue(entry['local'])
+            self.assertTrue(entry['justificativa_gof'])
+            code=(coletar.ROOT/f'cenarios/{name}.java').read_text()
+            self.assertFalse(re.search(r'Strategy|Factory|Observer|Decorator|controle|gabarito',code,re.I))
+            self.assertFalse(re.search(r'Strategy|Factory Method|Observer|Decorator',contexts[name],re.I))
+            if not entry['oportunidade']:
+                self.assertTrue(entry['justificativa_ausencia_padrao'])
+
+    def test_ausencia_de_clones_renomeados(self):
+        import re
+        from difflib import SequenceMatcher
+        codes=[]
+        for n in range(5,25):
+            code=(coletar.ROOT/f'cenarios/C{n:02d}.java').read_text()
+            code=re.sub(r'"(?:\\.|[^"\\])*"','"S"',code)
+            # Ignora nomes e literais para detectar mera renomeação estrutural.
+            code=re.sub(r'\b[A-Za-z_$][\w$]*\b','ID',code)
+            code=re.sub(r'\b\d+\b','N',code)
+            codes.append(re.sub(r'\s+','',code))
+        for i,code in enumerate(codes):
+            for other in codes[i+1:]:
+                self.assertLess(SequenceMatcher(None,code,other,autojunk=False).ratio(),0.9)

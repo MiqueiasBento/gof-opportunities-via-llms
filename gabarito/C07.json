@@ -1,0 +1,15 @@
+{
+  "id": "C07",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Strategy",
+  "problema": "Duas formas de distribuir palavras em linhas compartilham validação, mas mantêm algoritmos distintos dentro da mesma operação.",
+  "local": "Paragrafo.distribuir",
+  "justificativa_gof": "Strategy permite variar algoritmos de composição usados por um cliente, como distribuição de texto. As variantes preservam as palavras e o limite de largura, mas diferem em como agrupam conteúdo.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "Os modos são algoritmos alternativos, não estados de um documento.",
+  "code_sha256": "15cfba0f446ec846bc9a208e4016da14a18a4136cb3829741b14b870f26ec95f"
+}

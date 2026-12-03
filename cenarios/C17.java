@@ -1,51 +1,57 @@
+import java.util.Arrays;
+
 public class C17 {
-    interface Conteudo {
-        String ler();
+    interface Canal {
+        void gravar(byte[] dados);
+        byte[] ler();
     }
-
-    static final class Texto implements Conteudo {
-        private final String base;
-        Texto(String base) {
-            if (base == null) throw new IllegalArgumentException("Texto ausente");
-            this.base = base;
+    static final class Memoria implements Canal {
+        private byte[] dados = new byte[0];
+        public void gravar(byte[] dados) {
+            this.dados = dados.clone();
         }
-        public String ler() { return base; }
+        public byte[] ler() {
+            return dados.clone();
+        }
     }
-
-    static final class Servico {
-        String preparar(Conteudo conteudo, boolean destaque, boolean assinatura) {
-            if (conteudo == null) {
-                throw new IllegalArgumentException("Conteúdo ausente");
+    static final class Arquivo {
+        private final Canal canal;
+        private final boolean inverter;
+        private final boolean marcar;
+        Arquivo(Canal canal, boolean inverter, boolean marcar) {
+            this.canal = canal;
+            this.inverter = inverter;
+            this.marcar = marcar;
+        }
+        void salvar(byte[] original) {
+            byte[] dados = original.clone();
+            if (inverter) {
+                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];
             }
-            String saida = conteudo.ler();
-            if (destaque && assinatura) {
-                saida = "<" + saida + ">";
-                saida = saida + "!";
-            } else if (destaque) {
-                saida = "<" + saida + ">";
-            } else if (assinatura) {
-                saida = saida + "!";
+            if (marcar) {
+                dados = Arrays.copyOf(dados, dados.length + 1);
+                dados[dados.length - 1] = 42;
             }
-            return saida;
+            canal.gravar(dados);
         }
-
-        boolean vazio(Conteudo conteudo, boolean primeira, boolean segunda) {
-            return preparar(conteudo, primeira, segunda).isEmpty();
-        }
-
-        int tamanho(Conteudo conteudo, boolean destaque, boolean assinatura) {
-            return preparar(conteudo, destaque, assinatura).length();
+        byte[] abrir() {
+            byte[] dados = canal.ler();
+            if (marcar) {
+                if (dados.length == 0 || dados[dados.length - 1] != 42)
+                    throw new IllegalStateException("Marca inválida");
+                dados = Arrays.copyOf(dados, dados.length - 1);
+            }
+            if (inverter) {
+                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];
+            }
+            return dados;
         }
     }
-
     public static void main(String[] args) {
-        Conteudo conteudo = new Texto("aviso");
-        Servico servico = new Servico();
-        System.out.println(servico.preparar(conteudo, false, false));
-        System.out.println(servico.preparar(conteudo, true, false));
-        System.out.println(servico.preparar(conteudo, false, true));
-        System.out.println(servico.preparar(conteudo, true, true));
-        System.out.println(servico.tamanho(conteudo, true, true));
-        System.out.println(servico.vazio(conteudo, false, false));
+        Canal canal = new Memoria();
+        Arquivo arquivo = new Arquivo(canal, true, true);
+        arquivo.salvar(new byte[] {10, 20, 30});
+        System.out.println(Arrays.toString(canal.ler()));
+        System.out.println(Arrays.toString(arquivo.abrir()));
     }
 }

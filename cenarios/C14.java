@@ -1,52 +1,57 @@
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class C14 {
-    static final class Registro {
-        private int valor;
-        private final List<String> historico = new ArrayList<>();
-        private final Quadro painel;
-        private final Diario auditoria;
-
-        Registro(Quadro painel, Diario auditoria) {
-            this.painel = painel;
-            this.auditoria = auditoria;
+    static final class Calendario {
+        private LocalDate data;
+        void mover(LocalDate nova) {
+            data = nova;
         }
-
-        void atualizar(int novoValor) {
-            if (novoValor < 0) throw new IllegalArgumentException("Negativo");
-            if (valor == novoValor) return;
-            valor = novoValor;
-            historico.add("fila=" + valor);
-            painel.exibir(valor);
-            auditoria.gravar(valor);
+        LocalDate data() {
+            return data;
         }
-
-        int valor() { return valor; }
-        int mudancas() { return historico.size(); }
     }
-
-    static final class Quadro {
-        private int ultimo;
-        void exibir(int valor) { ultimo = valor; }
-        int ultimo() { return ultimo; }
+    static final class Correio {
+        private final List<String> mensagens = new ArrayList<>();
+        void avisar(String nome, LocalDate data) {
+            mensagens.add(nome + ": " + data);
+        }
+        int enviadas() {
+            return mensagens.size();
+        }
     }
-
-    static final class Diario {
-        private final List<Integer> eventos = new ArrayList<>();
-        void gravar(int valor) { eventos.add(valor); }
-        int quantidade() { return eventos.size(); }
+    static final class Compromisso {
+        private final String nome;
+        private LocalDate data;
+        private final Calendario calendario;
+        private final Correio correio;
+        Compromisso(String nome, LocalDate data, Calendario calendario, Correio correio) {
+            this.nome = nome;
+            this.data = data;
+            this.calendario = calendario;
+            this.correio = correio;
+            calendario.mover(data);
+        }
+        void remarcar(LocalDate nova) {
+            if (nova.equals(data)) return;
+            data = nova;
+            calendario.mover(nova);
+            correio.avisar(nome, nova);
+        }
+        LocalDate data() {
+            return data;
+        }
     }
-
     public static void main(String[] args) {
-        Quadro painel = new Quadro();
-        Diario auditoria = new Diario();
-        Registro registro = new Registro(painel, auditoria);
-        registro.atualizar(2);
-        registro.atualizar(5);
-        System.out.println(registro.valor());
-        System.out.println(registro.mudancas());
-        System.out.println(painel.ultimo());
-        System.out.println(auditoria.quantidade());
+        Calendario calendario = new Calendario();
+        Correio correio = new Correio();
+        Compromisso reuniao = new Compromisso("Equipe", LocalDate.of(2026, 10, 1),
+                calendario, correio);
+        reuniao.remarcar(LocalDate.of(2026, 10, 2));
+        reuniao.remarcar(LocalDate.of(2026, 10, 2));
+        System.out.println(reuniao.data());
+        System.out.println(calendario.data());
+        System.out.println(correio.enviadas());
     }
 }

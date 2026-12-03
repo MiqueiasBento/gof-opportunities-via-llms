@@ -1,0 +1,15 @@
+{
+  "id": "C09",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Factory Method",
+  "problema": "A rotina comum escolhe tipos concretos de sessão e acessa configuração da subclasse remota.",
+  "local": "Sincronizacao.executar; SincronizacaoLocal; SincronizacaoRemota",
+  "justificativa_gof": "Uma classe que executa um fluxo reutilizável pode delegar às subclasses a especificação da sessão concreta que cria. Produtos têm operação comum, mas construção e armazenamento diferentes.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "O canal remoto é simulado localmente; a oportunidade é criação de sessão, não transporte de rede.",
+  "code_sha256": "376f990578aef2f8757c88d0c4494e668e56c155772bb9dce3e3602e6de6b07e"
+}

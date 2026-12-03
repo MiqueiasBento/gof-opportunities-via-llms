@@ -1,0 +1,15 @@
+{
+  "id": "C11",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Observer",
+  "problema": "Mudanças de matrícula repetem chamadas a consumidores concretos de disponibilidade.",
+  "local": "Turma.matricular; Turma.cancelar; vínculos com Painel e ListaDeEspera",
+  "justificativa_gof": "Observer se aplica quando múltiplos dependentes precisam reagir a mudanças da origem sem acoplamento a suas classes. Painel e lista usam os mesmos dados com reações distintas.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "Preservar política de aviso e inicialização; não assumir que cada vaga representa evento único.",
+  "code_sha256": "b0ec411fbb5da2b7203cc7c3170d7610a4bc5e7037dfa7f712262880e670bed0"
+}

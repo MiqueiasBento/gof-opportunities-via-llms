@@ -1,0 +1,15 @@
+{
+  "id": "C08",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Factory Method",
+  "problema": "A base de exportação conhece subclasses para decidir qual Documento instanciar.",
+  "local": "Exportacao.exportar; ExportacaoTexto; ExportacaoTabela",
+  "justificativa_gof": "A base organiza o fluxo comum e usa a interface Documento, mas deveria deixar subclasses especificarem o produto concreto. Factory Method oferece esse ponto de extensão de criação.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "Não confundir com Abstract Factory: há um único produto variável, Documento.",
+  "code_sha256": "af5020c893b4eaaddb519e9febb24a8a55d14379beed0d4952749e85d4bb466d"
+}

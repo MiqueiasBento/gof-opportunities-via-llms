@@ -2,51 +2,60 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class C13 {
-    static final class Registro {
-        private int valor;
-        private final List<String> historico = new ArrayList<>();
-        private final Tela painel;
-        private final Arquivo auditoria;
-
-        Registro(Tela painel, Arquivo auditoria) {
-            this.painel = painel;
-            this.auditoria = auditoria;
+    static final class Historico {
+        private final List<String> alteracoes = new ArrayList<>();
+        void salvar(String titulo) {
+            alteracoes.add(titulo);
         }
-
-        void atualizar(int novoValor) {
-            if (novoValor < 0) throw new IllegalArgumentException("Negativo");
-            if (valor == novoValor) return;
-            valor = novoValor;
-            historico.add("placar=" + valor);
-            painel.exibir(valor);
-            auditoria.gravar(valor);
+        int tamanho() {
+            return alteracoes.size();
         }
-
-        int valor() { return valor; }
-        int mudancas() { return historico.size(); }
     }
-
-    static final class Tela {
-        private int ultimo;
-        void exibir(int valor) { ultimo = valor; }
-        int ultimo() { return ultimo; }
+    static final class Contador {
+        private int palavras;
+        void calcular(String titulo) {
+            palavras = titulo.isBlank() ? 0 : titulo.trim().split(" +").length;
+        }
+        int palavras() {
+            return palavras;
+        }
     }
-
-    static final class Arquivo {
-        private final List<Integer> eventos = new ArrayList<>();
-        void gravar(int valor) { eventos.add(valor); }
-        int quantidade() { return eventos.size(); }
+    static final class Documento {
+        private String titulo = "";
+        String titulo() {
+            return titulo;
+        }
+        void renomear(String titulo) {
+            this.titulo = titulo;
+        }
     }
-
+    static final class Editor {
+        private final Documento documento;
+        private final Historico historico;
+        private final Contador contador;
+        Editor(Documento documento, Historico historico, Contador contador) {
+            this.documento = documento;
+            this.historico = historico;
+            this.contador = contador;
+        }
+        void digitar(String titulo) {
+            documento.renomear(titulo);
+            historico.salvar(documento.titulo());
+            contador.calcular(documento.titulo());
+        }
+        void limpar() {
+            documento.renomear("");
+            historico.salvar(documento.titulo());
+            contador.calcular(documento.titulo());
+        }
+    }
     public static void main(String[] args) {
-        Tela painel = new Tela();
-        Arquivo auditoria = new Arquivo();
-        Registro registro = new Registro(painel, auditoria);
-        registro.atualizar(2);
-        registro.atualizar(5);
-        System.out.println(registro.valor());
-        System.out.println(registro.mudancas());
-        System.out.println(painel.ultimo());
-        System.out.println(auditoria.quantidade());
+        Historico historico = new Historico();
+        Contador contador = new Contador();
+        Editor editor = new Editor(new Documento(), historico, contador);
+        editor.digitar("Relatório do campus");
+        System.out.println(contador.palavras());
+        editor.limpar();
+        System.out.println(historico.tamanho());
     }
 }

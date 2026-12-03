@@ -1,0 +1,15 @@
+{
+  "id": "C19",
+  "tipo": "controle",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": false,
+  "padrao_esperado": "nenhum",
+  "problema": "Verificação direta de intervalo e valor de uma hospedagem.",
+  "local": "Hospedagem.noites; Hospedagem.valor; Hospedagem.sobrepoe; disponivel",
+  "justificativa_gof": "O cálculo tem uma única regra e a disponibilidade percorre reservas de um quarto. Não há família de algoritmos, objetos com transições complexas ou construção variável a resolver com um novo padrão.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": "O cálculo tem uma única regra e a disponibilidade percorre reservas de um quarto. Não há família de algoritmos, objetos com transições complexas ou construção variável a resolver com um novo padrão.",
+  "ressalva": "Não inferir tarifas dinâmicas, notificações ou sistemas de pagamento.",
+  "code_sha256": "e9d4325ef967c97071b4a0dc781686e19f8977751e46f7c09f3932019a64d264"
+}

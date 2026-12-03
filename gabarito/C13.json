@@ -1,0 +1,15 @@
+{
+  "id": "C13",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Observer",
+  "problema": "Operações de edição sincronizam manualmente documento, histórico e contador.",
+  "local": "Editor.digitar; Editor.limpar; Documento.renomear",
+  "justificativa_gof": "Observer desacopla um objeto de dependentes que precisam ser atualizados quando ele muda. O histórico e a contagem são reações distintas à alteração do título.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "Registrar se uma notificação por alteração atende também o futuro desfazer; não presumir Command como solução principal apenas pelo contexto.",
+  "code_sha256": "f4cf352c0b14d5a9d5178e1e221d584e2ee0db0016b1c42eddecf997fdbf1b47"
+}

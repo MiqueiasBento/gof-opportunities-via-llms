@@ -1,0 +1,15 @@
+{
+  "id": "C12",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Observer",
+  "problema": "A sincronização de gráfico e alarme é responsabilidade de um único caminho de atualização, fora da estação.",
+  "local": "Coletor.executar; Estacao.receber; Grafico.incluir; Alarme.examinar",
+  "justificativa_gof": "Múltiplas visões dependem de uma mesma origem. Observer permite notificar dependentes quando a origem recebe leituras, sem obrigar cada produtor a conhecer todas as visões.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "Identificar a necessidade na origem e nos caminhos de atualização; não apenas mover chamadas para outro controlador.",
+  "code_sha256": "58a36c4daee111eb81e8450c39637fe7b94db35232f170c069a9235dab385518"
+}

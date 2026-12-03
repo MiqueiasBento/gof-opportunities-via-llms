@@ -1,0 +1,15 @@
+{
+  "id": "C15",
+  "tipo": "positivo",
+  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "oportunidade": true,
+  "padrao_esperado": "Decorator",
+  "problema": "Adicionais repetíveis combinam custo e descrição em uma classe central que cresce com cada novo ingrediente.",
+  "local": "Pedido.preco; Pedido.descricao; Bebida",
+  "justificativa_gof": "Decorator permite acrescentar responsabilidades a instâncias individuais, combinando acréscimos e repetindo-os sem subclasses para todas as combinações. Uma bebida e seus acréscimos devem oferecer preço e descrição coerentes.",
+  "alternativas_aceitaveis": [],
+  "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
+  "justificativa_ausencia_padrao": null,
+  "ressalva": "Em cardápio fixo, uma lista de itens simples pode bastar; justificar benefício da composição de responsabilidades.",
+  "code_sha256": "926b3b26c43a5e3df0b0b918f48e041b153e3d7358be154107671ffdeadd9ddb"
+}

@@ -2,54 +2,57 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class C09 {
-    interface Saida {
-        String texto(String referencia);
+    interface Sessao {
+        void enviar(String mensagem);
+        List<String> finalizar();
     }
-
-    static final class SaidaInterna implements Saida {
-        public String texto(String referencia) {
-            return "Interna: " + referencia;
+    static final class SessaoLocal implements Sessao {
+        private final List<String> linhas = new ArrayList<>();
+        public void enviar(String mensagem) {
+            linhas.add("LOCAL " + mensagem);
+        }
+        public List<String> finalizar() {
+            return List.copyOf(linhas);
         }
     }
-
-    static final class SaidaExterna implements Saida {
-        public String texto(String referencia) {
-            return "Externa: " + referencia;
+    static final class SessaoRemota implements Sessao {
+        private final String endereco;
+        private final List<String> fila = new ArrayList<>();
+        SessaoRemota(String endereco) {
+            this.endereco = endereco;
+        }
+        public void enviar(String mensagem) {
+            fila.add(endereco + " <- " + mensagem);
+        }
+        public List<String> finalizar() {
+            return List.copyOf(fila);
         }
     }
-
-    static abstract class Operacao {
-        private final List<String> historico = new ArrayList<>();
-        final String executar(String referencia) {
-            if (referencia == null || referencia.isBlank()) {
-                throw new IllegalArgumentException("Referência vazia");
+    static abstract class Sincronizacao {
+        final List<String> executar(List<String> registros) {
+            Sessao sessao;
+            if (this instanceof SincronizacaoLocal) {
+                sessao = new SessaoLocal();
+            } else if (this instanceof SincronizacaoRemota) {
+                sessao = new SessaoRemota(((SincronizacaoRemota) this).endereco);
+            } else throw new IllegalStateException("Canal desconhecido");
+            int sequencia = 0;
+            for (String registro : registros) {
+                if (!registro.isBlank()) sessao.enviar(++sequencia + ":" + registro);
             }
-            Saida saida;
-            if (this instanceof OperacaoInterna) {
-                saida = new SaidaInterna();
-            } else if (this instanceof OperacaoExterna) {
-                saida = new SaidaExterna();
-            } else {
-                throw new IllegalStateException("Operação desconhecida");
-            }
-            String texto = saida.texto(referencia);
-            historico.add(texto);
-            return texto;
-        }
-        final int total() {
-            return historico.size();
+            return sessao.finalizar();
         }
     }
-
-    static final class OperacaoInterna extends Operacao { }
-    static final class OperacaoExterna extends Operacao { }
-
+    static final class SincronizacaoLocal extends Sincronizacao { }
+    static final class SincronizacaoRemota extends Sincronizacao {
+        final String endereco;
+        SincronizacaoRemota(String endereco) {
+            this.endereco = endereco;
+        }
+    }
     public static void main(String[] args) {
-        List<Operacao> operacoes = List.of(new OperacaoInterna(),
-                new OperacaoExterna());
-        for (Operacao operacao : operacoes) {
-            System.out.println(operacao.executar("protocolo-001"));
-            System.out.println(operacao.total());
-        }
+        List<String> dados = List.of("Ana", "", "Bia");
+        System.out.println(new SincronizacaoLocal().executar(dados));
+        System.out.println(new SincronizacaoRemota("fila-campus").executar(dados));
     }
 }
