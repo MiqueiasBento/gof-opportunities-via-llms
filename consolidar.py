@@ -73,6 +73,14 @@ def consolidate(source, output, gold_path, evaluations_path=None):
         raise ValueError("Testes de infraestrutura não admitem avaliação científica.")
     gold_text = gold_path.read_text(encoding="utf-8")
     gold = json.loads(gold_text)
+    extension_path = gold_path.parent / "extensao_preliminar.json"
+    if extension_path.exists():
+        extension = json.loads(extension_path.read_text(encoding="utf-8"))
+        overlap = set(gold["cenarios"]) & set(extension["cenarios"])
+        if overlap:
+            raise ValueError(f"Cenários duplicados nos gabaritos: {sorted(overlap)}")
+        gold["cenarios"].update(extension["cenarios"])
+        gold_text += extension_path.read_text(encoding="utf-8")
     records = read_records(source)
     if any(record["mode"] != mode for record in records):
         raise ValueError("Mistura de modos detectada nos registros.")

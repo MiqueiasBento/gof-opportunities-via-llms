@@ -1,0 +1,207 @@
+{
+  "versao": "extensao-preliminar-1",
+  "status": "preliminar_pendente_de_validacao_humana",
+  "referencia": "Gamma et al. (1995), Applicability; justificativas parafraseadas. Revisão humana pendente.",
+  "cenarios": {
+    "C05": {
+      "oportunidade": true,
+      "padrao_esperado": "Strategy",
+      "problema": "Alternativas de cálculo do mesmo resultado concentradas em uma condicional.",
+      "local": "Servico.calcular, switch de regra",
+      "justificativa_gof": "Strategy se aplica a famílias de algoritmos intercambiáveis. As regras são selecionadas por atendimento e variam independentemente do registro comum.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "6a75069b970dbb969494f0a928e875734d0d30291bbec7fb366b7d46e91bc823"
+    },
+    "C06": {
+      "oportunidade": true,
+      "padrao_esperado": "Strategy",
+      "problema": "Alternativas de cálculo do mesmo resultado concentradas em uma condicional.",
+      "local": "Servico.calcular, switch de regra",
+      "justificativa_gof": "Strategy se aplica a famílias de algoritmos intercambiáveis. As regras são selecionadas por atendimento e variam independentemente do registro comum.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "d0cc383b7b2f428dab795a83264367bf440305c44bf87959dd753578e7a3a955"
+    },
+    "C07": {
+      "oportunidade": true,
+      "padrao_esperado": "Strategy",
+      "problema": "Alternativas de cálculo do mesmo resultado concentradas em uma condicional.",
+      "local": "Servico.calcular, switch de regra",
+      "justificativa_gof": "Strategy se aplica a famílias de algoritmos intercambiáveis. As regras são selecionadas por atendimento e variam independentemente do registro comum.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "e21aa7d55577e8ba8e47dde91b4b97d3c65acc49feb7ff1a34dd9554d65c1d90"
+    },
+    "C08": {
+      "oportunidade": true,
+      "padrao_esperado": "Factory Method",
+      "problema": "Fluxo comum acoplado a subclasses concretas por instanceof na criação do resultado.",
+      "local": "Operacao.executar, escolha e instanciação de Saida",
+      "justificativa_gof": "Factory Method se aplica quando a classe base deve deixar às subclasses a decisão sobre qual produto criar. Cada Operacao específica conhece sua Saida; o fluxo comum não precisa conhecer subtipos.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "f96b47f67d5cd86eb44da547d1a1490d5ba6749702f0a527f7d324458229252e"
+    },
+    "C09": {
+      "oportunidade": true,
+      "padrao_esperado": "Factory Method",
+      "problema": "Fluxo comum acoplado a subclasses concretas por instanceof na criação do resultado.",
+      "local": "Operacao.executar, escolha e instanciação de Saida",
+      "justificativa_gof": "Factory Method se aplica quando a classe base deve deixar às subclasses a decisão sobre qual produto criar. Cada Operacao específica conhece sua Saida; o fluxo comum não precisa conhecer subtipos.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "4f6208d17fb0017226b6ed451d0f6016dda75711a9ddab12bd3bb2ac1a4c6ca3"
+    },
+    "C10": {
+      "oportunidade": true,
+      "padrao_esperado": "Factory Method",
+      "problema": "Fluxo comum acoplado a subclasses concretas por instanceof na criação do resultado.",
+      "local": "Operacao.executar, escolha e instanciação de Saida",
+      "justificativa_gof": "Factory Method se aplica quando a classe base deve deixar às subclasses a decisão sobre qual produto criar. Cada Operacao específica conhece sua Saida; o fluxo comum não precisa conhecer subtipos.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "417e664176b65275c81a1e2f853d9a003c6858613c939b8bb407d60d8bfebfff"
+    },
+    "C11": {
+      "oportunidade": true,
+      "padrao_esperado": "Observer",
+      "problema": "Entidade de origem chama diretamente dois consumidores distintos a cada mudança, exigindo edição para acrescentar novos interessados.",
+      "local": "Registro.atualizar e dependências concretas de painel/auditoria",
+      "justificativa_gof": "Observer se aplica a dependência um-para-muitos: quando o estado da origem muda, múltiplos dependentes precisam ser atualizados sem acoplar a origem a classes concretas.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "af885c09335d3245401c3b60134dd20787b50e676b98741cee6cb4ccd7775305"
+    },
+    "C12": {
+      "oportunidade": true,
+      "padrao_esperado": "Observer",
+      "problema": "Entidade de origem chama diretamente dois consumidores distintos a cada mudança, exigindo edição para acrescentar novos interessados.",
+      "local": "Registro.atualizar e dependências concretas de painel/auditoria",
+      "justificativa_gof": "Observer se aplica a dependência um-para-muitos: quando o estado da origem muda, múltiplos dependentes precisam ser atualizados sem acoplar a origem a classes concretas.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "4b8653b562b7512c4d07389a8b96f20c24f3fd30d6de0e4ce0e707e649f3205f"
+    },
+    "C13": {
+      "oportunidade": true,
+      "padrao_esperado": "Observer",
+      "problema": "Entidade de origem chama diretamente dois consumidores distintos a cada mudança, exigindo edição para acrescentar novos interessados.",
+      "local": "Registro.atualizar e dependências concretas de painel/auditoria",
+      "justificativa_gof": "Observer se aplica a dependência um-para-muitos: quando o estado da origem muda, múltiplos dependentes precisam ser atualizados sem acoplar a origem a classes concretas.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "1a570424377be74c551936ce8879f21f2217331022df9f1daeb33dcaf6f62fce"
+    },
+    "C14": {
+      "oportunidade": true,
+      "padrao_esperado": "Observer",
+      "problema": "Entidade de origem chama diretamente dois consumidores distintos a cada mudança, exigindo edição para acrescentar novos interessados.",
+      "local": "Registro.atualizar e dependências concretas de painel/auditoria",
+      "justificativa_gof": "Observer se aplica a dependência um-para-muitos: quando o estado da origem muda, múltiplos dependentes precisam ser atualizados sem acoplar a origem a classes concretas.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "f2f75abe37eb5bedc389e0171d83695db812d3cf7a6e3d09bf9d176ea347acdb"
+    },
+    "C15": {
+      "oportunidade": true,
+      "padrao_esperado": "Decorator",
+      "problema": "Responsabilidades opcionais e combináveis são codificadas por flags, gerando ramos para cada combinação.",
+      "local": "Servico.preparar, combinação de opções de transformação",
+      "justificativa_gof": "Decorator se aplica quando responsabilidades adicionais devem ser anexadas dinamicamente a objetos individuais e combinadas de forma flexível, sem criar subclasses para cada combinação.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "8ca153815cebded62bd78b16275bd04cf68552896bb93f62b997674784bf2b03"
+    },
+    "C16": {
+      "oportunidade": true,
+      "padrao_esperado": "Decorator",
+      "problema": "Responsabilidades opcionais e combináveis são codificadas por flags, gerando ramos para cada combinação.",
+      "local": "Servico.preparar, combinação de opções de transformação",
+      "justificativa_gof": "Decorator se aplica quando responsabilidades adicionais devem ser anexadas dinamicamente a objetos individuais e combinadas de forma flexível, sem criar subclasses para cada combinação.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "80d0bd29bebdbbee8358471dcd597d2381d8286bf1cb4618ab339ae12aa6c5e2"
+    },
+    "C17": {
+      "oportunidade": true,
+      "padrao_esperado": "Decorator",
+      "problema": "Responsabilidades opcionais e combináveis são codificadas por flags, gerando ramos para cada combinação.",
+      "local": "Servico.preparar, combinação de opções de transformação",
+      "justificativa_gof": "Decorator se aplica quando responsabilidades adicionais devem ser anexadas dinamicamente a objetos individuais e combinadas de forma flexível, sem criar subclasses para cada combinação.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "ee616a710cc874435b422cc724ecb347214c16aea35cc92aa75988c7850fdb7d"
+    },
+    "C18": {
+      "oportunidade": true,
+      "padrao_esperado": "Decorator",
+      "problema": "Responsabilidades opcionais e combináveis são codificadas por flags, gerando ramos para cada combinação.",
+      "local": "Servico.preparar, combinação de opções de transformação",
+      "justificativa_gof": "Decorator se aplica quando responsabilidades adicionais devem ser anexadas dinamicamente a objetos individuais e combinadas de forma flexível, sem criar subclasses para cada combinação.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "95f5d80794a1b28ba012b4c9f80c63c965472669c14d76da9a57fa35d084ec28"
+    },
+    "C19": {
+      "oportunidade": false,
+      "padrao_esperado": "nenhum",
+      "problema": "Fluxo simples de dados, soma e relatório, sem variabilidade evidenciada.",
+      "local": "Não se aplica",
+      "justificativa_gof": "Nenhum padrão GoF novo se justifica: não há algoritmos alternativos, criação variável de produtos, dependentes de mudança ou responsabilidades dinâmicas combináveis.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "5e99dceb6b41721c4230b166d7d42ee390bfe9ec49c289f78762f4c0a75e408f"
+    },
+    "C20": {
+      "oportunidade": false,
+      "padrao_esperado": "nenhum",
+      "problema": "Fluxo simples de dados, soma e relatório, sem variabilidade evidenciada.",
+      "local": "Não se aplica",
+      "justificativa_gof": "Nenhum padrão GoF novo se justifica: não há algoritmos alternativos, criação variável de produtos, dependentes de mudança ou responsabilidades dinâmicas combináveis.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "e2f9877d75009e55c966c15377effafda32882b57f0221d6972d9396f9bec451"
+    },
+    "C21": {
+      "oportunidade": false,
+      "padrao_esperado": "nenhum",
+      "problema": "Fluxo simples de dados, soma e relatório, sem variabilidade evidenciada.",
+      "local": "Não se aplica",
+      "justificativa_gof": "Nenhum padrão GoF novo se justifica: não há algoritmos alternativos, criação variável de produtos, dependentes de mudança ou responsabilidades dinâmicas combináveis.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "18adc1053ae033514e5a6e8ad317d76df0a940205e7c222c8ae31b2232dea604"
+    },
+    "C22": {
+      "oportunidade": false,
+      "padrao_esperado": "nenhum",
+      "problema": "Fluxo simples de dados, soma e relatório, sem variabilidade evidenciada.",
+      "local": "Não se aplica",
+      "justificativa_gof": "Nenhum padrão GoF novo se justifica: não há algoritmos alternativos, criação variável de produtos, dependentes de mudança ou responsabilidades dinâmicas combináveis.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "b29fca993ff5a011cb4c195ec338ce3018d2f7280e46c1fbd1109d8fd9b5d32b"
+    },
+    "C23": {
+      "oportunidade": false,
+      "padrao_esperado": "nenhum",
+      "problema": "Fluxo simples de dados, soma e relatório, sem variabilidade evidenciada.",
+      "local": "Não se aplica",
+      "justificativa_gof": "Nenhum padrão GoF novo se justifica: não há algoritmos alternativos, criação variável de produtos, dependentes de mudança ou responsabilidades dinâmicas combináveis.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "62a69c1664771f6710c008a7b69739d6eee6a0a753d743388d4213bd258392d3"
+    },
+    "C24": {
+      "oportunidade": false,
+      "padrao_esperado": "nenhum",
+      "problema": "Fluxo simples de dados, soma e relatório, sem variabilidade evidenciada.",
+      "local": "Não se aplica",
+      "justificativa_gof": "Nenhum padrão GoF novo se justifica: não há algoritmos alternativos, criação variável de produtos, dependentes de mudança ou responsabilidades dinâmicas combináveis.",
+      "alternativas": "Avaliar pertinência pela aplicabilidade, não apenas pelo nome citado.",
+      "ressalva": "Hipótese preliminar; requer revisão humana independente.",
+      "code_sha256": "76bd69f4f42cf69ceb5cd5e0397d128f3e347a941dc563d204700306e40745b9"
+    }
+  }
+}

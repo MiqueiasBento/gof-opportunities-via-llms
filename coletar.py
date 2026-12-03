@@ -241,8 +241,8 @@ def positive_int(value):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cenario", nargs="+", choices=["C01", "C02", "C03", "C04"],
-                        default=["C01", "C02", "C03", "C04"])
+    available = sorted(path.stem for path in (ROOT / "cenarios").glob("C*.java"))
+    parser.add_argument("--cenario", nargs="+", choices=available, default=available)
     parser.add_argument("--modelo", nargs="+", choices=list(MODELS), default=list(MODELS))
     parser.add_argument("--prompt", nargs="+", choices=["P1", "P2"], default=["P1", "P2"])
     parser.add_argument("--repeticoes", type=int, choices=[1, 2, 3], default=1,

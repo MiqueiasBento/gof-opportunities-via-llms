@@ -228,3 +228,7 @@ Os valores suportados devem ser confirmados novamente quando a coleta real for e
 ## Migração do Gemini em 25/11/2026
 
 Após oito erros HTTP 404 informando indisponibilidade do Gemini 2.5 Flash para novos usuários, o modelo foi alterado para `gemini-3.8-flash`. O parâmetro `thinkingBudget=1024` foi substituído por `thinkingLevel=low`. Os registros antigos foram preservados; o modelo e os parâmetros novos produzem IDs distintos. As respostas Groq existentes continuam reutilizáveis na retomada. Esta mudança deve constar do protocolo do artigo. Testes reais de disponibilidade ficam em `respostas/disponibilidade/`, fora dos registros experimentais.
+
+## Ampliação para 24 cenários (03/12/2026)
+
+Leia [o inventário e o procedimento de conclusão](analise/INVENTARIO_2026-12-03.md). A extensão C05–C24 e seus gabaritos ainda aguardam revisão humana e congelamento; nenhuma chamada real deve ser iniciada antes disso. A coleta preserva as respostas anteriores e, após a revisão, `python3 coletar.py --repeticoes 3` cobre a matriz completa. `python3 extrair.py` extrai campos declarados pelo modelo para revisão manual.
