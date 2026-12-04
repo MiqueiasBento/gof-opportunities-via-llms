@@ -282,3 +282,7 @@ começam vazios e não são sobrescritos depois de preenchidos. A auditoria mant
 hashes dos arquivos originais e usa somente as 288 células atuais; os oito erros
 históricos do Gemini 2.5 ficam fora dos resultados. Notas de justificativa e
 julgamentos de localização continuam dependentes de avaliação humana.
+
+Para iniciar a revisão pela equipe, use o
+[guia rápido da avaliação humana](analise/avaliacao_final/GUIA_RAPIDO_AVALIACAO.md),
+que reúne o passo a passo, a rubrica, a divisão das planilhas e os links dos resultados.
