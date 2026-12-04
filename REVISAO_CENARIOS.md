@@ -18,18 +18,20 @@ Os resultados abaixo são exclusivamente técnicos. A distribuição de 24 casos
 | C10 | positivo | Factory Method | O algoritmo de layout de uma página depende de um subtipo concreto para construir blocos. | Pagina.montar; PaginaFotos | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
 | C11 | positivo | Observer | Mudanças de matrícula repetem chamadas a consumidores concretos de disponibilidade. | Turma.matricular; Turma.cancelar; vínculos com Painel e ListaDeEspera | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
 | C12 | positivo | Observer | A sincronização de gráfico e alarme é responsabilidade de um único caminho de atualização, fora da estação. | Coletor.executar; Estacao.receber; Grafico.incluir; Alarme.examinar | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
-| C13 | positivo | Observer | Operações de edição sincronizam manualmente documento, histórico e contador. | Editor.digitar; Editor.limpar; Documento.renomear | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
+| C13 | positivo | Observer | Histórico e contador fazem polling da versão do documento e perdem alterações entre consultas (reescrito em 04/12). | Documento.renomear; Historico.verificar; Contador.verificar | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
 | C14 | positivo | Observer | O compromisso contém referências concretas às integrações de calendário e correio. | Compromisso.remarcar; Calendario.mover; Correio.avisar | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
 | C15 | positivo | Decorator | Adicionais repetíveis combinam custo e descrição em uma classe central que cresce com cada novo ingrediente. | Pedido.preco; Pedido.descricao; Bebida | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
 | C16 | positivo | Decorator | Cache e auditoria opcionais são reunidos em uma classe que não oferece a mesma interface do repositório. | Consulta.buscar; Repositorio | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
 | C17 | positivo | Decorator | Transformações opcionais e reversíveis de bytes são centralizadas em ambos os sentidos de E/S. | Arquivo.salvar; Arquivo.abrir; Canal | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
-| C18 | positivo | Decorator | Borda e margem são responsabilidades combináveis que precisam manter largura e desenho em acordo. | Celula.largura; Celula.desenhar; Trecho | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
+| C18 | positivo | Decorator | Destaque, margem e borda combinados por flags com ordem fixa (destaque acrescentado em 04/12). | Celula.largura; Celula.desenhar; Trecho | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
 | C19 | controle | nenhum | Verificação direta de intervalo e valor de uma hospedagem. | Hospedagem.noites; Hospedagem.valor; Hospedagem.sobrepoe; disponivel | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
 | C20 | controle | nenhum | Importação local de inteiros com diagnóstico de linhas inválidas. | importar; Resultado.soma | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
 | C21 | controle | nenhum | Manutenção de saldos e consulta explícita dos produtos abaixo do mínimo. | Estoque.entrada; Estoque.retirar; Estoque.imprimirBaixos | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
 | C22 | controle | nenhum | Conversão de três unidades físicas e verificação de limite absoluto. | Amostra.celsius; converter | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
 | C23 | controle | nenhum | Cálculo de comprimento de uma sequência de pontos e consulta em retângulo. | Percurso.distancia; Percurso.dentro | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
 | C24 | controle | nenhum | Correção de respostas com pesos fixos e lista das questões erradas. | corrigir; Questao; Correcao | OK — isolada, Java 11 | OK — exit 0 | PENDENTE_VALIDACAO_HUMANA |
+
+> **Atualização 04/12/2026:** C13 reescrito, C18 ampliado e gabaritos de C08, C12 e C16 ajustados após revisão assistida por LLM. Ver `analise/REVISAO_LLM_GABARITOS.md`. A validação humana continua pendente.
 
 ## Organização dos gabaritos
 

@@ -10,6 +10,6 @@
   "alternativas_aceitaveis": [],
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": null,
-  "ressalva": "Identificar a necessidade na origem e nos caminhos de atualização; não apenas mover chamadas para outro controlador.",
+  "ressalva": "Sob P1 há um único produtor e a sincronização está centralizada; a evidência depende sobretudo do contexto P2 (novas fontes de leitura). Identificar a necessidade na origem; não apenas mover chamadas para outro controlador.",
   "code_sha256": "58a36c4daee111eb81e8450c39637fe7b94db35232f170c069a9235dab385518"
 }

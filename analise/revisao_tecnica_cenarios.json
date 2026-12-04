@@ -5,10 +5,10 @@
   "arquivos_protegidos_verificados": 89,
   "maior_similaridade_heuristica": {
     "par": [
-      "C12",
-      "C13"
+      "C08",
+      "C09"
     ],
-    "indice": 0.8243992606284658
+    "indice": 0.818
   },
   "cenarios": {
     "C01": {
@@ -96,10 +96,10 @@
       "validacao_humana": "PENDENTE_VALIDACAO_HUMANA"
     },
     "C13": {
-      "code_sha256": "f4cf352c0b14d5a9d5178e1e221d584e2ee0db0016b1c42eddecf997fdbf1b47",
+      "code_sha256": "2b73179cdd131d871b93311fe63f08fe9abcb0bebb4050401a14a0cb4efaf8be",
       "compilacao": "OK",
       "main_exit_code": 0,
-      "stdout": "3\n2",
+      "stdout": "Versão: 4\nHistórico: 2\nPalavras: 0",
       "validacao_humana": "PENDENTE_VALIDACAO_HUMANA"
     },
     "C14": {
@@ -131,10 +131,10 @@
       "validacao_humana": "PENDENTE_VALIDACAO_HUMANA"
     },
     "C18": {
-      "code_sha256": "301579b78b60c73670880aebe4d890670388d7bd559c4ade67d49c9c1114b70a",
+      "code_sha256": "38959069f56ca175ba8cab3fb18fbcf41d44cda3148150626a73f86d2389d30b",
       "compilacao": "OK",
       "main_exit_code": 0,
-      "stdout": "| Total |\nLargura: 9\n  42  \nLargura: 6",
+      "stdout": "| Total |\nLargura: 9\n  *42*  \nLargura: 8\n|*7*|\nLargura: 5",
       "validacao_humana": "PENDENTE_VALIDACAO_HUMANA"
     },
     "C19": {
@@ -179,5 +179,6 @@
       "stdout": "7/10\n[2]",
       "validacao_humana": "PENDENTE_VALIDACAO_HUMANA"
     }
-  }
+  },
+  "atualizacao_2026_12_04": "C13 reescrito e C18 ampliado após revisão assistida por LLM (Claude); recompilados com javac 21 (--release 11). Validação humana continua pendente."
 }

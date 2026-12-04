@@ -10,6 +10,6 @@
   "alternativas_aceitaveis": [],
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": null,
-  "ressalva": "Não confundir com Abstract Factory: há um único produto variável, Documento.",
+  "ressalva": "Não confundir com Abstract Factory: há um único produto variável, Documento. Template Method já está presente (titulo()); uma resposta 'Template Method' cujo gancho seja a criação do Documento descreve o Factory Method e deve ser adjudicada, não pontuada automaticamente.",
   "code_sha256": "af5020c893b4eaaddb519e9febb24a8a55d14379beed0d4952749e85d4bb466d"
 }

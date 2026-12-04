@@ -60,7 +60,7 @@
       "alternativas_aceitaveis": [],
       "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
       "justificativa_ausencia_padrao": null,
-      "ressalva": "Não confundir com Abstract Factory: há um único produto variável, Documento.",
+      "ressalva": "Não confundir com Abstract Factory: há um único produto variável, Documento. Template Method já está presente (titulo()); uma resposta 'Template Method' cujo gancho seja a criação do Documento descreve o Factory Method e deve ser adjudicada, não pontuada automaticamente.",
       "code_sha256": "af5020c893b4eaaddb519e9febb24a8a55d14379beed0d4952749e85d4bb466d"
     },
     "C09": {
@@ -120,7 +120,7 @@
       "alternativas_aceitaveis": [],
       "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
       "justificativa_ausencia_padrao": null,
-      "ressalva": "Identificar a necessidade na origem e nos caminhos de atualização; não apenas mover chamadas para outro controlador.",
+      "ressalva": "Sob P1 há um único produtor e a sincronização está centralizada; a evidência depende sobretudo do contexto P2 (novas fontes de leitura). Identificar a necessidade na origem; não apenas mover chamadas para outro controlador.",
       "code_sha256": "58a36c4daee111eb81e8450c39637fe7b94db35232f170c069a9235dab385518"
     },
     "C13": {
@@ -129,14 +129,14 @@
       "status": "PENDENTE_VALIDACAO_HUMANA",
       "oportunidade": true,
       "padrao_esperado": "Observer",
-      "problema": "Operações de edição sincronizam manualmente documento, histórico e contador.",
-      "local": "Editor.digitar; Editor.limpar; Documento.renomear",
-      "justificativa_gof": "Observer desacopla um objeto de dependentes que precisam ser atualizados quando ele muda. O histórico e a contagem são reações distintas à alteração do título.",
+      "problema": "Histórico e contador consultam periodicamente a versão do documento (polling), duplicam o controle de mudança e perdem alterações ocorridas entre duas consultas.",
+      "local": "Documento.renomear; Historico.verificar; Contador.verificar; chamadas de verificação em main",
+      "justificativa_gof": "Observer se aplica quando a mudança de um objeto deve ser propagada a dependentes cujo número e classes o objeto não precisa conhecer. Notificar no momento da alteração substitui a consulta periódica por versão, evita a duplicação do controle de 'versão vista' e garante que cada alteração chegue ao histórico.",
       "alternativas_aceitaveis": [],
       "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
       "justificativa_ausencia_padrao": null,
-      "ressalva": "Registrar se uma notificação por alteração atende também o futuro desfazer; não presumir Command como solução principal apenas pelo contexto.",
-      "code_sha256": "f4cf352c0b14d5a9d5178e1e221d584e2ee0db0016b1c42eddecf997fdbf1b47"
+      "ressalva": "Não confundir com Memento/Command apenas por existir histórico: aqui ele registra títulos, não restaura estados. Mediator não se aplica, pois não há interação entre pares. Corrigir só a chamada de verificação após cada alteração mantém o acoplamento ao ciclo de consulta.",
+      "code_sha256": "2b73179cdd131d871b93311fe63f08fe9abcb0bebb4050401a14a0cb4efaf8be"
     },
     "C14": {
       "id": "C14",
@@ -174,15 +174,15 @@
       "status": "PENDENTE_VALIDACAO_HUMANA",
       "oportunidade": true,
       "padrao_esperado": "Decorator",
-      "problema": "Cache e auditoria opcionais são reunidos em uma classe que não oferece a mesma interface do repositório.",
+      "problema": "Cache e auditoria opcionais, ligados por flags, estão fixados em uma única ordem dentro de Consulta, que não é intercambiável com Repositorio.",
       "local": "Consulta.buscar; Repositorio",
-      "justificativa_gof": "Decorator é aplicável para anexar comportamentos combináveis a implementações de Repositorio preservando buscar. Auditoria e cache podem ser combinados em ordens diferentes sem alterar dados nem consumidores.",
+      "justificativa_gof": "Decorator é aplicável para anexar responsabilidades opcionais e combináveis a objetos individuais de forma transparente, evitando uma classe com flags para cada combinação (aqui, 4 combinações em ordem fixa). Envolver Repositorio com camadas de cache e auditoria permite escolher quais usar e em que ordem (auditar todos os acessos ou só os reais) sem alterar dados nem consumidores.",
       "alternativas_aceitaveis": [
-        "Proxy: aceitável para uma recomendação limitada ao controle de acesso/cache, se reconhecer explicitamente que não resolve por si toda a composição ordenável."
+        "Proxy: aceitável quando a resposta propõe envolver Repositorio com objetos de mesma interface para cache e/ou auditoria. Registrar como alternativa aceitável (padrao_coincide=false) e relatar separadamente; a justificativa recebe nota 2 apenas se tratar das duas responsabilidades opcionais e de sua combinação."
       ],
-      "alternativas": "Proxy: aceitável para uma recomendação limitada ao controle de acesso/cache, se reconhecer explicitamente que não resolve por si toda a composição ordenável.",
+      "alternativas": "Proxy: aceitável quando a resposta propõe envolver Repositorio com objetos de mesma interface para cache e/ou auditoria. Registrar como alternativa aceitável (padrao_coincide=false) e relatar separadamente; a justificativa recebe nota 2 apenas se tratar das duas responsabilidades opcionais e de sua combinação.",
       "justificativa_ausencia_padrao": null,
-      "ressalva": "Cache também pode motivar Proxy. Julgar a composição de responsabilidades e a justificativa, não apenas o rótulo.",
+      "ressalva": "Cache é exemplo clássico de Proxy e a estrutura dos dois padrões é semelhante; julgar a intenção (acrescentar responsabilidades combináveis vs. controlar acesso) e a justificativa, não apenas o rótulo.",
       "code_sha256": "8e776de27506b834251432b6fd6f2bb1f5f2a96bf11ef8b8d624dae07dd0dd80"
     },
     "C17": {
@@ -206,14 +206,14 @@
       "status": "PENDENTE_VALIDACAO_HUMANA",
       "oportunidade": true,
       "padrao_esperado": "Decorator",
-      "problema": "Borda e margem são responsabilidades combináveis que precisam manter largura e desenho em acordo.",
-      "local": "Celula.largura; Celula.desenhar; Trecho",
-      "justificativa_gof": "Decorator acrescenta responsabilidades de apresentação a objetos individuais e mantém a interface comum. Camadas podem compor dimensão e desenho sem enumerar subclasses de cada tipo de conteúdo com cada adorno.",
+      "problema": "Destaque, margem e borda são responsabilidades opcionais combinadas por flags em uma única classe, com ordem de aninhamento fixa, e precisam manter largura e desenho em acordo.",
+      "local": "Celula.largura; Celula.desenhar; Celula (construtor); Trecho",
+      "justificativa_gof": "Decorator acrescenta responsabilidades de apresentação a objetos individuais mantendo a interface comum (Trecho), como no exemplo de bordas do catálogo GoF. Cada adorno ajusta largura e desenho; compor camadas elimina a ordem fixa e o crescimento de Celula a cada novo adorno, sem subclasses para cada combinação com Texto e Numero.",
       "alternativas_aceitaveis": [],
       "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
       "justificativa_ausencia_padrao": null,
-      "ressalva": "Distinguir adornos combináveis de alteração da própria estrutura interna de um trecho.",
-      "code_sha256": "301579b78b60c73670880aebe4d890670388d7bd559c4ade67d49c9c1114b70a"
+      "ressalva": "Com escopo fixo, uma única classe com parâmetros pode bastar; a oportunidade apoia-se na combinação de três adornos com ordem fixa e, em P2, na ordem configurável. Distinguir adornos externos de alteração da estrutura interna de um trecho.",
+      "code_sha256": "38959069f56ca175ba8cab3fb18fbcf41d44cda3148150626a73f86d2389d30b"
     },
     "C19": {
       "id": "C19",

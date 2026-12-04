@@ -33,24 +33,28 @@ public class C18 {
         private final Trecho trecho;
         private final int margem;
         private final boolean borda;
-        Celula(Trecho trecho, int margem, boolean borda) {
+        private final boolean destaque;
+        Celula(Trecho trecho, int margem, boolean borda, boolean destaque) {
             if (margem < 0) throw new IllegalArgumentException();
             this.trecho = trecho;
             this.margem = margem;
             this.borda = borda;
+            this.destaque = destaque;
         }
         int largura() {
-            return trecho.largura() + margem * 2 + (borda ? 2 : 0);
+            return trecho.largura() + (destaque ? 2 : 0) + margem * 2 + (borda ? 2 : 0);
         }
         String desenhar() {
+            String conteudo = destaque ? "*" + trecho.desenhar() + "*" : trecho.desenhar();
             String espacos = " ".repeat(margem);
-            String resultado = espacos + trecho.desenhar() + espacos;
+            String resultado = espacos + conteudo + espacos;
             return borda ? "|" + resultado + "|" : resultado;
         }
     }
     public static void main(String[] args) {
-        List<Celula> celulas = List.of(new Celula(new Texto("Total"), 1, true),
-                new Celula(new Numero(42), 2, false));
+        List<Celula> celulas = List.of(new Celula(new Texto("Total"), 1, true, false),
+                new Celula(new Numero(42), 2, false, true),
+                new Celula(new Numero(7), 0, true, true));
         for (Celula celula : celulas) {
             System.out.println(celula.desenhar());
             System.out.println("Largura: " + celula.largura());

@@ -4,12 +4,12 @@
   "status": "PENDENTE_VALIDACAO_HUMANA",
   "oportunidade": true,
   "padrao_esperado": "Observer",
-  "problema": "Operações de edição sincronizam manualmente documento, histórico e contador.",
-  "local": "Editor.digitar; Editor.limpar; Documento.renomear",
-  "justificativa_gof": "Observer desacopla um objeto de dependentes que precisam ser atualizados quando ele muda. O histórico e a contagem são reações distintas à alteração do título.",
+  "problema": "Histórico e contador consultam periodicamente a versão do documento (polling), duplicam o controle de mudança e perdem alterações ocorridas entre duas consultas.",
+  "local": "Documento.renomear; Historico.verificar; Contador.verificar; chamadas de verificação em main",
+  "justificativa_gof": "Observer se aplica quando a mudança de um objeto deve ser propagada a dependentes cujo número e classes o objeto não precisa conhecer. Notificar no momento da alteração substitui a consulta periódica por versão, evita a duplicação do controle de 'versão vista' e garante que cada alteração chegue ao histórico.",
   "alternativas_aceitaveis": [],
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": null,
-  "ressalva": "Registrar se uma notificação por alteração atende também o futuro desfazer; não presumir Command como solução principal apenas pelo contexto.",
-  "code_sha256": "f4cf352c0b14d5a9d5178e1e221d584e2ee0db0016b1c42eddecf997fdbf1b47"
+  "ressalva": "Não confundir com Memento/Command apenas por existir histórico: aqui ele registra títulos, não restaura estados. Mediator não se aplica, pois não há interação entre pares. Corrigir só a chamada de verificação após cada alteração mantém o acoplamento ao ciclo de consulta.",
+  "code_sha256": "2b73179cdd131d871b93311fe63f08fe9abcb0bebb4050401a14a0cb4efaf8be"
 }
