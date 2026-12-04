@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C23",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P2",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "f0ac9023c16ca4992259889b49f944612376214a2ee6819a0d6cd9f9bfc4654b",
+  "prompt_sha256": "73f3d27303938209205b69bc9268dde1afa2f4255a4c3334ac0ec24576d612d4",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa recebe pontos de um percurso em ordem, soma a distância entre vizinhos e seleciona pontos dentro do retângulo de limites informados.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C23 {\n    static final class Ponto {\n        final int x;\n        final int y;\n        Ponto(int x, int y) {\n            this.x = x;\n            this.y = y;\n        }\n        public String toString() {\n            return \"(\" + x + \",\" + y + \")\";\n        }\n    }\n    static final class Percurso {\n        private final List<Ponto> pontos = new ArrayList<>();\n        void adicionar(Ponto ponto) {\n            pontos.add(ponto);\n        }\n        double distancia() {\n            double total = 0;\n            for (int i = 1; i < pontos.size(); i++) {\n                Ponto anterior = pontos.get(i - 1);\n                Ponto atual = pontos.get(i);\n                total += Math.hypot((double) atual.x - anterior.x, (double) atual.y - anterior.y);\n            }\n            return total;\n        }\n        List<Ponto> dentro(int limiteX, int limiteY) {\n            if (limiteX < 0 || limiteY < 0) throw new IllegalArgumentException();\n            List<Ponto> encontrados = new ArrayList<>();\n            for (Ponto ponto : pontos) {\n                if (ponto.x >= 0 && ponto.y >= 0 && ponto.x <= limiteX && ponto.y <= limiteY)\n                    encontrados.add(ponto);\n            }\n            return List.copyOf(encontrados);\n        }\n    }\n    public static void main(String[] args) {\n        Percurso percurso = new Percurso();\n        percurso.adicionar(new Ponto(0, 0));\n        percurso.adicionar(new Ponto(3, 4));\n        percurso.adicionar(new Ponto(6, 4));\n        System.out.println(percurso.distancia());\n        System.out.println(percurso.dentro(4, 5));\n    }\n}\n```\n",
+  "context": "O programa recebe pontos de um percurso em ordem, soma a distância entre vizinhos e seleciona pontos dentro do retângulo de limites informados.",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa recebe pontos de um percurso em ordem, soma a distância entre vizinhos e seleciona pontos dentro do retângulo de limites informados.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C23 {\n    static final class Ponto {\n        final int x;\n        final int y;\n        Ponto(int x, int y) {\n            this.x = x;\n            this.y = y;\n        }\n        public String toString() {\n            return \"(\" + x + \",\" + y + \")\";\n        }\n    }\n    static final class Percurso {\n        private final List<Ponto> pontos = new ArrayList<>();\n        void adicionar(Ponto ponto) {\n            pontos.add(ponto);\n        }\n        double distancia() {\n            double total = 0;\n            for (int i = 1; i < pontos.size(); i++) {\n                Ponto anterior = pontos.get(i - 1);\n                Ponto atual = pontos.get(i);\n                total += Math.hypot((double) atual.x - anterior.x, (double) atual.y - anterior.y);\n            }\n            return total;\n        }\n        List<Ponto> dentro(int limiteX, int limiteY) {\n            if (limiteX < 0 || limiteY < 0) throw new IllegalArgumentException();\n            List<Ponto> encontrados = new ArrayList<>();\n            for (Ponto ponto : pontos) {\n                if (ponto.x >= 0 && ponto.y >= 0 && ponto.x <= limiteX && ponto.y <= limiteY)\n                    encontrados.add(ponto);\n            }\n            return List.copyOf(encontrados);\n        }\n    }\n    public static void main(String[] args) {\n        Percurso percurso = new Percurso();\n        percurso.adicionar(new Ponto(0, 0));\n        percurso.adicionar(new Ponto(3, 4));\n        percurso.adicionar(new Ponto(6, 4));\n        System.out.println(percurso.distancia());\n        System.out.println(percurso.dentro(4, 5));\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "8261f3d4c063ab763ca82c9b709d450db2b7fe57a73b834c1beb70368e86c5e5",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:04:29.935683+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:04:29.935943+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-9a2b7b3d-f664-4bce-a47c-9030b194b20e\",\"object\":\"chat.completion\",\"created\":1796407470,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** nenhuma classe/método  \\n- **Justificativa:**  \\n  O código implementa apenas duas responsabilidades simples: armazenar pontos e calcular a distância total ou filtrar pontos dentro de um retângulo. As operações são diretas, não há polimorfismo, não há objetos que mudam de comportamento em tempo de execução, nem há necessidade de criar objetos complexos ou de separar a criação de objetos de sua utilização. Nenhum dos padrões GoF (Singleton, Factory, Builder, Prototype, Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor) se aplica de forma justificável ao contexto atual. O código já segue boas práticas de encapsulamento e imutabilidade (Ponto é final e seus campos são `final`), e a lógica de negócio não requer abstrações adicionais. Portanto, não há oportunidade justificável de introduzir um novo padrão de projeto GoF neste trecho.\",\"reasoning\":\"We need to analyze if there's a GoF pattern opportunity. The code is simple: Ponto, Percurso with methods. Maybe Strategy for distance calculation? But it's fixed. Maybe Iterator? But List already provides. Maybe Builder? Not needed. Maybe Composite? No. Maybe Template Method? Not.\\n\\nThus likely no pattern needed. Provide recommendation: não.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.243737051,\"prompt_tokens\":670,\"prompt_time\":0.0470077,\"completion_tokens\":316,\"completion_time\":0.364706143,\"total_tokens\":986,\"total_time\":0.411713843,\"completion_tokens_details\":{\"reasoning_tokens\":72}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_9340e7d14d\",\"x_groq\":{\"id\":\"req_01m913na79et5awgdkbmz5pxcg\",\"seed\":1665455779},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:04:30.938377+00:00",
+      "elapsed_seconds": 0.993,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** nenhuma classe/método  \n- **Justificativa:**  \n  O código implementa apenas duas responsabilidades simples: armazenar pontos e calcular a distância total ou filtrar pontos dentro de um retângulo. As operações são diretas, não há polimorfismo, não há objetos que mudam de comportamento em tempo de execução, nem há necessidade de criar objetos complexos ou de separar a criação de objetos de sua utilização. Nenhum dos padrões GoF (Singleton, Factory, Builder, Prototype, Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor) se aplica de forma justificável ao contexto atual. O código já segue boas práticas de encapsulamento e imutabilidade (Ponto é final e seus campos são `final`), e a lógica de negócio não requer abstrações adicionais. Portanto, não há oportunidade justificável de introduzir um novo padrão de projeto GoF neste trecho.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:04:30.938404+00:00"
+}

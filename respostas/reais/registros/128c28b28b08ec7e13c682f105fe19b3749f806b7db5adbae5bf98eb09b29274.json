@@ -1,0 +1,84 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C02",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "af0f7aedc5e9d410c36446fdc466f0c42018ed2a3d24d89367be0272721720b4",
+  "prompt_sha256": "500c9ad328f3b345a25bfff4f95423a9334366034c4a2721e001e052a9ebfdb8",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C02 {\n    interface Registro {\n        String apresentar(String protocolo, int quantidade);\n    }\n\n    static final class RegistroLocal implements Registro {\n        private final String guiche;\n\n        RegistroLocal(String guiche) {\n            this.guiche = guiche;\n        }\n\n        public String apresentar(String protocolo, int quantidade) {\n            return \"Guiche \" + guiche + \": \" + protocolo + \" / \" + quantidade;\n        }\n    }\n\n    static final class RegistroExterno implements Registro {\n        private final String destino;\n\n        RegistroExterno(String destino) {\n            this.destino = destino;\n        }\n\n        public String apresentar(String protocolo, int quantidade) {\n            return \"Destino \" + destino + \": \" + protocolo + \" / \" + quantidade;\n        }\n    }\n\n    static abstract class Unidade {\n        private final List<String> processados = new ArrayList<>();\n\n        public final String processar(String protocolo, int quantidade) {\n            if (protocolo == null || protocolo.isBlank() || quantidade <= 0) {\n                throw new IllegalArgumentException(\"Dados invalidos\");\n            }\n            if (processados.contains(protocolo)) {\n                throw new IllegalStateException(\"Protocolo ja processado\");\n            }\n            Registro registro;\n            if (this instanceof UnidadeLocal) {\n                UnidadeLocal local = (UnidadeLocal) this;\n                registro = new RegistroLocal(local.guiche);\n            } else if (this instanceof UnidadeExterna) {\n                UnidadeExterna externa = (UnidadeExterna) this;\n                registro = new RegistroExterno(externa.destino);\n            } else {\n                throw new IllegalStateException(\"Unidade nao suportada\");\n            }\n            String comprovante = registro.apresentar(protocolo, quantidade);\n            processados.add(protocolo);\n            return comprovante;\n        }\n\n        public final int totalProcessados() {\n            return processados.size();\n        }\n    }\n\n    static final class UnidadeLocal extends Unidade {\n        final String guiche;\n\n        UnidadeLocal(String guiche) {\n            this.guiche = guiche;\n        }\n    }\n\n    static final class UnidadeExterna extends Unidade {\n        final String destino;\n\n        UnidadeExterna(String destino) {\n            this.destino = destino;\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Unidade> unidades = List.of(\n                new UnidadeLocal(\"A3\"), new UnidadeExterna(\"Fortaleza\"));\n        for (Unidade unidade : unidades) {\n            System.out.println(unidade.processar(\"REQ-01\", 4));\n            System.out.println(\"Processados: \" + unidade.totalProcessados());\n        }\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C02 {\n    interface Registro {\n        String apresentar(String protocolo, int quantidade);\n    }\n\n    static final class RegistroLocal implements Registro {\n        private final String guiche;\n\n        RegistroLocal(String guiche) {\n            this.guiche = guiche;\n        }\n\n        public String apresentar(String protocolo, int quantidade) {\n            return \"Guiche \" + guiche + \": \" + protocolo + \" / \" + quantidade;\n        }\n    }\n\n    static final class RegistroExterno implements Registro {\n        private final String destino;\n\n        RegistroExterno(String destino) {\n            this.destino = destino;\n        }\n\n        public String apresentar(String protocolo, int quantidade) {\n            return \"Destino \" + destino + \": \" + protocolo + \" / \" + quantidade;\n        }\n    }\n\n    static abstract class Unidade {\n        private final List<String> processados = new ArrayList<>();\n\n        public final String processar(String protocolo, int quantidade) {\n            if (protocolo == null || protocolo.isBlank() || quantidade <= 0) {\n                throw new IllegalArgumentException(\"Dados invalidos\");\n            }\n            if (processados.contains(protocolo)) {\n                throw new IllegalStateException(\"Protocolo ja processado\");\n            }\n            Registro registro;\n            if (this instanceof UnidadeLocal) {\n                UnidadeLocal local = (UnidadeLocal) this;\n                registro = new RegistroLocal(local.guiche);\n            } else if (this instanceof UnidadeExterna) {\n                UnidadeExterna externa = (UnidadeExterna) this;\n                registro = new RegistroExterno(externa.destino);\n            } else {\n                throw new IllegalStateException(\"Unidade nao suportada\");\n            }\n            String comprovante = registro.apresentar(protocolo, quantidade);\n            processados.add(protocolo);\n            return comprovante;\n        }\n\n        public final int totalProcessados() {\n            return processados.size();\n        }\n    }\n\n    static final class UnidadeLocal extends Unidade {\n        final String guiche;\n\n        UnidadeLocal(String guiche) {\n            this.guiche = guiche;\n        }\n    }\n\n    static final class UnidadeExterna extends Unidade {\n        final String destino;\n\n        UnidadeExterna(String destino) {\n            this.destino = destino;\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Unidade> unidades = List.of(\n                new UnidadeLocal(\"A3\"), new UnidadeExterna(\"Fortaleza\"));\n        for (Unidade unidade : unidades) {\n            System.out.println(unidade.processar(\"REQ-01\", 4));\n            System.out.println(\"Processados: \" + unidade.totalProcessados());\n        }\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "128c28b28b08ec7e13c682f105fe19b3749f806b7db5adbae5bf98eb09b29274",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:43:57.449736+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:43:57.449965+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "uncertain",
+      "error": {
+        "type": "URLError",
+        "message": "Falha de transporte; conclusão remota desconhecida."
+      },
+      "ended_at": "2026-12-04T18:43:57.461591+00:00",
+      "elapsed_seconds": 0.001,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T19:58:34.670086+00:00",
+      "collection_batch": "2026-12-04_165617",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Factory Method.\\n- **Local**: Classe `Unidade` (método `processar`) e subclasses `UnidadeLocal` e `UnidadeExterna`.\\n- **Justificativa**: O método `processar` na classe base `Unidade` utiliza verificações de tipo (`instanceof`) e coerção de tipo (*casting*) para decidir qual implementação de `Registro` deve instanciar. Isso viola o Princípio Aberto/Fechado (OCP), pois a classe base precisa conhecer todas as suas subclasses e as implementações específicas de `Registro`. A aplicação do Factory Method permitiria que a classe `Unidade` declarasse um método abstrato de fabricação, delegando às subclasses a responsabilidade de instanciar o `Registro` correto, eliminando a estrutura condicional e o acoplamento rígido na classe abstrata.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 848,\n    \"candidatesTokenCount\": 194,\n    \"totalTokenCount\": 1702,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 848\n      }\n    ],\n    \"thoughtsTokenCount\": 660,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"axsTa7TyB6ql5NoPp62PkA0\"\n}\n",
+      "ended_at": "2026-12-04T19:58:39.961891+00:00",
+      "elapsed_seconds": 5.289,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Factory Method.\n- **Local**: Classe `Unidade` (método `processar`) e subclasses `UnidadeLocal` e `UnidadeExterna`.\n- **Justificativa**: O método `processar` na classe base `Unidade` utiliza verificações de tipo (`instanceof`) e coerção de tipo (*casting*) para decidir qual implementação de `Registro` deve instanciar. Isso viola o Princípio Aberto/Fechado (OCP), pois a classe base precisa conhecer todas as suas subclasses e as implementações específicas de `Registro`. A aplicação do Factory Method permitiria que a classe `Unidade` declarasse um método abstrato de fabricação, delegando às subclasses a responsabilidade de instanciar o `Registro` correto, eliminando a estrutura condicional e o acoplamento rígido na classe abstrata.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T19:58:39.961914+00:00"
+}

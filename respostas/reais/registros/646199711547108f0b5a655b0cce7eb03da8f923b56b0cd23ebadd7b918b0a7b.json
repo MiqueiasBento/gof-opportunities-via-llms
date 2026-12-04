@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C06",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "cda3e59893f7524e209a78aedaa304debc12e7a649b5e7e1735343f0e281b006",
+  "prompt_sha256": "bce9e37205cafd29621f177ee17a0780ec5bb7b3116211f0ec9f2fb9b42044ac",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalTime;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C06 {\n    static final class Medicao {\n        final LocalTime hora;\n        final double valor;\n        Medicao(String hora, double valor) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            this.hora = LocalTime.parse(hora);\n            this.valor = valor;\n        }\n    }\n\n    static final class Consulta {\n        double resumir(List<Medicao> serie, LocalTime inicio, String criterio) {\n            List<Double> valores = new ArrayList<>();\n            for (Medicao medicao : serie) {\n                if (!medicao.hora.isBefore(inicio)) valores.add(medicao.valor);\n            }\n            if (valores.isEmpty()) throw new IllegalArgumentException(\"Janela vazia\");\n            if (criterio.equals(\"MEDIA\")) {\n                double soma = 0;\n                for (double valor : valores) soma += valor;\n                return soma / valores.size();\n            }\n            if (criterio.equals(\"MEDIANA\")) {\n                valores.sort(Double::compare);\n                int meio = valores.size() / 2;\n                return valores.size() % 2 == 0\n                        ? (valores.get(meio - 1) + valores.get(meio)) / 2 : valores.get(meio);\n            }\n            if (criterio.equals(\"PICO\")) {\n                double maior = valores.get(0);\n                for (double valor : valores) maior = Math.max(maior, valor);\n                return maior;\n            }\n            throw new IllegalArgumentException(\"Critério desconhecido\");\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Medicao> serie = List.of(new Medicao(\"08:00\", 18),\n                new Medicao(\"09:00\", 20), new Medicao(\"10:00\", 40));\n        Consulta consulta = new Consulta();\n        for (String criterio : List.of(\"MEDIA\", \"MEDIANA\", \"PICO\")) {\n            System.out.println(criterio + \": \" + consulta.resumir(serie,\n                    LocalTime.of(8, 0), criterio));\n        }\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalTime;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C06 {\n    static final class Medicao {\n        final LocalTime hora;\n        final double valor;\n        Medicao(String hora, double valor) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            this.hora = LocalTime.parse(hora);\n            this.valor = valor;\n        }\n    }\n\n    static final class Consulta {\n        double resumir(List<Medicao> serie, LocalTime inicio, String criterio) {\n            List<Double> valores = new ArrayList<>();\n            for (Medicao medicao : serie) {\n                if (!medicao.hora.isBefore(inicio)) valores.add(medicao.valor);\n            }\n            if (valores.isEmpty()) throw new IllegalArgumentException(\"Janela vazia\");\n            if (criterio.equals(\"MEDIA\")) {\n                double soma = 0;\n                for (double valor : valores) soma += valor;\n                return soma / valores.size();\n            }\n            if (criterio.equals(\"MEDIANA\")) {\n                valores.sort(Double::compare);\n                int meio = valores.size() / 2;\n                return valores.size() % 2 == 0\n                        ? (valores.get(meio - 1) + valores.get(meio)) / 2 : valores.get(meio);\n            }\n            if (criterio.equals(\"PICO\")) {\n                double maior = valores.get(0);\n                for (double valor : valores) maior = Math.max(maior, valor);\n                return maior;\n            }\n            throw new IllegalArgumentException(\"Critério desconhecido\");\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Medicao> serie = List.of(new Medicao(\"08:00\", 18),\n                new Medicao(\"09:00\", 20), new Medicao(\"10:00\", 40));\n        Consulta consulta = new Consulta();\n        for (String criterio : List.of(\"MEDIA\", \"MEDIANA\", \"PICO\")) {\n            System.out.println(criterio + \": \" + consulta.resumir(serie,\n                    LocalTime.of(8, 0), criterio));\n        }\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "646199711547108f0b5a655b0cce7eb03da8f923b56b0cd23ebadd7b918b0a7b",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:04:26.871271+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:04:26.871522+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-0e620a57-aadd-4ab1-ad05-7e814da28b8a\",\"object\":\"chat.completion\",\"created\":1796407467,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** sim  \\n- **Padrão recomendado:** Strategy  \\n- **Local:** método `Consulta.resumir(List\\u003cMedicao\\u003e serie, LocalTime inicio, String criterio)` (e a própria classe `Consulta` que atua como invocador).  \\n- **Justificativa:**  \\n  O método `resumir` contém um bloco de decisão que escolhe entre três algoritmos diferentes (média, mediana e pico) com base no valor da string `criterio`. Essa estrutura de “if‑else” baseada em parâmetros de entrada é um sinal clássico de que a lógica pode ser desacoplada em objetos de estratégia. Ao aplicar o padrão Strategy, cada critério seria representado por uma classe concreta que implementa uma interface comum (por exemplo, `ResumoStrategy`), permitindo que novos critérios sejam adicionados sem modificar a classe `Consulta`. Isso melhora a extensibilidade, a testabilidade e a clareza do código, evitando a dispersão de lógica condicional dentro de um único método.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code has a Consulta class with method resumir that takes a criterion string and does different calculations. This is a classic case for Strategy pattern: encapsulate different algorithms. So opportunity: sim. Pattern recommended: Strategy. Local: Consulta.resumir method and Medicao class maybe. Justification: criterion string leads to conditional logic; Strategy would separate algorithms.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.240677145,\"prompt_tokens\":700,\"prompt_time\":0.051627032,\"completion_tokens\":305,\"completion_time\":0.329359144,\"total_tokens\":1005,\"total_time\":0.380986176,\"completion_tokens_details\":{\"reasoning_tokens\":86}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_a4315eb300\",\"x_groq\":{\"id\":\"req_01m913n778e3qr2ssw9jq9j5mp\",\"seed\":2018434377},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:04:27.844999+00:00",
+      "elapsed_seconds": 0.957,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** sim  \n- **Padrão recomendado:** Strategy  \n- **Local:** método `Consulta.resumir(List<Medicao> serie, LocalTime inicio, String criterio)` (e a própria classe `Consulta` que atua como invocador).  \n- **Justificativa:**  \n  O método `resumir` contém um bloco de decisão que escolhe entre três algoritmos diferentes (média, mediana e pico) com base no valor da string `criterio`. Essa estrutura de “if‑else” baseada em parâmetros de entrada é um sinal clássico de que a lógica pode ser desacoplada em objetos de estratégia. Ao aplicar o padrão Strategy, cada critério seria representado por uma classe concreta que implementa uma interface comum (por exemplo, `ResumoStrategy`), permitindo que novos critérios sejam adicionados sem modificar a classe `Consulta`. Isso melhora a extensibilidade, a testabilidade e a clareza do código, evitando a dispersão de lógica condicional dentro de um único método.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:04:27.845023+00:00"
+}

@@ -1,0 +1,139 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C20",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P2",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "701bcdaa5a866a320f968cd086ac3625869f615a27a91e93c17f514f144b471d",
+  "prompt_sha256": "d7c16a0daa93ed4e51f8f072df90b63acd2e43886d351233abecbc44940fc8a3",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO utilitário recebe linhas de contagens inteiras não negativas. Linhas vazias são ignoradas; valores inválidos são relatados com a posição original.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C20 {\n    static final class Resultado {\n        final List<Integer> valores;\n        final List<Integer> linhasInvalidas;\n        Resultado(List<Integer> valores, List<Integer> linhasInvalidas) {\n            this.valores = List.copyOf(valores);\n            this.linhasInvalidas = List.copyOf(linhasInvalidas);\n        }\n        long soma() {\n            long total = 0;\n            for (int valor : valores) total += valor;\n            return total;\n        }\n    }\n    static Resultado importar(List<String> linhas) {\n        List<Integer> valores = new ArrayList<>();\n        List<Integer> invalidas = new ArrayList<>();\n        for (int i = 0; i < linhas.size(); i++) {\n            String linha = linhas.get(i).trim();\n            if (linha.isEmpty()) continue;\n            try {\n                int valor = Integer.parseInt(linha);\n                if (valor < 0) invalidas.add(i + 1);\n                else valores.add(valor);\n            } catch (NumberFormatException erro) {\n                invalidas.add(i + 1);\n            }\n        }\n        return new Resultado(valores, invalidas);\n    }\n    public static void main(String[] args) {\n        Resultado resultado = importar(List.of(\"12\", \"\", \"abc\", \"-4\", \" 8 \"));\n        System.out.println(resultado.valores);\n        System.out.println(resultado.linhasInvalidas);\n        System.out.println(resultado.soma());\n    }\n}\n```\n",
+  "context": "O utilitário recebe linhas de contagens inteiras não negativas. Linhas vazias são ignoradas; valores inválidos são relatados com a posição original.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO utilitário recebe linhas de contagens inteiras não negativas. Linhas vazias são ignoradas; valores inválidos são relatados com a posição original.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C20 {\n    static final class Resultado {\n        final List<Integer> valores;\n        final List<Integer> linhasInvalidas;\n        Resultado(List<Integer> valores, List<Integer> linhasInvalidas) {\n            this.valores = List.copyOf(valores);\n            this.linhasInvalidas = List.copyOf(linhasInvalidas);\n        }\n        long soma() {\n            long total = 0;\n            for (int valor : valores) total += valor;\n            return total;\n        }\n    }\n    static Resultado importar(List<String> linhas) {\n        List<Integer> valores = new ArrayList<>();\n        List<Integer> invalidas = new ArrayList<>();\n        for (int i = 0; i < linhas.size(); i++) {\n            String linha = linhas.get(i).trim();\n            if (linha.isEmpty()) continue;\n            try {\n                int valor = Integer.parseInt(linha);\n                if (valor < 0) invalidas.add(i + 1);\n                else valores.add(valor);\n            } catch (NumberFormatException erro) {\n                invalidas.add(i + 1);\n            }\n        }\n        return new Resultado(valores, invalidas);\n    }\n    public static void main(String[] args) {\n        Resultado resultado = importar(List.of(\"12\", \"\", \"abc\", \"-4\", \" 8 \"));\n        System.out.println(resultado.valores);\n        System.out.println(resultado.linhasInvalidas);\n        System.out.println(resultado.soma());\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "5d2e205dcdce7d8998d94ccd947fbf62833094a4720a686a56cabf3437f062f4",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:01:03.401922+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:01:03.402279+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h58m56.019142873s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50336s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:01:04.077830+00:00",
+      "elapsed_seconds": 0.665,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T18:01:06.087630+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h58m53.440161165s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50333s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:01:06.637635+00:00",
+      "elapsed_seconds": 0.539,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T18:01:10.650315+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h58m48.855495712s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50328s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:01:11.245110+00:00",
+      "elapsed_seconds": 0.578,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T21:35:59.229408+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\",\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:35:59.990052+00:00",
+      "elapsed_seconds": 0.733,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 5,
+      "started_at": "2026-12-04T21:47:41.627395+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto4",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: não.\\n- **Padrão recomendado**: nenhum.\\n- **Local**: não se aplica.\\n- **Justificativa**: O código é simples, coeso e atende plenamente aos requisitos descritos sem apresentar problemas de design que exijam padrões GoF. A lógica de processamento está concentrada em um único método estático (`importar`) e a classe `Resultado` funciona como um transportador de dados (DTO) com uma operação aritmética simples. Não há evidências de necessidade de troca de algoritmos em tempo de execução (Strategy), criação de objetos complexos (Builder/Factory), ou estruturas hierárquicas (Composite) que justifiquem a introdução de abstrações adicionais. Aplicar um padrão neste cenário seria um caso de sobre-engenharia.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 607,\n    \"candidatesTokenCount\": 170,\n    \"totalTokenCount\": 1523,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 607\n      }\n    ],\n    \"thoughtsTokenCount\": 746,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"_jQTa5DtBqmu5NoP3YaP-Q4\"\n}\n",
+      "ended_at": "2026-12-04T21:47:47.253547+00:00",
+      "elapsed_seconds": 5.615,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: não.\n- **Padrão recomendado**: nenhum.\n- **Local**: não se aplica.\n- **Justificativa**: O código é simples, coeso e atende plenamente aos requisitos descritos sem apresentar problemas de design que exijam padrões GoF. A lógica de processamento está concentrada em um único método estático (`importar`) e a classe `Resultado` funciona como um transportador de dados (DTO) com uma operação aritmética simples. Não há evidências de necessidade de troca de algoritmos em tempo de execução (Strategy), criação de objetos complexos (Builder/Factory), ou estruturas hierárquicas (Composite) que justifiquem a introdução de abstrações adicionais. Aplicar um padrão neste cenário seria um caso de sobre-engenharia.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T21:47:47.253573+00:00"
+}

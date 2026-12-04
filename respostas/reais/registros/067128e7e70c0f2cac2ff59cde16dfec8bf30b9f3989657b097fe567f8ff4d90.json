@@ -1,0 +1,67 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C14",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P2",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "62614389a36af0002a6258990024a42a0be596c476286ae19806176191b4f2ef",
+  "prompt_sha256": "02f41cc477a67d56b8a32fc1152e4c0a4f3d317a1b910037bd148e7414ace66a",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nCada usuário escolhe quais integrações acompanham remarcações. Calendário, correio e futuros painéis precisam poder entrar e sair do acompanhamento durante a sessão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C14 {\n    static final class Calendario {\n        private LocalDate data;\n        void mover(LocalDate nova) {\n            data = nova;\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    static final class Correio {\n        private final List<String> mensagens = new ArrayList<>();\n        void avisar(String nome, LocalDate data) {\n            mensagens.add(nome + \": \" + data);\n        }\n        int enviadas() {\n            return mensagens.size();\n        }\n    }\n    static final class Compromisso {\n        private final String nome;\n        private LocalDate data;\n        private final Calendario calendario;\n        private final Correio correio;\n        Compromisso(String nome, LocalDate data, Calendario calendario, Correio correio) {\n            this.nome = nome;\n            this.data = data;\n            this.calendario = calendario;\n            this.correio = correio;\n            calendario.mover(data);\n        }\n        void remarcar(LocalDate nova) {\n            if (nova.equals(data)) return;\n            data = nova;\n            calendario.mover(nova);\n            correio.avisar(nome, nova);\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    public static void main(String[] args) {\n        Calendario calendario = new Calendario();\n        Correio correio = new Correio();\n        Compromisso reuniao = new Compromisso(\"Equipe\", LocalDate.of(2026, 10, 1),\n                calendario, correio);\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        System.out.println(reuniao.data());\n        System.out.println(calendario.data());\n        System.out.println(correio.enviadas());\n    }\n}\n```\n",
+  "context": "Cada usuário escolhe quais integrações acompanham remarcações. Calendário, correio e futuros painéis precisam poder entrar e sair do acompanhamento durante a sessão.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nCada usuário escolhe quais integrações acompanham remarcações. Calendário, correio e futuros painéis precisam poder entrar e sair do acompanhamento durante a sessão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C14 {\n    static final class Calendario {\n        private LocalDate data;\n        void mover(LocalDate nova) {\n            data = nova;\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    static final class Correio {\n        private final List<String> mensagens = new ArrayList<>();\n        void avisar(String nome, LocalDate data) {\n            mensagens.add(nome + \": \" + data);\n        }\n        int enviadas() {\n            return mensagens.size();\n        }\n    }\n    static final class Compromisso {\n        private final String nome;\n        private LocalDate data;\n        private final Calendario calendario;\n        private final Correio correio;\n        Compromisso(String nome, LocalDate data, Calendario calendario, Correio correio) {\n            this.nome = nome;\n            this.data = data;\n            this.calendario = calendario;\n            this.correio = correio;\n            calendario.mover(data);\n        }\n        void remarcar(LocalDate nova) {\n            if (nova.equals(data)) return;\n            data = nova;\n            calendario.mover(nova);\n            correio.avisar(nome, nova);\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    public static void main(String[] args) {\n        Calendario calendario = new Calendario();\n        Correio correio = new Correio();\n        Compromisso reuniao = new Compromisso(\"Equipe\", LocalDate.of(2026, 10, 1),\n                calendario, correio);\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        System.out.println(reuniao.data());\n        System.out.println(calendario.data());\n        System.out.println(correio.enviadas());\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "067128e7e70c0f2cac2ff59cde16dfec8bf30b9f3989657b097fe567f8ff4d90",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:47:17.664022+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:47:17.664307+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Observer.\\n- **Local**: Classe `Compromisso` (atuando como *Subject*) e classes `Calendario` e `Correio` (atuando como *Observers*).\\n- **Justificativa**: A classe `Compromisso` possui acoplamento rígido com as classes `Calendario` e `Correio`, notificando-as de forma fixa no método `remarcar`. O contexto exige que essas integrações possam \\\"entrar e sair\\\" dinamicamente durante a execução e que novos elementos (como \\\"painéis\\\") sejam adicionados sem modificar o código da classe principal. O padrão Observer resolve exatamente esse problema, permitindo que o objeto observado mantenha uma lista dinâmica de interessados que são notificados sobre mudanças de estado de forma desacoplada.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 724,\n    \"candidatesTokenCount\": 179,\n    \"totalTokenCount\": 1498,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 724\n      }\n    ],\n    \"thoughtsTokenCount\": 595,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"pvwSa4qZCfio5NoP-5-s6Ao\"\n}\n",
+      "ended_at": "2026-12-04T17:47:23.728199+00:00",
+      "elapsed_seconds": 6.054,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Observer.\n- **Local**: Classe `Compromisso` (atuando como *Subject*) e classes `Calendario` e `Correio` (atuando como *Observers*).\n- **Justificativa**: A classe `Compromisso` possui acoplamento rígido com as classes `Calendario` e `Correio`, notificando-as de forma fixa no método `remarcar`. O contexto exige que essas integrações possam \"entrar e sair\" dinamicamente durante a execução e que novos elementos (como \"painéis\") sejam adicionados sem modificar o código da classe principal. O padrão Observer resolve exatamente esse problema, permitindo que o objeto observado mantenha uma lista dinâmica de interessados que são notificados sobre mudanças de estado de forma desacoplada.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:47:23.728229+00:00"
+}

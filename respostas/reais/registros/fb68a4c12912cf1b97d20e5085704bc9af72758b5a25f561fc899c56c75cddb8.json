@@ -1,0 +1,158 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C21",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "be86342929830f8bc5772e91475a40665e4d0d475faea7d9560bf3934a797996",
+  "prompt_sha256": "f78e051583573d220ebf6e925c28c2dfb52908167b96ab1af3a541c7b15de3ae",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C21 {\n    static final class Produto {\n        final String codigo;\n        final int minimo;\n        Produto(String codigo, int minimo) {\n            if (codigo.isBlank() || minimo < 0) throw new IllegalArgumentException();\n            this.codigo = codigo;\n            this.minimo = minimo;\n        }\n    }\n    static final class Estoque {\n        private final Map<String, Integer> saldos = new LinkedHashMap<>();\n        void entrada(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            saldos.merge(codigo, quantidade, Math::addExact);\n        }\n        boolean retirar(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            int saldo = saldos.getOrDefault(codigo, 0);\n            if (saldo < quantidade) return false;\n            saldos.put(codigo, saldo - quantidade);\n            return true;\n        }\n        int saldo(String codigo) {\n            return saldos.getOrDefault(codigo, 0);\n        }\n        void imprimirBaixos(List<Produto> produtos) {\n            for (Produto produto : produtos) {\n                if (saldo(produto.codigo) < produto.minimo)\n                    System.out.println(produto.codigo + \": \" + saldo(produto.codigo));\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Estoque estoque = new Estoque();\n        estoque.entrada(\"P1\", 5);\n        System.out.println(estoque.retirar(\"P1\", 3));\n        System.out.println(estoque.retirar(\"P1\", 4));\n        estoque.imprimirBaixos(List.of(new Produto(\"P1\", 3), new Produto(\"P2\", 1)));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C21 {\n    static final class Produto {\n        final String codigo;\n        final int minimo;\n        Produto(String codigo, int minimo) {\n            if (codigo.isBlank() || minimo < 0) throw new IllegalArgumentException();\n            this.codigo = codigo;\n            this.minimo = minimo;\n        }\n    }\n    static final class Estoque {\n        private final Map<String, Integer> saldos = new LinkedHashMap<>();\n        void entrada(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            saldos.merge(codigo, quantidade, Math::addExact);\n        }\n        boolean retirar(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            int saldo = saldos.getOrDefault(codigo, 0);\n            if (saldo < quantidade) return false;\n            saldos.put(codigo, saldo - quantidade);\n            return true;\n        }\n        int saldo(String codigo) {\n            return saldos.getOrDefault(codigo, 0);\n        }\n        void imprimirBaixos(List<Produto> produtos) {\n            for (Produto produto : produtos) {\n                if (saldo(produto.codigo) < produto.minimo)\n                    System.out.println(produto.codigo + \": \" + saldo(produto.codigo));\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Estoque estoque = new Estoque();\n        estoque.entrada(\"P1\", 5);\n        System.out.println(estoque.retirar(\"P1\", 3));\n        System.out.println(estoque.retirar(\"P1\", 4));\n        estoque.imprimirBaixos(List.of(new Produto(\"P1\", 3), new Produto(\"P2\", 1)));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "fb68a4c12912cf1b97d20e5085704bc9af72758b5a25f561fc899c56c75cddb8",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:04:50.671541+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:04:50.671767+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h55m8.885772275s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50108s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:04:51.132558+00:00",
+      "elapsed_seconds": 0.448,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T18:04:53.144057+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h55m6.328557186s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50106s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:04:53.752284+00:00",
+      "elapsed_seconds": 0.599,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T18:04:57.758539+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h55m1.148325835s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50101s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:04:58.893244+00:00",
+      "elapsed_seconds": 1.124,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T21:15:42.423378+00:00",
+      "collection_batch": "projetos_20261204_180748_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:15:43.029358+00:00",
+      "elapsed_seconds": 0.595,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 5,
+      "started_at": "2026-12-04T21:30:28.631227+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:30:29.109953+00:00",
+      "elapsed_seconds": 0.467,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 6,
+      "started_at": "2026-12-04T21:39:43.101424+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto3",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: não.\\n- **Padrão recomendado**: nenhum.\\n- **Local**: não se aplica.\\n- **Justificativa**: O código apresenta uma implementação simples e coesa de um controle de estoque. A classe `Estoque` gerencia seus próprios dados (`saldos`) e a lógica de negócio associada (entrada, retirada e verificação de níveis baixos) de forma direta. Não há evidências de múltiplas variações de algoritmos (Strategy), necessidade de desacoplar comandos (Command), estados complexos (State) ou hierarquias que justifiquem padrões estruturais. O método `imprimirBaixos` apenas itera sobre uma lista e consulta o estado interno, o que é uma operação comum e não configura, por si só, a necessidade de um *Iterator* customizado ou *Visitor*, dado que a estrutura de dados é simples e os requisitos de processamento são mínimos.\",\n            \"thoughtSignature\": \"EqsBCqgBAVjVB3sSVjbBB+ccrTqx2n1ar7sapQKDcybYTp0qyAqYuJtK6swHgzGvApeqMt8dpQpLoQBDXLa2I3hXX86xmRvZ4M17tCUJSkUtQMlLG+M1vZE4HuuV298WzeD5xgiFgEUvppgcehuYj2utRccF5ZFEo/+YH7E2Ef31Uy/sjsuLy0gMcBeCJt2zRK8yxjGO7/8R8y8Z3rUW4ZaLUUypauOSuEP1B/Rx\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 641,\n    \"candidatesTokenCount\": 196,\n    \"totalTokenCount\": 837,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 641\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"HzMTa-7VIaGJiLMP7ZKb6Q0\"\n}\n",
+      "ended_at": "2026-12-04T21:39:45.449270+00:00",
+      "elapsed_seconds": 2.339,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: não.\n- **Padrão recomendado**: nenhum.\n- **Local**: não se aplica.\n- **Justificativa**: O código apresenta uma implementação simples e coesa de um controle de estoque. A classe `Estoque` gerencia seus próprios dados (`saldos`) e a lógica de negócio associada (entrada, retirada e verificação de níveis baixos) de forma direta. Não há evidências de múltiplas variações de algoritmos (Strategy), necessidade de desacoplar comandos (Command), estados complexos (State) ou hierarquias que justifiquem padrões estruturais. O método `imprimirBaixos` apenas itera sobre uma lista e consulta o estado interno, o que é uma operação comum e não configura, por si só, a necessidade de um *Iterator* customizado ou *Visitor*, dado que a estrutura de dados é simples e os requisitos de processamento são mínimos.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T21:39:45.449299+00:00"
+}

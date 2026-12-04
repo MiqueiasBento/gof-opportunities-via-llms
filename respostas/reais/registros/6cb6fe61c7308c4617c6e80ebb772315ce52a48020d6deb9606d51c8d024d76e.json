@@ -1,0 +1,67 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C23",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "f0ac9023c16ca4992259889b49f944612376214a2ee6819a0d6cd9f9bfc4654b",
+  "prompt_sha256": "fb2a46bb40ffa4b864bc7d512b0831e40f5c6bb14fff084f0dd83313512f60f5",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C23 {\n    static final class Ponto {\n        final int x;\n        final int y;\n        Ponto(int x, int y) {\n            this.x = x;\n            this.y = y;\n        }\n        public String toString() {\n            return \"(\" + x + \",\" + y + \")\";\n        }\n    }\n    static final class Percurso {\n        private final List<Ponto> pontos = new ArrayList<>();\n        void adicionar(Ponto ponto) {\n            pontos.add(ponto);\n        }\n        double distancia() {\n            double total = 0;\n            for (int i = 1; i < pontos.size(); i++) {\n                Ponto anterior = pontos.get(i - 1);\n                Ponto atual = pontos.get(i);\n                total += Math.hypot((double) atual.x - anterior.x, (double) atual.y - anterior.y);\n            }\n            return total;\n        }\n        List<Ponto> dentro(int limiteX, int limiteY) {\n            if (limiteX < 0 || limiteY < 0) throw new IllegalArgumentException();\n            List<Ponto> encontrados = new ArrayList<>();\n            for (Ponto ponto : pontos) {\n                if (ponto.x >= 0 && ponto.y >= 0 && ponto.x <= limiteX && ponto.y <= limiteY)\n                    encontrados.add(ponto);\n            }\n            return List.copyOf(encontrados);\n        }\n    }\n    public static void main(String[] args) {\n        Percurso percurso = new Percurso();\n        percurso.adicionar(new Ponto(0, 0));\n        percurso.adicionar(new Ponto(3, 4));\n        percurso.adicionar(new Ponto(6, 4));\n        System.out.println(percurso.distancia());\n        System.out.println(percurso.dentro(4, 5));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C23 {\n    static final class Ponto {\n        final int x;\n        final int y;\n        Ponto(int x, int y) {\n            this.x = x;\n            this.y = y;\n        }\n        public String toString() {\n            return \"(\" + x + \",\" + y + \")\";\n        }\n    }\n    static final class Percurso {\n        private final List<Ponto> pontos = new ArrayList<>();\n        void adicionar(Ponto ponto) {\n            pontos.add(ponto);\n        }\n        double distancia() {\n            double total = 0;\n            for (int i = 1; i < pontos.size(); i++) {\n                Ponto anterior = pontos.get(i - 1);\n                Ponto atual = pontos.get(i);\n                total += Math.hypot((double) atual.x - anterior.x, (double) atual.y - anterior.y);\n            }\n            return total;\n        }\n        List<Ponto> dentro(int limiteX, int limiteY) {\n            if (limiteX < 0 || limiteY < 0) throw new IllegalArgumentException();\n            List<Ponto> encontrados = new ArrayList<>();\n            for (Ponto ponto : pontos) {\n                if (ponto.x >= 0 && ponto.y >= 0 && ponto.x <= limiteX && ponto.y <= limiteY)\n                    encontrados.add(ponto);\n            }\n            return List.copyOf(encontrados);\n        }\n    }\n    public static void main(String[] args) {\n        Percurso percurso = new Percurso();\n        percurso.adicionar(new Ponto(0, 0));\n        percurso.adicionar(new Ponto(3, 4));\n        percurso.adicionar(new Ponto(6, 4));\n        System.out.println(percurso.distancia());\n        System.out.println(percurso.dentro(4, 5));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "6cb6fe61c7308c4617c6e80ebb772315ce52a48020d6deb9606d51c8d024d76e",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:48:02.100290+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:48:02.100500+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: não.\\n- **Padrão recomendado**: nenhum.\\n- **Local**: não se aplica.\\n- **Justificativa**: O código é simples, coeso e cumpre sua função de forma direta. A classe `Percurso` gerencia uma lista interna de pontos e expõe comportamentos específicos (`distancia` e `dentro`) que não apresentam variações algorítmicas, necessidade de desacoplamento de interface ou complexidade estrutural que justifiquem a introdução de um padrão GoF. Aplicar qualquer padrão neste momento (como *Strategy* para o cálculo ou *Iterator* customizado) seria uma sobre-engenharia, violando o princípio de não supor requisitos futuros.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 667,\n    \"candidatesTokenCount\": 155,\n    \"totalTokenCount\": 1333,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 667\n      }\n    ],\n    \"thoughtsTokenCount\": 511,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"0vwSa8a5Ke6UvMcPxde00Ak\"\n}\n",
+      "ended_at": "2026-12-04T17:48:16.683956+00:00",
+      "elapsed_seconds": 14.58,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: não.\n- **Padrão recomendado**: nenhum.\n- **Local**: não se aplica.\n- **Justificativa**: O código é simples, coeso e cumpre sua função de forma direta. A classe `Percurso` gerencia uma lista interna de pontos e expõe comportamentos específicos (`distancia` e `dentro`) que não apresentam variações algorítmicas, necessidade de desacoplamento de interface ou complexidade estrutural que justifiquem a introdução de um padrão GoF. Aplicar qualquer padrão neste momento (como *Strategy* para o cálculo ou *Iterator* customizado) seria uma sobre-engenharia, violando o princípio de não supor requisitos futuros.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:48:16.683984+00:00"
+}

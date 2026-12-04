@@ -1,0 +1,120 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C10",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "e4f0fce4ed35c324cc742a40a73ec49ffef2b8809be396b41b106b20ce7df0a0",
+  "prompt_sha256": "1ff4f7446b9b62f496da8649ee98d17339c75e552a059317cc669ad99de6c103",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C10 {\n    interface Bloco {\n        void posicionar(int y);\n        String descrever();\n    }\n    static final class BlocoFoto implements Bloco {\n        private final String arquivo;\n        private int y;\n        BlocoFoto(String arquivo) {\n            this.arquivo = arquivo;\n        }\n        public void posicionar(int y) {\n            this.y = y;\n        }\n        public String descrever() {\n            return \"Foto \" + arquivo + \" em \" + y;\n        }\n    }\n    static final class BlocoLegenda implements Bloco {\n        private final String texto;\n        private int y;\n        BlocoLegenda(String texto) {\n            this.texto = texto;\n        }\n        public void posicionar(int y) {\n            this.y = y;\n        }\n        public String descrever() {\n            return \"Legenda \" + texto + \" em \" + y;\n        }\n    }\n    static class Pagina {\n        final List<String> montar(List<String> entradas) {\n            List<String> resultado = new ArrayList<>();\n            int y = 0;\n            for (String entrada : entradas) {\n                Bloco bloco = new BlocoLegenda(entrada);\n                if (this instanceof PaginaFotos) bloco = new BlocoFoto(entrada);\n                bloco.posicionar(y);\n                resultado.add(bloco.descrever());\n                y += 20;\n            }\n            return resultado;\n        }\n    }\n    static final class PaginaFotos extends Pagina { }\n    public static void main(String[] args) {\n        Pagina texto = new Pagina();\n        Pagina fotos = new PaginaFotos();\n        System.out.println(texto.montar(List.of(\"Primeiro dia\", \"Formatura\")));\n        System.out.println(fotos.montar(List.of(\"a.png\", \"b.png\")));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C10 {\n    interface Bloco {\n        void posicionar(int y);\n        String descrever();\n    }\n    static final class BlocoFoto implements Bloco {\n        private final String arquivo;\n        private int y;\n        BlocoFoto(String arquivo) {\n            this.arquivo = arquivo;\n        }\n        public void posicionar(int y) {\n            this.y = y;\n        }\n        public String descrever() {\n            return \"Foto \" + arquivo + \" em \" + y;\n        }\n    }\n    static final class BlocoLegenda implements Bloco {\n        private final String texto;\n        private int y;\n        BlocoLegenda(String texto) {\n            this.texto = texto;\n        }\n        public void posicionar(int y) {\n            this.y = y;\n        }\n        public String descrever() {\n            return \"Legenda \" + texto + \" em \" + y;\n        }\n    }\n    static class Pagina {\n        final List<String> montar(List<String> entradas) {\n            List<String> resultado = new ArrayList<>();\n            int y = 0;\n            for (String entrada : entradas) {\n                Bloco bloco = new BlocoLegenda(entrada);\n                if (this instanceof PaginaFotos) bloco = new BlocoFoto(entrada);\n                bloco.posicionar(y);\n                resultado.add(bloco.descrever());\n                y += 20;\n            }\n            return resultado;\n        }\n    }\n    static final class PaginaFotos extends Pagina { }\n    public static void main(String[] args) {\n        Pagina texto = new Pagina();\n        Pagina fotos = new PaginaFotos();\n        System.out.println(texto.montar(List.of(\"Primeiro dia\", \"Formatura\")));\n        System.out.println(fotos.montar(List.of(\"a.png\", \"b.png\")));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "5fd01005d21a0b61400c60502674068bc8997097f8a1a31752665ddeb69e969a",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:53:15.150021+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:53:15.150321+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h6m43.701818842s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50803s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:53:16.475312+00:00",
+      "elapsed_seconds": 1.315,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T17:53:18.483893+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h6m41.105354316s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50801s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:53:19.034319+00:00",
+      "elapsed_seconds": 0.542,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T17:53:23.042611+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h6m36.382848678s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50796s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:53:23.703912+00:00",
+      "elapsed_seconds": 0.655,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T21:11:57.271985+00:00",
+      "collection_batch": "projetos_20261204_180748_projeto1",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Factory Method.\\n- **Local**: Classe `Pagina`, método `montar`.\\n- **Justificativa**: O método `montar` utiliza uma verificação de tipo explícita (`instanceof`) para decidir qual implementação de `Bloco` deve instanciar. Isso viola o princípio de que uma classe base não deve ter conhecimento de suas subclasses, além de dificultar a extensão para novos tipos de blocos e páginas. A aplicação do Factory Method permitiria que a lógica de criação fosse delegada para um método protegido sobrescrito pelas subclasses, eliminando a condicional e isolando a variabilidade da criação do objeto.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 658,\n    \"candidatesTokenCount\": 148,\n    \"totalTokenCount\": 1464,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 658\n      }\n    ],\n    \"thoughtsTokenCount\": 658,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"nSwTa7juMqCAytMP5ea86Ao\"\n}\n",
+      "ended_at": "2026-12-04T21:12:02.661963+00:00",
+      "elapsed_seconds": 5.381,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Factory Method.\n- **Local**: Classe `Pagina`, método `montar`.\n- **Justificativa**: O método `montar` utiliza uma verificação de tipo explícita (`instanceof`) para decidir qual implementação de `Bloco` deve instanciar. Isso viola o princípio de que uma classe base não deve ter conhecimento de suas subclasses, além de dificultar a extensão para novos tipos de blocos e páginas. A aplicação do Factory Method permitiria que a lógica de criação fosse delegada para um método protegido sobrescrito pelas subclasses, eliminando a condicional e isolando a variabilidade da criação do objeto.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T21:12:02.661985+00:00"
+}

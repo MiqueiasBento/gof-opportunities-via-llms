@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C21",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P2",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "be86342929830f8bc5772e91475a40665e4d0d475faea7d9560bf3934a797996",
+  "prompt_sha256": "253e4796f9f4b5a75140fe18d24a4aa7e9c401fb44bfd0593043421a1236fae2",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa registra movimentos de produtos e imprime uma consulta de saldo baixo quando solicitado. O exemplo usa dados em memória e quantidades inteiras.\n\nCódigo:\n```java\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C21 {\n    static final class Produto {\n        final String codigo;\n        final int minimo;\n        Produto(String codigo, int minimo) {\n            if (codigo.isBlank() || minimo < 0) throw new IllegalArgumentException();\n            this.codigo = codigo;\n            this.minimo = minimo;\n        }\n    }\n    static final class Estoque {\n        private final Map<String, Integer> saldos = new LinkedHashMap<>();\n        void entrada(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            saldos.merge(codigo, quantidade, Math::addExact);\n        }\n        boolean retirar(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            int saldo = saldos.getOrDefault(codigo, 0);\n            if (saldo < quantidade) return false;\n            saldos.put(codigo, saldo - quantidade);\n            return true;\n        }\n        int saldo(String codigo) {\n            return saldos.getOrDefault(codigo, 0);\n        }\n        void imprimirBaixos(List<Produto> produtos) {\n            for (Produto produto : produtos) {\n                if (saldo(produto.codigo) < produto.minimo)\n                    System.out.println(produto.codigo + \": \" + saldo(produto.codigo));\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Estoque estoque = new Estoque();\n        estoque.entrada(\"P1\", 5);\n        System.out.println(estoque.retirar(\"P1\", 3));\n        System.out.println(estoque.retirar(\"P1\", 4));\n        estoque.imprimirBaixos(List.of(new Produto(\"P1\", 3), new Produto(\"P2\", 1)));\n    }\n}\n```\n",
+  "context": "O programa registra movimentos de produtos e imprime uma consulta de saldo baixo quando solicitado. O exemplo usa dados em memória e quantidades inteiras.",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa registra movimentos de produtos e imprime uma consulta de saldo baixo quando solicitado. O exemplo usa dados em memória e quantidades inteiras.\n\nCódigo:\n```java\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C21 {\n    static final class Produto {\n        final String codigo;\n        final int minimo;\n        Produto(String codigo, int minimo) {\n            if (codigo.isBlank() || minimo < 0) throw new IllegalArgumentException();\n            this.codigo = codigo;\n            this.minimo = minimo;\n        }\n    }\n    static final class Estoque {\n        private final Map<String, Integer> saldos = new LinkedHashMap<>();\n        void entrada(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            saldos.merge(codigo, quantidade, Math::addExact);\n        }\n        boolean retirar(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            int saldo = saldos.getOrDefault(codigo, 0);\n            if (saldo < quantidade) return false;\n            saldos.put(codigo, saldo - quantidade);\n            return true;\n        }\n        int saldo(String codigo) {\n            return saldos.getOrDefault(codigo, 0);\n        }\n        void imprimirBaixos(List<Produto> produtos) {\n            for (Produto produto : produtos) {\n                if (saldo(produto.codigo) < produto.minimo)\n                    System.out.println(produto.codigo + \": \" + saldo(produto.codigo));\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Estoque estoque = new Estoque();\n        estoque.entrada(\"P1\", 5);\n        System.out.println(estoque.retirar(\"P1\", 3));\n        System.out.println(estoque.retirar(\"P1\", 4));\n        estoque.imprimirBaixos(List.of(new Produto(\"P1\", 3), new Produto(\"P2\", 1)));\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "99164f86057cb33929b6d2ac7ac8aa6903afb81b6539211b8f3928eee8525c76",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:45:24.070723+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:45:24.071016+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-87559185-bb34-4a66-9688-eca1b8eeb091\",\"object\":\"chat.completion\",\"created\":1796409926,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** nenhuma classe/método  \\n- **Justificativa:**  \\n  O código implementa apenas um repositório simples de estoque em memória, com operações básicas de entrada, retirada e consulta de saldo. As responsabilidades estão bem delimitadas: `Produto` apenas armazena dados, `Estoque` gerencia o mapa de saldos e fornece métodos de negócio. Não há necessidade de abstrair a criação de objetos (`Factory`), de encapsular algoritmos que mudam (`Strategy`), de criar objetos complexos passo a passo (`Builder`), nem de introduzir camadas de comportamento (`Decorator`).  \\n  Nenhum dos padrões GoF resolve um problema evidente aqui – não há polimorfismo que precise ser desacoplado, não há objetos que mudem de estado de forma complexa, nem há necessidade de criar objetos de forma flexível. Portanto, aplicar um padrão adicional seria desnecessário e adicionaria complexidade sem benefício claro.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code is simple. Maybe Observer? No. Strategy? No. Template? No. Decorator? No. Factory? No. Singleton? No. Command? No. Iterator? Already using for-each. Maybe we could use Iterator pattern for saldos map, but not needed. Maybe we could use Builder for Produto? Not necessary. So likely no pattern needed. Provide recommendation: none.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.27073232,\"prompt_tokens\":664,\"prompt_time\":0.039217,\"completion_tokens\":317,\"completion_time\":0.348414131,\"total_tokens\":981,\"total_time\":0.387631131,\"completion_tokens_details\":{\"reasoning_tokens\":94}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_e99e93f2ac\",\"x_groq\":{\"id\":\"req_01m91607s4egv9je7311ysz76b\",\"seed\":334235165},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:45:24.918604+00:00",
+      "elapsed_seconds": 0.841,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** nenhuma classe/método  \n- **Justificativa:**  \n  O código implementa apenas um repositório simples de estoque em memória, com operações básicas de entrada, retirada e consulta de saldo. As responsabilidades estão bem delimitadas: `Produto` apenas armazena dados, `Estoque` gerencia o mapa de saldos e fornece métodos de negócio. Não há necessidade de abstrair a criação de objetos (`Factory`), de encapsular algoritmos que mudam (`Strategy`), de criar objetos complexos passo a passo (`Builder`), nem de introduzir camadas de comportamento (`Decorator`).  \n  Nenhum dos padrões GoF resolve um problema evidente aqui – não há polimorfismo que precise ser desacoplado, não há objetos que mudem de estado de forma complexa, nem há necessidade de criar objetos de forma flexível. Portanto, aplicar um padrão adicional seria desnecessário e adicionaria complexidade sem benefício claro.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:45:24.918631+00:00"
+}

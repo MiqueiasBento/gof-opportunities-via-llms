@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C07",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "15cfba0f446ec846bc9a208e4016da14a18a4136cb3829741b14b870f26ec95f",
+  "prompt_sha256": "c92ec287942ad03374d2766120b3a41305c7309ae6f2014e4a27be0890be2342",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C07 {\n    static final class Paragrafo {\n        private final int largura;\n        Paragrafo(int largura) {\n            if (largura < 1) throw new IllegalArgumentException();\n            this.largura = largura;\n        }\n        List<String> distribuir(String texto, String modo) {\n            String[] palavras = texto.trim().split(\" +\");\n            for (String palavra : palavras) {\n                if (palavra.length() > largura) throw new IllegalArgumentException(\"Palavra longa\");\n            }\n            List<String> linhas = new ArrayList<>();\n            if (modo.equals(\"COMPACTO\")) {\n                String linha = \"\";\n                for (String palavra : palavras) {\n                    if (!linha.isEmpty() && linha.length() + 1 + palavra.length() > largura) {\n                        linhas.add(linha);\n                        linha = \"\";\n                    }\n                    linha += (linha.isEmpty() ? \"\" : \" \") + palavra;\n                }\n                linhas.add(linha);\n            } else if (modo.equals(\"LEITURA\")) {\n                List<String> grupo = new ArrayList<>();\n                for (String palavra : palavras) {\n                    String candidato = String.join(\" \", grupo);\n                    if (!grupo.isEmpty() && (grupo.size() == 3\n                            || candidato.length() + 1 + palavra.length() > largura)) {\n                        linhas.add(candidato);\n                        grupo.clear();\n                    }\n                    grupo.add(palavra);\n                }\n                if (!grupo.isEmpty()) linhas.add(String.join(\" \", grupo));\n            } else {\n                throw new IllegalArgumentException(\"Modo desconhecido\");\n            }\n            return linhas;\n        }\n    }\n    public static void main(String[] args) {\n        Paragrafo paragrafo = new Paragrafo(24);\n        String texto = \"A biblioteca abre cedo e recebe novos leitores\";\n        System.out.println(paragrafo.distribuir(texto, \"COMPACTO\"));\n        System.out.println(paragrafo.distribuir(texto, \"LEITURA\"));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C07 {\n    static final class Paragrafo {\n        private final int largura;\n        Paragrafo(int largura) {\n            if (largura < 1) throw new IllegalArgumentException();\n            this.largura = largura;\n        }\n        List<String> distribuir(String texto, String modo) {\n            String[] palavras = texto.trim().split(\" +\");\n            for (String palavra : palavras) {\n                if (palavra.length() > largura) throw new IllegalArgumentException(\"Palavra longa\");\n            }\n            List<String> linhas = new ArrayList<>();\n            if (modo.equals(\"COMPACTO\")) {\n                String linha = \"\";\n                for (String palavra : palavras) {\n                    if (!linha.isEmpty() && linha.length() + 1 + palavra.length() > largura) {\n                        linhas.add(linha);\n                        linha = \"\";\n                    }\n                    linha += (linha.isEmpty() ? \"\" : \" \") + palavra;\n                }\n                linhas.add(linha);\n            } else if (modo.equals(\"LEITURA\")) {\n                List<String> grupo = new ArrayList<>();\n                for (String palavra : palavras) {\n                    String candidato = String.join(\" \", grupo);\n                    if (!grupo.isEmpty() && (grupo.size() == 3\n                            || candidato.length() + 1 + palavra.length() > largura)) {\n                        linhas.add(candidato);\n                        grupo.clear();\n                    }\n                    grupo.add(palavra);\n                }\n                if (!grupo.isEmpty()) linhas.add(String.join(\" \", grupo));\n            } else {\n                throw new IllegalArgumentException(\"Modo desconhecido\");\n            }\n            return linhas;\n        }\n    }\n    public static void main(String[] args) {\n        Paragrafo paragrafo = new Paragrafo(24);\n        String texto = \"A biblioteca abre cedo e recebe novos leitores\";\n        System.out.println(paragrafo.distribuir(texto, \"COMPACTO\"));\n        System.out.println(paragrafo.distribuir(texto, \"LEITURA\"));\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "551a56b7073e6cc0e20122375095d27da00d54e75606b58c50b64e2ac4b37316",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:42:44.457064+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:42:44.457322+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-53a5f70e-3043-4b18-ad52-f371472ce2a1\",\"object\":\"chat.completion\",\"created\":1796406165,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** sim  \\n- **Padrão recomendado:** Strategy  \\n- **Local:** método `Paragrafo.distribuir(String texto, String modo)` (e a própria classe `Paragrafo`)  \\n- **Justificativa:**  \\n  O método `distribuir` decide qual algoritmo de distribuição usar com base em uma string (`\\\"COMPACTO\\\"` ou `\\\"LEITURA\\\"`). Essa decisão é feita por uma série de `if/else`, o que acoplou o algoritmo ao código e violou o princípio de **Open/Closed**: para adicionar um novo modo de distribuição seria necessário alterar o método, introduzindo risco de regressão.  \\n\\n  O padrão **Strategy** permite encapsular cada algoritmo de distribuição em uma classe separada que implementa uma interface comum (por exemplo, `DistribuicaoStrategy`). O método `distribuir` então delega a tarefa a uma instância da estratégia escolhida, possibilitando a extensão de novos modos sem modificar o código existente.  \\n\\n  Portanto, aplicar o padrão Strategy traz clareza, extensibilidade e manutenção mais simples ao código.\",\"reasoning\":\"We need to analyze if a GoF pattern is justified. The code has a method distributing text based on mode. The modes are strings \\\"COMPACTO\\\" and \\\"LEITURA\\\". This is a strategy-like behavior. Could use Strategy pattern to encapsulate distribution algorithms. Currently uses if-else on mode string. So opportunity: yes, Strategy. Recommend Strategy pattern. Local: Paragrafo.distribuir method. Justification: switch on mode string, violates open/closed, adding new modes requires modifying method. Strategy would allow adding new modes without changing code. So answer.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.243288674,\"prompt_tokens\":668,\"prompt_time\":0.047925463,\"completion_tokens\":358,\"completion_time\":0.394673791,\"total_tokens\":1026,\"total_time\":0.442599254,\"completion_tokens_details\":{\"reasoning_tokens\":119}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_565badff47\",\"x_groq\":{\"id\":\"req_01m912dfb1esja2khyn8ajhmx6\",\"seed\":1239174470},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T17:42:45.591448+00:00",
+      "elapsed_seconds": 1.124,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** sim  \n- **Padrão recomendado:** Strategy  \n- **Local:** método `Paragrafo.distribuir(String texto, String modo)` (e a própria classe `Paragrafo`)  \n- **Justificativa:**  \n  O método `distribuir` decide qual algoritmo de distribuição usar com base em uma string (`\"COMPACTO\"` ou `\"LEITURA\"`). Essa decisão é feita por uma série de `if/else`, o que acoplou o algoritmo ao código e violou o princípio de **Open/Closed**: para adicionar um novo modo de distribuição seria necessário alterar o método, introduzindo risco de regressão.  \n\n  O padrão **Strategy** permite encapsular cada algoritmo de distribuição em uma classe separada que implementa uma interface comum (por exemplo, `DistribuicaoStrategy`). O método `distribuir` então delega a tarefa a uma instância da estratégia escolhida, possibilitando a extensão de novos modos sem modificar o código existente.  \n\n  Portanto, aplicar o padrão Strategy traz clareza, extensibilidade e manutenção mais simples ao código.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:42:45.591481+00:00"
+}

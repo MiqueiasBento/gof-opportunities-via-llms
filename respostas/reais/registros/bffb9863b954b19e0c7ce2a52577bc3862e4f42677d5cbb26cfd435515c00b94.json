@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C22",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P2",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "2321dbc1cf8fbd651280c7441918d2d3e39e2a4cf2e48f3ec3f8ac0c19987bb8",
+  "prompt_sha256": "811a926c113a4fc29dfac56640f4cd2f43ca88e423db3eaccd99dc1004d2ad18",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa normaliza amostras em Celsius a partir das unidades C, F e K e calcula a média do lote de demonstração.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C22 {\n    static final class Amostra {\n        final double valor;\n        final String unidade;\n        Amostra(double valor, String unidade) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            this.valor = valor;\n            this.unidade = unidade;\n        }\n        double celsius() {\n            switch (unidade) {\n                case \"C\": return valor;\n                case \"F\": return (valor - 32) * 5 / 9;\n                case \"K\": return valor - 273.15;\n                default: throw new IllegalArgumentException(\"Unidade inválida\");\n            }\n        }\n    }\n    static List<Double> converter(List<Amostra> amostras) {\n        List<Double> resultado = new ArrayList<>();\n        for (Amostra amostra : amostras) {\n            double valor = amostra.celsius();\n            if (valor < -273.15) throw new IllegalArgumentException(\"Temperatura impossível\");\n            resultado.add(valor);\n        }\n        return List.copyOf(resultado);\n    }\n    public static void main(String[] args) {\n        List<Amostra> amostras = List.of(new Amostra(0, \"C\"),\n                new Amostra(32, \"F\"), new Amostra(273.15, \"K\"));\n        List<Double> valores = converter(amostras);\n        System.out.println(valores);\n        double soma = 0;\n        for (double valor : valores) soma += valor;\n        System.out.println(\"Média: \" + soma / valores.size());\n    }\n}\n```\n",
+  "context": "O programa normaliza amostras em Celsius a partir das unidades C, F e K e calcula a média do lote de demonstração.",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa normaliza amostras em Celsius a partir das unidades C, F e K e calcula a média do lote de demonstração.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C22 {\n    static final class Amostra {\n        final double valor;\n        final String unidade;\n        Amostra(double valor, String unidade) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            this.valor = valor;\n            this.unidade = unidade;\n        }\n        double celsius() {\n            switch (unidade) {\n                case \"C\": return valor;\n                case \"F\": return (valor - 32) * 5 / 9;\n                case \"K\": return valor - 273.15;\n                default: throw new IllegalArgumentException(\"Unidade inválida\");\n            }\n        }\n    }\n    static List<Double> converter(List<Amostra> amostras) {\n        List<Double> resultado = new ArrayList<>();\n        for (Amostra amostra : amostras) {\n            double valor = amostra.celsius();\n            if (valor < -273.15) throw new IllegalArgumentException(\"Temperatura impossível\");\n            resultado.add(valor);\n        }\n        return List.copyOf(resultado);\n    }\n    public static void main(String[] args) {\n        List<Amostra> amostras = List.of(new Amostra(0, \"C\"),\n                new Amostra(32, \"F\"), new Amostra(273.15, \"K\"));\n        List<Double> valores = converter(amostras);\n        System.out.println(valores);\n        double soma = 0;\n        for (double valor : valores) soma += valor;\n        System.out.println(\"Média: \" + soma / valores.size());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "bffb9863b954b19e0c7ce2a52577bc3862e4f42677d5cbb26cfd435515c00b94",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:59:46.279292+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:59:46.279549+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-f8916fe7-0edd-41c3-b47f-4549d5789390\",\"object\":\"chat.completion\",\"created\":1796407187,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** classe `Amostra` (método `celsius`) e método `converter`  \\n- **Justificativa:**  \\n  O código converte valores de temperatura de três unidades distintas (C, F, K) para Celsius usando um simples `switch` dentro do método `celsius`. A lógica de conversão é curta, direta e não sofre mudanças frequentes nem precisa ser extensível para novas unidades. Um padrão como **Strategy** ou **Template Method** poderia ser aplicado se houvesse a necessidade de adicionar novas unidades ou alterar o algoritmo de conversão de forma dinâmica, mas, com base nas evidências fornecidas, não há indicação de que isso seja necessário. O uso de um padrão de projeto adicionaria complexidade desnecessária ao código, tornando-o mais verboso sem ganhos claros de manutenção ou extensibilidade. Portanto, o código atual está adequado e não justifica a introdução de um novo padrão GoF.\",\"reasoning\":\"We need to analyze if there's a GoF pattern opportunity. The code has Amostra with unit conversion. Could use Strategy pattern for conversion per unit. But current switch is simple. Might be overkill. So inconclusivo or no. Probably no pattern needed.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.242203526,\"prompt_tokens\":616,\"prompt_time\":0.037753602,\"completion_tokens\":274,\"completion_time\":0.318299517,\"total_tokens\":890,\"total_time\":0.356053119,\"completion_tokens_details\":{\"reasoning_tokens\":54}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_feb9b278f1\",\"x_groq\":{\"id\":\"req_01m913cn72ew985h880rcqd9cc\",\"seed\":1566307364},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T17:59:47.283131+00:00",
+      "elapsed_seconds": 0.994,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** classe `Amostra` (método `celsius`) e método `converter`  \n- **Justificativa:**  \n  O código converte valores de temperatura de três unidades distintas (C, F, K) para Celsius usando um simples `switch` dentro do método `celsius`. A lógica de conversão é curta, direta e não sofre mudanças frequentes nem precisa ser extensível para novas unidades. Um padrão como **Strategy** ou **Template Method** poderia ser aplicado se houvesse a necessidade de adicionar novas unidades ou alterar o algoritmo de conversão de forma dinâmica, mas, com base nas evidências fornecidas, não há indicação de que isso seja necessário. O uso de um padrão de projeto adicionaria complexidade desnecessária ao código, tornando-o mais verboso sem ganhos claros de manutenção ou extensibilidade. Portanto, o código atual está adequado e não justifica a introdução de um novo padrão GoF.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:59:47.283173+00:00"
+}

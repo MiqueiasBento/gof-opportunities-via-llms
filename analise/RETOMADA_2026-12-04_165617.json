@@ -1,0 +1,68 @@
+{
+  "lote": "2026-12-04_165617",
+  "inicio_utc": "2026-12-04T19:56:17.323773+00:00",
+  "status": "encerrada_com_pendencias",
+  "estado_inicial": {
+    "gemini": {
+      "success": 48,
+      "error": 87,
+      "uncertain": 9
+    },
+    "groq": {
+      "success": 140,
+      "uncertain": 4
+    }
+  },
+  "alteracoes_operacionais": "RetryInfo, suspensão por cota diária e intervalo mínimo Gemini de 13s; mensagens, parâmetros de geração e IDs preservados.",
+  "credenciais": "Gemini: novo projeto informado pelo usuário; chaves recebidas exclusivamente pelo ambiente.",
+  "retry_uncertain": "Autorizado pelo usuário nesta conversa; histórico anterior preservado.",
+  "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+  "etapas": [
+    {
+      "modelo": "groq",
+      "inicio_utc": "2026-12-04T19:56:17.400749+00:00",
+      "comando": [
+        "/home/miqueias/Documentos/UFC/8o semestre/Reuso de Software/LLMs e aplicação de padrões (TF)/repositorio/coletar.py",
+        "--modelo",
+        "groq",
+        "--repeticoes",
+        "3",
+        "--retry-uncertain",
+        "--lote-coleta",
+        "2026-12-04_165617"
+      ],
+      "exit_code": 0,
+      "fim_utc": "2026-12-04T19:56:29.292096+00:00",
+      "consolidacao_exit_code": 0
+    },
+    {
+      "modelo": "gemini",
+      "inicio_utc": "2026-12-04T19:56:29.496806+00:00",
+      "comando": [
+        "/home/miqueias/Documentos/UFC/8o semestre/Reuso de Software/LLMs e aplicação de padrões (TF)/repositorio/coletar.py",
+        "--modelo",
+        "gemini",
+        "--repeticoes",
+        "3",
+        "--retry-uncertain",
+        "--lote-coleta",
+        "2026-12-04_165617"
+      ],
+      "exit_code": 1,
+      "fim_utc": "2026-12-04T20:02:48.097681+00:00",
+      "consolidacao_exit_code": 0
+    }
+  ],
+  "estado_atual": {
+    "gemini": {
+      "success": 66,
+      "error": 71,
+      "uncertain": 7
+    },
+    "groq": {
+      "success": 144
+    }
+  },
+  "respostas_anteriores_preservadas": 188,
+  "fim_utc": "2026-12-04T20:02:48.851107+00:00"
+}

@@ -1,0 +1,67 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C20",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "701bcdaa5a866a320f968cd086ac3625869f615a27a91e93c17f514f144b471d",
+  "prompt_sha256": "857a40022523a6751fcbb96763ee02845dac45033f588b98cdad202610dd17d9",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C20 {\n    static final class Resultado {\n        final List<Integer> valores;\n        final List<Integer> linhasInvalidas;\n        Resultado(List<Integer> valores, List<Integer> linhasInvalidas) {\n            this.valores = List.copyOf(valores);\n            this.linhasInvalidas = List.copyOf(linhasInvalidas);\n        }\n        long soma() {\n            long total = 0;\n            for (int valor : valores) total += valor;\n            return total;\n        }\n    }\n    static Resultado importar(List<String> linhas) {\n        List<Integer> valores = new ArrayList<>();\n        List<Integer> invalidas = new ArrayList<>();\n        for (int i = 0; i < linhas.size(); i++) {\n            String linha = linhas.get(i).trim();\n            if (linha.isEmpty()) continue;\n            try {\n                int valor = Integer.parseInt(linha);\n                if (valor < 0) invalidas.add(i + 1);\n                else valores.add(valor);\n            } catch (NumberFormatException erro) {\n                invalidas.add(i + 1);\n            }\n        }\n        return new Resultado(valores, invalidas);\n    }\n    public static void main(String[] args) {\n        Resultado resultado = importar(List.of(\"12\", \"\", \"abc\", \"-4\", \" 8 \"));\n        System.out.println(resultado.valores);\n        System.out.println(resultado.linhasInvalidas);\n        System.out.println(resultado.soma());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C20 {\n    static final class Resultado {\n        final List<Integer> valores;\n        final List<Integer> linhasInvalidas;\n        Resultado(List<Integer> valores, List<Integer> linhasInvalidas) {\n            this.valores = List.copyOf(valores);\n            this.linhasInvalidas = List.copyOf(linhasInvalidas);\n        }\n        long soma() {\n            long total = 0;\n            for (int valor : valores) total += valor;\n            return total;\n        }\n    }\n    static Resultado importar(List<String> linhas) {\n        List<Integer> valores = new ArrayList<>();\n        List<Integer> invalidas = new ArrayList<>();\n        for (int i = 0; i < linhas.size(); i++) {\n            String linha = linhas.get(i).trim();\n            if (linha.isEmpty()) continue;\n            try {\n                int valor = Integer.parseInt(linha);\n                if (valor < 0) invalidas.add(i + 1);\n                else valores.add(valor);\n            } catch (NumberFormatException erro) {\n                invalidas.add(i + 1);\n            }\n        }\n        return new Resultado(valores, invalidas);\n    }\n    public static void main(String[] args) {\n        Resultado resultado = importar(List.of(\"12\", \"\", \"abc\", \"-4\", \" 8 \"));\n        System.out.println(resultado.valores);\n        System.out.println(resultado.linhasInvalidas);\n        System.out.println(resultado.soma());\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "5fbd0ccf911398df39a673867649e7d1b52eb857db6c37cbe1d73978ecfe6835",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:44:03.812807+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:44:03.813062+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: não.\\n- **Padrão recomendado**: nenhum.\\n- **Local**: não se aplica.\\n- **Justificativa**: O código é uma implementação simples e direta de uma função utilitária que processa uma lista de strings e retorna um objeto de dados (`Resultado`). A lógica de parsing e validação é linear, e a estrutura do objeto de retorno é coesa. Não há evidências de múltiplas variantes de algoritmos (Strategy), necessidade de construção complexa de objetos (Builder), hierarquias de classes (Template Method) ou estados mutáveis complexos (State). A introdução de qualquer padrão GoF neste cenário configuraria sobre-engenharia, aumentando a complexidade sem benefícios justificáveis de manutenção ou extensibilidade.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 565,\n    \"candidatesTokenCount\": 159,\n    \"totalTokenCount\": 1304,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 565\n      }\n    ],\n    \"thoughtsTokenCount\": 580,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"5PsSa7GADM6ao_UPtLO-wQ8\"\n}\n",
+      "ended_at": "2026-12-04T17:44:18.266913+00:00",
+      "elapsed_seconds": 14.443,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: não.\n- **Padrão recomendado**: nenhum.\n- **Local**: não se aplica.\n- **Justificativa**: O código é uma implementação simples e direta de uma função utilitária que processa uma lista de strings e retorna um objeto de dados (`Resultado`). A lógica de parsing e validação é linear, e a estrutura do objeto de retorno é coesa. Não há evidências de múltiplas variantes de algoritmos (Strategy), necessidade de construção complexa de objetos (Builder), hierarquias de classes (Template Method) ou estados mutáveis complexos (State). A introdução de qualquer padrão GoF neste cenário configuraria sobre-engenharia, aumentando a complexidade sem benefícios justificáveis de manutenção ou extensibilidade.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:44:18.266944+00:00"
+}

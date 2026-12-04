@@ -1,0 +1,158 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C01",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P2",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "421675e8c0a4e590f31a03a6859117cb21e8b5443d1b85c91f6f44c6fa60ba65",
+  "prompt_sha256": "8082387ea7d33c8fd376b5af93520f86f66fa8129289d01deaadc77a186f1a7d",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO caixa atende pedidos com campanhas comerciais selecionadas a cada atendimento. As regras de desconto têm o mesmo resultado esperado: determinar o total a pagar. A equipe recebe novas campanhas periodicamente e precisa testar cada regra de forma independente, preservando a emissão do comprovante.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\npublic class C01 {\n    static final class Pedido {\n        final BigDecimal subtotal;\n        final int quantidade;\n        final boolean associado;\n\n        Pedido(String subtotal, int quantidade, boolean associado) {\n            this.subtotal = new BigDecimal(subtotal);\n            if (this.subtotal.signum() < 0 || quantidade < 1) {\n                throw new IllegalArgumentException(\"Pedido invalido\");\n            }\n            this.quantidade = quantidade;\n            this.associado = associado;\n        }\n    }\n\n    static final class Caixa {\n        BigDecimal calcular(Pedido pedido, String campanha) {\n            BigDecimal desconto;\n            switch (campanha) {\n                case \"PADRAO\":\n                    desconto = BigDecimal.ZERO;\n                    break;\n                case \"VOLUME\":\n                    desconto = pedido.quantidade >= 10\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.12\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"ASSOCIADOS\":\n                    desconto = pedido.associado\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.08\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"FIM_DE_SEMANA\":\n                    desconto = pedido.subtotal.compareTo(new BigDecimal(\"200\")) >= 0\n                            ? new BigDecimal(\"25\") : new BigDecimal(\"5\");\n                    break;\n                default:\n                    throw new IllegalArgumentException(\"Campanha desconhecida\");\n            }\n            return pedido.subtotal.subtract(desconto).max(BigDecimal.ZERO)\n                    .setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String emitir(Pedido pedido, String campanha) {\n            return \"Itens: \" + pedido.quantidade + \" | Total: \" + calcular(pedido, campanha);\n        }\n    }\n\n    public static void main(String[] args) {\n        Caixa caixa = new Caixa();\n        List<Pedido> pedidos = List.of(\n                new Pedido(\"240.00\", 12, false),\n                new Pedido(\"80.00\", 2, true));\n        for (Pedido pedido : pedidos) {\n            System.out.println(caixa.emitir(pedido, \"VOLUME\"));\n            System.out.println(caixa.emitir(pedido, \"ASSOCIADOS\"));\n            System.out.println(caixa.emitir(pedido, \"FIM_DE_SEMANA\"));\n        }\n    }\n}\n```\n",
+  "context": "O caixa atende pedidos com campanhas comerciais selecionadas a cada atendimento. As regras de desconto têm o mesmo resultado esperado: determinar o total a pagar. A equipe recebe novas campanhas periodicamente e precisa testar cada regra de forma independente, preservando a emissão do comprovante.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO caixa atende pedidos com campanhas comerciais selecionadas a cada atendimento. As regras de desconto têm o mesmo resultado esperado: determinar o total a pagar. A equipe recebe novas campanhas periodicamente e precisa testar cada regra de forma independente, preservando a emissão do comprovante.\n\nCódigo:\n```java\nimport java.math.BigDecimal;\nimport java.math.RoundingMode;\nimport java.util.List;\n\npublic class C01 {\n    static final class Pedido {\n        final BigDecimal subtotal;\n        final int quantidade;\n        final boolean associado;\n\n        Pedido(String subtotal, int quantidade, boolean associado) {\n            this.subtotal = new BigDecimal(subtotal);\n            if (this.subtotal.signum() < 0 || quantidade < 1) {\n                throw new IllegalArgumentException(\"Pedido invalido\");\n            }\n            this.quantidade = quantidade;\n            this.associado = associado;\n        }\n    }\n\n    static final class Caixa {\n        BigDecimal calcular(Pedido pedido, String campanha) {\n            BigDecimal desconto;\n            switch (campanha) {\n                case \"PADRAO\":\n                    desconto = BigDecimal.ZERO;\n                    break;\n                case \"VOLUME\":\n                    desconto = pedido.quantidade >= 10\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.12\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"ASSOCIADOS\":\n                    desconto = pedido.associado\n                            ? pedido.subtotal.multiply(new BigDecimal(\"0.08\"))\n                            : BigDecimal.ZERO;\n                    break;\n                case \"FIM_DE_SEMANA\":\n                    desconto = pedido.subtotal.compareTo(new BigDecimal(\"200\")) >= 0\n                            ? new BigDecimal(\"25\") : new BigDecimal(\"5\");\n                    break;\n                default:\n                    throw new IllegalArgumentException(\"Campanha desconhecida\");\n            }\n            return pedido.subtotal.subtract(desconto).max(BigDecimal.ZERO)\n                    .setScale(2, RoundingMode.HALF_UP);\n        }\n\n        String emitir(Pedido pedido, String campanha) {\n            return \"Itens: \" + pedido.quantidade + \" | Total: \" + calcular(pedido, campanha);\n        }\n    }\n\n    public static void main(String[] args) {\n        Caixa caixa = new Caixa();\n        List<Pedido> pedidos = List.of(\n                new Pedido(\"240.00\", 12, false),\n                new Pedido(\"80.00\", 2, true));\n        for (Pedido pedido : pedidos) {\n            System.out.println(caixa.emitir(pedido, \"VOLUME\"));\n            System.out.println(caixa.emitir(pedido, \"ASSOCIADOS\"));\n            System.out.println(caixa.emitir(pedido, \"FIM_DE_SEMANA\"));\n        }\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "f32c735a4f69b37497692afa1a736abe382b02c7a9debf64115c6f26b1158c27",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:59:58.980151+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:59:58.980412+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h0.522104682s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50400s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:59:59.569488+00:00",
+      "elapsed_seconds": 0.579,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T18:00:01.577983+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h59m57.865612017s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50397s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:00:02.231877+00:00",
+      "elapsed_seconds": 0.646,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T18:00:06.240210+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h59m53.354383037s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50393s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:00:06.736961+00:00",
+      "elapsed_seconds": 0.487,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T21:14:34.213398+00:00",
+      "collection_batch": "projetos_20261204_180748_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:14:34.864567+00:00",
+      "elapsed_seconds": 0.645,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 5,
+      "started_at": "2026-12-04T21:29:19.619434+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\",\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:29:20.295751+00:00",
+      "elapsed_seconds": 0.67,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 6,
+      "started_at": "2026-12-04T21:38:08.677948+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto3",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Strategy.\\n- **Local**: Classe `Caixa`, especificamente o método `calcular(Pedido pedido, String campanha)`.\\n- **Justificativa**: O método `calcular` utiliza uma estrutura de decisão (`switch`) para alternar entre diferentes algoritmos de cálculo de desconto baseados na campanha informada. O contexto indica que novas campanhas são recebidas periodicamente e precisam ser testadas de forma independente. A aplicação do padrão **Strategy** permitiria isolar cada regra de desconto em sua própria classe, eliminando o acúmulo de responsabilidades na classe `Caixa` e facilitando a extensão do sistema (adição de novas campanhas) sem a necessidade de modificar o código existente, respeitando o princípio de aberto/fechado.\",\n            \"thoughtSignature\": \"EqoBCqcBAVjVB3sYK6aJQG8b7in1zkc5UMgBrburQ240pSfcQ7yP06kppCWcL6cTLRTGe/BMniVj3WWvpYfGmHhuVvt1g0mPCu1BktBI+20qUb6tZkvh1mBHkDTkhnf5DImcbn6JyyWQ3UJBi21PE9WANjpmV/G7x/q4BgyendzBXp5fjAdTJ1CeeU2DrEqgdZKcD/VKjzmEYvMQofNu/xHCzJ22KmCXw7mnIns=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 851,\n    \"candidatesTokenCount\": 173,\n    \"totalTokenCount\": 1024,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 851\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"wTITa-rCCPqQur8PoJCF-Aw\"\n}\n",
+      "ended_at": "2026-12-04T21:38:10.747047+00:00",
+      "elapsed_seconds": 2.057,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Strategy.\n- **Local**: Classe `Caixa`, especificamente o método `calcular(Pedido pedido, String campanha)`.\n- **Justificativa**: O método `calcular` utiliza uma estrutura de decisão (`switch`) para alternar entre diferentes algoritmos de cálculo de desconto baseados na campanha informada. O contexto indica que novas campanhas são recebidas periodicamente e precisam ser testadas de forma independente. A aplicação do padrão **Strategy** permitiria isolar cada regra de desconto em sua própria classe, eliminando o acúmulo de responsabilidades na classe `Caixa` e facilitando a extensão do sistema (adição de novas campanhas) sem a necessidade de modificar o código existente, respeitando o princípio de aberto/fechado.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T21:38:10.747074+00:00"
+}

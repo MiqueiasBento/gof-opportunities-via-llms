@@ -1,0 +1,120 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C21",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "be86342929830f8bc5772e91475a40665e4d0d475faea7d9560bf3934a797996",
+  "prompt_sha256": "f78e051583573d220ebf6e925c28c2dfb52908167b96ab1af3a541c7b15de3ae",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C21 {\n    static final class Produto {\n        final String codigo;\n        final int minimo;\n        Produto(String codigo, int minimo) {\n            if (codigo.isBlank() || minimo < 0) throw new IllegalArgumentException();\n            this.codigo = codigo;\n            this.minimo = minimo;\n        }\n    }\n    static final class Estoque {\n        private final Map<String, Integer> saldos = new LinkedHashMap<>();\n        void entrada(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            saldos.merge(codigo, quantidade, Math::addExact);\n        }\n        boolean retirar(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            int saldo = saldos.getOrDefault(codigo, 0);\n            if (saldo < quantidade) return false;\n            saldos.put(codigo, saldo - quantidade);\n            return true;\n        }\n        int saldo(String codigo) {\n            return saldos.getOrDefault(codigo, 0);\n        }\n        void imprimirBaixos(List<Produto> produtos) {\n            for (Produto produto : produtos) {\n                if (saldo(produto.codigo) < produto.minimo)\n                    System.out.println(produto.codigo + \": \" + saldo(produto.codigo));\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Estoque estoque = new Estoque();\n        estoque.entrada(\"P1\", 5);\n        System.out.println(estoque.retirar(\"P1\", 3));\n        System.out.println(estoque.retirar(\"P1\", 4));\n        estoque.imprimirBaixos(List.of(new Produto(\"P1\", 3), new Produto(\"P2\", 1)));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C21 {\n    static final class Produto {\n        final String codigo;\n        final int minimo;\n        Produto(String codigo, int minimo) {\n            if (codigo.isBlank() || minimo < 0) throw new IllegalArgumentException();\n            this.codigo = codigo;\n            this.minimo = minimo;\n        }\n    }\n    static final class Estoque {\n        private final Map<String, Integer> saldos = new LinkedHashMap<>();\n        void entrada(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            saldos.merge(codigo, quantidade, Math::addExact);\n        }\n        boolean retirar(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            int saldo = saldos.getOrDefault(codigo, 0);\n            if (saldo < quantidade) return false;\n            saldos.put(codigo, saldo - quantidade);\n            return true;\n        }\n        int saldo(String codigo) {\n            return saldos.getOrDefault(codigo, 0);\n        }\n        void imprimirBaixos(List<Produto> produtos) {\n            for (Produto produto : produtos) {\n                if (saldo(produto.codigo) < produto.minimo)\n                    System.out.println(produto.codigo + \": \" + saldo(produto.codigo));\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Estoque estoque = new Estoque();\n        estoque.entrada(\"P1\", 5);\n        System.out.println(estoque.retirar(\"P1\", 3));\n        System.out.println(estoque.retirar(\"P1\", 4));\n        estoque.imprimirBaixos(List.of(new Produto(\"P1\", 3), new Produto(\"P2\", 1)));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "6352c6048d8b6e2bc9a2e82f54d8b7e9242be75c2e68373b168d08152aece651",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:04:17.198573+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:04:17.198792+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h55m42.373695861s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50142s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:04:17.714033+00:00",
+      "elapsed_seconds": 0.505,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T18:04:19.724339+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h55m39.816477597s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50139s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:04:20.200976+00:00",
+      "elapsed_seconds": 0.467,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T18:04:24.211216+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h55m35.306391009s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50135s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:04:24.777306+00:00",
+      "elapsed_seconds": 0.554,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T20:01:17.268545+00:00",
+      "collection_batch": "2026-12-04_165617",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: não.\\n- **Padrão recomendado**: nenhum.\\n- **Local**: não se aplica.\\n- **Justificativa**: O código apresenta uma implementação simples, coesa e funcional para o gerenciamento de estoque. A classe `Estoque` encapsula bem o estado (mapa de saldos) e as operações básicas. O método `imprimirBaixos` realiza uma lógica direta de filtragem e exibição baseada em uma lista fornecida. Não há evidências de múltiplas variantes de algoritmos (Strategy), necessidade de notificações assíncronas (Observer), estados complexos (State) ou hierarquias que justifiquem a complexidade adicional de um padrão GoF. O design atual é suficiente para os requisitos apresentados.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 641,\n    \"candidatesTokenCount\": 162,\n    \"totalTokenCount\": 1386,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 641\n      }\n    ],\n    \"thoughtsTokenCount\": 583,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"DRwTa_7cLIyNkPIP9cPg4Qw\"\n}\n",
+      "ended_at": "2026-12-04T20:01:22.578060+00:00",
+      "elapsed_seconds": 5.29,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: não.\n- **Padrão recomendado**: nenhum.\n- **Local**: não se aplica.\n- **Justificativa**: O código apresenta uma implementação simples, coesa e funcional para o gerenciamento de estoque. A classe `Estoque` encapsula bem o estado (mapa de saldos) e as operações básicas. O método `imprimirBaixos` realiza uma lógica direta de filtragem e exibição baseada em uma lista fornecida. Não há evidências de múltiplas variantes de algoritmos (Strategy), necessidade de notificações assíncronas (Observer), estados complexos (State) ou hierarquias que justifiquem a complexidade adicional de um padrão GoF. O design atual é suficiente para os requisitos apresentados.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T20:01:22.578081+00:00"
+}

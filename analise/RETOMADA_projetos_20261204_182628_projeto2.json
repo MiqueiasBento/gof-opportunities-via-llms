@@ -1,0 +1,49 @@
+{
+  "lote": "projetos_20261204_182628_projeto2",
+  "inicio_utc": "2026-12-04T21:28:24.517152+00:00",
+  "status": "encerrada_com_pendencias",
+  "estado_inicial": {
+    "gemini": {
+      "success": 108,
+      "error": 31,
+      "uncertain": 5
+    },
+    "groq": {
+      "success": 144
+    }
+  },
+  "alteracoes_operacionais": "RetryInfo, suspensão por cota diária e intervalo mínimo Gemini de 13s; mensagens, parâmetros de geração e IDs preservados.",
+  "credenciais": "Gemini: novo projeto informado pelo usuário; chaves recebidas exclusivamente pelo ambiente.",
+  "retry_uncertain": "Autorizado pelo usuário nesta conversa; histórico anterior preservado.",
+  "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+  "etapas": [
+    {
+      "modelo": "gemini",
+      "inicio_utc": "2026-12-04T21:28:24.627638+00:00",
+      "comando": [
+        "/home/miqueias/Documentos/UFC/8o semestre/Reuso de Software/LLMs e aplicação de padrões (TF)/repositorio/coletar.py",
+        "--modelo",
+        "gemini",
+        "--repeticoes",
+        "3",
+        "--retry-uncertain",
+        "--lote-coleta",
+        "projetos_20261204_182628_projeto2"
+      ],
+      "exit_code": 1,
+      "fim_utc": "2026-12-04T21:36:40.804041+00:00",
+      "consolidacao_exit_code": 0
+    }
+  ],
+  "estado_atual": {
+    "gemini": {
+      "success": 108,
+      "error": 36
+    },
+    "groq": {
+      "success": 144
+    }
+  },
+  "respostas_anteriores_preservadas": 252,
+  "fim_utc": "2026-12-04T21:36:41.455177+00:00"
+}

@@ -1,0 +1,103 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C04",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "94abefde9d993522bc923185b61e8062a3c6c597128a6bf531e862cfe56af019",
+  "prompt_sha256": "b728b3a4f4330fb840e2ae5c4c2d8f5bd31c9d6c214d4adecfb0a41092dd9085",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C04 {\n    static final class Emprestimo {\n        final String titulo;\n        final LocalDate retirada;\n        final LocalDate devolucaoPrevista;\n        final LocalDate devolucaoReal;\n\n        Emprestimo(String titulo, LocalDate retirada,\n                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {\n            if (titulo == null || titulo.isBlank() || retirada == null\n                    || devolucaoPrevista == null || devolucaoReal == null) {\n                throw new IllegalArgumentException(\"Dados ausentes\");\n            }\n            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {\n                throw new IllegalArgumentException(\"Datas invalidas\");\n            }\n            this.titulo = titulo;\n            this.retirada = retirada;\n            this.devolucaoPrevista = devolucaoPrevista;\n            this.devolucaoReal = devolucaoReal;\n        }\n\n        long diasDeAtraso() {\n            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));\n        }\n\n        String situacao() {\n            if (devolucaoReal.isBefore(devolucaoPrevista)) {\n                return \"Antecipada\";\n            }\n            if (devolucaoReal.equals(devolucaoPrevista)) {\n                return \"No prazo\";\n            }\n            return \"Atrasada\";\n        }\n    }\n\n    static String resumir(List<Emprestimo> emprestimos) {\n        StringBuilder texto = new StringBuilder();\n        long totalDias = 0;\n        for (Emprestimo emprestimo : emprestimos) {\n            totalDias += emprestimo.diasDeAtraso();\n            texto.append(emprestimo.titulo).append(\": \")\n                    .append(emprestimo.situacao()).append('\\n');\n        }\n        return texto.append(\"Dias de atraso: \").append(totalDias).toString();\n    }\n\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 3, 1);\n        LocalDate limite = inicio.plusDays(7);\n        List<Emprestimo> emprestimos = List.of(\n                new Emprestimo(\"Livro A\", inicio, limite, inicio.plusDays(5)),\n                new Emprestimo(\"Livro B\", inicio, limite, limite),\n                new Emprestimo(\"Livro C\", inicio, limite, inicio.plusDays(10)));\n        System.out.println(resumir(emprestimos));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C04 {\n    static final class Emprestimo {\n        final String titulo;\n        final LocalDate retirada;\n        final LocalDate devolucaoPrevista;\n        final LocalDate devolucaoReal;\n\n        Emprestimo(String titulo, LocalDate retirada,\n                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {\n            if (titulo == null || titulo.isBlank() || retirada == null\n                    || devolucaoPrevista == null || devolucaoReal == null) {\n                throw new IllegalArgumentException(\"Dados ausentes\");\n            }\n            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {\n                throw new IllegalArgumentException(\"Datas invalidas\");\n            }\n            this.titulo = titulo;\n            this.retirada = retirada;\n            this.devolucaoPrevista = devolucaoPrevista;\n            this.devolucaoReal = devolucaoReal;\n        }\n\n        long diasDeAtraso() {\n            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));\n        }\n\n        String situacao() {\n            if (devolucaoReal.isBefore(devolucaoPrevista)) {\n                return \"Antecipada\";\n            }\n            if (devolucaoReal.equals(devolucaoPrevista)) {\n                return \"No prazo\";\n            }\n            return \"Atrasada\";\n        }\n    }\n\n    static String resumir(List<Emprestimo> emprestimos) {\n        StringBuilder texto = new StringBuilder();\n        long totalDias = 0;\n        for (Emprestimo emprestimo : emprestimos) {\n            totalDias += emprestimo.diasDeAtraso();\n            texto.append(emprestimo.titulo).append(\": \")\n                    .append(emprestimo.situacao()).append('\\n');\n        }\n        return texto.append(\"Dias de atraso: \").append(totalDias).toString();\n    }\n\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 3, 1);\n        LocalDate limite = inicio.plusDays(7);\n        List<Emprestimo> emprestimos = List.of(\n                new Emprestimo(\"Livro A\", inicio, limite, inicio.plusDays(5)),\n                new Emprestimo(\"Livro B\", inicio, limite, limite),\n                new Emprestimo(\"Livro C\", inicio, limite, inicio.plusDays(10)));\n        System.out.println(resumir(emprestimos));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "610eb57f6f872a768c86dec958575f1ae3a03c274f4fa8342577983e34502b12",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:11:32.582438+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:11:32.582684+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "uncertain",
+      "error": {
+        "type": "URLError",
+        "message": "Falha de transporte; conclusão remota desconhecida."
+      },
+      "ended_at": "2026-12-04T18:11:33.182197+00:00",
+      "elapsed_seconds": 0.001,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T21:34:50.849954+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:34:51.364912+00:00",
+      "elapsed_seconds": 0.512,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T21:46:05.158354+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto4",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: não.\\n- **Padrão recomendado**: nenhum.\\n- **Local**: não se aplica.\\n- **Justificativa**: O código apresenta uma implementação simples, coesa e direta. A classe `Emprestimo` funciona como um objeto de valor imutável com lógica de validação e cálculos internos simples (`diasDeAtraso` e `situacao`). O método `resumir` é uma função utilitária de agregação que não apresenta complexidade algorítmica ou estrutural. Não há evidências de múltiplas variantes de algoritmos (Strategy), estados complexos (State), hierarquias de objetos (Composite) ou necessidade de desacoplamento de criação (Factory) que justifiquem a complexidade adicional de um padrão GoF.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 826,\n    \"candidatesTokenCount\": 168,\n    \"totalTokenCount\": 1655,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 826\n      }\n    ],\n    \"thoughtsTokenCount\": 661,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"njQTa6vtA96FytMPtZPEwQ0\"\n}\n",
+      "ended_at": "2026-12-04T21:46:10.882653+00:00",
+      "elapsed_seconds": 5.689,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: não.\n- **Padrão recomendado**: nenhum.\n- **Local**: não se aplica.\n- **Justificativa**: O código apresenta uma implementação simples, coesa e direta. A classe `Emprestimo` funciona como um objeto de valor imutável com lógica de validação e cálculos internos simples (`diasDeAtraso` e `situacao`). O método `resumir` é uma função utilitária de agregação que não apresenta complexidade algorítmica ou estrutural. Não há evidências de múltiplas variantes de algoritmos (Strategy), estados complexos (State), hierarquias de objetos (Composite) ou necessidade de desacoplamento de criação (Factory) que justifiquem a complexidade adicional de um padrão GoF.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T21:46:10.882675+00:00"
+}

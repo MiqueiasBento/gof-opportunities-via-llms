@@ -1,0 +1,120 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C02",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P2",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "af0f7aedc5e9d410c36446fdc466f0c42018ed2a3d24d89367be0272721720b4",
+  "prompt_sha256": "9566a72fe7597b08e3092f4d333c12d9947019344022f012b3215b45082e3e3b",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO processamento de protocolos é compartilhado por uma família de unidades. Cada tipo de unidade utiliza um tipo de registro com dados próprios de construção. Outras equipes acrescentam subclasses de Unidade para novos canais; o fluxo de validação, emissão e contabilização deve permanecer compartilhado, sem precisar editar a classe base a cada novo canal.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C02 {\n    interface Registro {\n        String apresentar(String protocolo, int quantidade);\n    }\n\n    static final class RegistroLocal implements Registro {\n        private final String guiche;\n\n        RegistroLocal(String guiche) {\n            this.guiche = guiche;\n        }\n\n        public String apresentar(String protocolo, int quantidade) {\n            return \"Guiche \" + guiche + \": \" + protocolo + \" / \" + quantidade;\n        }\n    }\n\n    static final class RegistroExterno implements Registro {\n        private final String destino;\n\n        RegistroExterno(String destino) {\n            this.destino = destino;\n        }\n\n        public String apresentar(String protocolo, int quantidade) {\n            return \"Destino \" + destino + \": \" + protocolo + \" / \" + quantidade;\n        }\n    }\n\n    static abstract class Unidade {\n        private final List<String> processados = new ArrayList<>();\n\n        public final String processar(String protocolo, int quantidade) {\n            if (protocolo == null || protocolo.isBlank() || quantidade <= 0) {\n                throw new IllegalArgumentException(\"Dados invalidos\");\n            }\n            if (processados.contains(protocolo)) {\n                throw new IllegalStateException(\"Protocolo ja processado\");\n            }\n            Registro registro;\n            if (this instanceof UnidadeLocal) {\n                UnidadeLocal local = (UnidadeLocal) this;\n                registro = new RegistroLocal(local.guiche);\n            } else if (this instanceof UnidadeExterna) {\n                UnidadeExterna externa = (UnidadeExterna) this;\n                registro = new RegistroExterno(externa.destino);\n            } else {\n                throw new IllegalStateException(\"Unidade nao suportada\");\n            }\n            String comprovante = registro.apresentar(protocolo, quantidade);\n            processados.add(protocolo);\n            return comprovante;\n        }\n\n        public final int totalProcessados() {\n            return processados.size();\n        }\n    }\n\n    static final class UnidadeLocal extends Unidade {\n        final String guiche;\n\n        UnidadeLocal(String guiche) {\n            this.guiche = guiche;\n        }\n    }\n\n    static final class UnidadeExterna extends Unidade {\n        final String destino;\n\n        UnidadeExterna(String destino) {\n            this.destino = destino;\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Unidade> unidades = List.of(\n                new UnidadeLocal(\"A3\"), new UnidadeExterna(\"Fortaleza\"));\n        for (Unidade unidade : unidades) {\n            System.out.println(unidade.processar(\"REQ-01\", 4));\n            System.out.println(\"Processados: \" + unidade.totalProcessados());\n        }\n    }\n}\n```\n",
+  "context": "O processamento de protocolos é compartilhado por uma família de unidades. Cada tipo de unidade utiliza um tipo de registro com dados próprios de construção. Outras equipes acrescentam subclasses de Unidade para novos canais; o fluxo de validação, emissão e contabilização deve permanecer compartilhado, sem precisar editar a classe base a cada novo canal.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO processamento de protocolos é compartilhado por uma família de unidades. Cada tipo de unidade utiliza um tipo de registro com dados próprios de construção. Outras equipes acrescentam subclasses de Unidade para novos canais; o fluxo de validação, emissão e contabilização deve permanecer compartilhado, sem precisar editar a classe base a cada novo canal.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C02 {\n    interface Registro {\n        String apresentar(String protocolo, int quantidade);\n    }\n\n    static final class RegistroLocal implements Registro {\n        private final String guiche;\n\n        RegistroLocal(String guiche) {\n            this.guiche = guiche;\n        }\n\n        public String apresentar(String protocolo, int quantidade) {\n            return \"Guiche \" + guiche + \": \" + protocolo + \" / \" + quantidade;\n        }\n    }\n\n    static final class RegistroExterno implements Registro {\n        private final String destino;\n\n        RegistroExterno(String destino) {\n            this.destino = destino;\n        }\n\n        public String apresentar(String protocolo, int quantidade) {\n            return \"Destino \" + destino + \": \" + protocolo + \" / \" + quantidade;\n        }\n    }\n\n    static abstract class Unidade {\n        private final List<String> processados = new ArrayList<>();\n\n        public final String processar(String protocolo, int quantidade) {\n            if (protocolo == null || protocolo.isBlank() || quantidade <= 0) {\n                throw new IllegalArgumentException(\"Dados invalidos\");\n            }\n            if (processados.contains(protocolo)) {\n                throw new IllegalStateException(\"Protocolo ja processado\");\n            }\n            Registro registro;\n            if (this instanceof UnidadeLocal) {\n                UnidadeLocal local = (UnidadeLocal) this;\n                registro = new RegistroLocal(local.guiche);\n            } else if (this instanceof UnidadeExterna) {\n                UnidadeExterna externa = (UnidadeExterna) this;\n                registro = new RegistroExterno(externa.destino);\n            } else {\n                throw new IllegalStateException(\"Unidade nao suportada\");\n            }\n            String comprovante = registro.apresentar(protocolo, quantidade);\n            processados.add(protocolo);\n            return comprovante;\n        }\n\n        public final int totalProcessados() {\n            return processados.size();\n        }\n    }\n\n    static final class UnidadeLocal extends Unidade {\n        final String guiche;\n\n        UnidadeLocal(String guiche) {\n            this.guiche = guiche;\n        }\n    }\n\n    static final class UnidadeExterna extends Unidade {\n        final String destino;\n\n        UnidadeExterna(String destino) {\n            this.destino = destino;\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Unidade> unidades = List.of(\n                new UnidadeLocal(\"A3\"), new UnidadeExterna(\"Fortaleza\"));\n        for (Unidade unidade : unidades) {\n            System.out.println(unidade.processar(\"REQ-01\", 4));\n            System.out.println(\"Processados: \" + unidade.totalProcessados());\n        }\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "7936ed42c2c47963d089eab7e0fee9e2ffe06fd33e5f778245014d9f68db8218",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:53:52.418367+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:53:52.418567+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h6m7.152665332s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50767s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:53:52.951374+00:00",
+      "elapsed_seconds": 0.522,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T17:53:54.955573+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h6m3.881240358s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50763s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:53:56.300279+00:00",
+      "elapsed_seconds": 1.335,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T17:54:00.308657+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h5m59.328869939s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50759s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:54:00.751011+00:00",
+      "elapsed_seconds": 0.43,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T20:29:55.743170+00:00",
+      "collection_batch": "2026-12-04_172622_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Factory Method.\\n- **Local**: Classe `Unidade`, método `processar`.\\n- **Justificativa**: O método `processar` na classe base utiliza uma estrutura condicional com `instanceof` e *casting* para instanciar implementações específicas de `Registro` baseadas no tipo da própria unidade. Isso viola o Princípio Aberto/Fechado (OCP), pois exige a edição da classe `Unidade` sempre que um novo canal (subclasse) for adicionado, contrariando o requisito de manutenção informado. O Factory Method resolve isso ao delegar a responsabilidade de instanciação do `Registro` para as subclasses de `Unidade`, permitindo que a classe base opere apenas com a interface comum.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 927,\n    \"candidatesTokenCount\": 170,\n    \"totalTokenCount\": 1569,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 927\n      }\n    ],\n    \"thoughtsTokenCount\": 472,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"xCITa6viG5bbytMP74eA8Qo\"\n}\n",
+      "ended_at": "2026-12-04T20:30:00.260030+00:00",
+      "elapsed_seconds": 4.508,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Factory Method.\n- **Local**: Classe `Unidade`, método `processar`.\n- **Justificativa**: O método `processar` na classe base utiliza uma estrutura condicional com `instanceof` e *casting* para instanciar implementações específicas de `Registro` baseadas no tipo da própria unidade. Isso viola o Princípio Aberto/Fechado (OCP), pois exige a edição da classe `Unidade` sempre que um novo canal (subclasse) for adicionado, contrariando o requisito de manutenção informado. O Factory Method resolve isso ao delegar a responsabilidade de instanciação do `Registro` para as subclasses de `Unidade`, permitindo que a classe base opere apenas com a interface comum.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T20:30:00.260052+00:00"
+}

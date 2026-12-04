@@ -1,0 +1,67 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C07",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "15cfba0f446ec846bc9a208e4016da14a18a4136cb3829741b14b870f26ec95f",
+  "prompt_sha256": "c92ec287942ad03374d2766120b3a41305c7309ae6f2014e4a27be0890be2342",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C07 {\n    static final class Paragrafo {\n        private final int largura;\n        Paragrafo(int largura) {\n            if (largura < 1) throw new IllegalArgumentException();\n            this.largura = largura;\n        }\n        List<String> distribuir(String texto, String modo) {\n            String[] palavras = texto.trim().split(\" +\");\n            for (String palavra : palavras) {\n                if (palavra.length() > largura) throw new IllegalArgumentException(\"Palavra longa\");\n            }\n            List<String> linhas = new ArrayList<>();\n            if (modo.equals(\"COMPACTO\")) {\n                String linha = \"\";\n                for (String palavra : palavras) {\n                    if (!linha.isEmpty() && linha.length() + 1 + palavra.length() > largura) {\n                        linhas.add(linha);\n                        linha = \"\";\n                    }\n                    linha += (linha.isEmpty() ? \"\" : \" \") + palavra;\n                }\n                linhas.add(linha);\n            } else if (modo.equals(\"LEITURA\")) {\n                List<String> grupo = new ArrayList<>();\n                for (String palavra : palavras) {\n                    String candidato = String.join(\" \", grupo);\n                    if (!grupo.isEmpty() && (grupo.size() == 3\n                            || candidato.length() + 1 + palavra.length() > largura)) {\n                        linhas.add(candidato);\n                        grupo.clear();\n                    }\n                    grupo.add(palavra);\n                }\n                if (!grupo.isEmpty()) linhas.add(String.join(\" \", grupo));\n            } else {\n                throw new IllegalArgumentException(\"Modo desconhecido\");\n            }\n            return linhas;\n        }\n    }\n    public static void main(String[] args) {\n        Paragrafo paragrafo = new Paragrafo(24);\n        String texto = \"A biblioteca abre cedo e recebe novos leitores\";\n        System.out.println(paragrafo.distribuir(texto, \"COMPACTO\"));\n        System.out.println(paragrafo.distribuir(texto, \"LEITURA\"));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C07 {\n    static final class Paragrafo {\n        private final int largura;\n        Paragrafo(int largura) {\n            if (largura < 1) throw new IllegalArgumentException();\n            this.largura = largura;\n        }\n        List<String> distribuir(String texto, String modo) {\n            String[] palavras = texto.trim().split(\" +\");\n            for (String palavra : palavras) {\n                if (palavra.length() > largura) throw new IllegalArgumentException(\"Palavra longa\");\n            }\n            List<String> linhas = new ArrayList<>();\n            if (modo.equals(\"COMPACTO\")) {\n                String linha = \"\";\n                for (String palavra : palavras) {\n                    if (!linha.isEmpty() && linha.length() + 1 + palavra.length() > largura) {\n                        linhas.add(linha);\n                        linha = \"\";\n                    }\n                    linha += (linha.isEmpty() ? \"\" : \" \") + palavra;\n                }\n                linhas.add(linha);\n            } else if (modo.equals(\"LEITURA\")) {\n                List<String> grupo = new ArrayList<>();\n                for (String palavra : palavras) {\n                    String candidato = String.join(\" \", grupo);\n                    if (!grupo.isEmpty() && (grupo.size() == 3\n                            || candidato.length() + 1 + palavra.length() > largura)) {\n                        linhas.add(candidato);\n                        grupo.clear();\n                    }\n                    grupo.add(palavra);\n                }\n                if (!grupo.isEmpty()) linhas.add(String.join(\" \", grupo));\n            } else {\n                throw new IllegalArgumentException(\"Modo desconhecido\");\n            }\n            return linhas;\n        }\n    }\n    public static void main(String[] args) {\n        Paragrafo paragrafo = new Paragrafo(24);\n        String texto = \"A biblioteca abre cedo e recebe novos leitores\";\n        System.out.println(paragrafo.distribuir(texto, \"COMPACTO\"));\n        System.out.println(paragrafo.distribuir(texto, \"LEITURA\"));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "903d19a29465e4376a5c8e6a52a3ac2b2da085ebac5173841ab6ae5dd6860368",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:49:55.768708+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:49:55.768969+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Strategy.\\n- **Local**: classe `Paragrafo`, especificamente no método `distribuir(String texto, String modo)`.\\n- **Justificativa**: O método `distribuir` implementa múltiplos algoritmos de formatação de texto (modos \\\"COMPACTO\\\" e \\\"LEITURA\\\") dentro de uma única estrutura condicional (`if/else`). Isso viola o Princípio de Responsabilidade Única e dificulta a manutenção ou extensão de novos modos de distribuição. O padrão Strategy é aplicável aqui para encapsular cada algoritmo de formatação em classes distintas que implementam uma interface comum, permitindo que o objeto `Paragrafo` alterne entre comportamentos de forma polimórfica, eliminando o acoplamento com strings de controle e a lógica condicional extensa.\",\n            \"thoughtSignature\": \"EqoBCqcBAVjVB3sWIcSAqGXyS7t4phbHMAx0wSEB1oLghx5YVVZTrvjh6Rmpd0+849CfyEys8YdRVsm/Tsj08rYumbh40aB72UwGo8cyQbf9zbOLepByCWFyoTQKvc5KafKowZGg1m8lW+TJujq4GHQeZvtZz1U8zrF9otkO95VsoiepV64EUI7CJsN2MKtxeaHkf5IPdM7xPtZ7GC40LrzXmyezcTa0o0Rgn1E=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 692,\n    \"candidatesTokenCount\": 184,\n    \"totalTokenCount\": 876,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 692\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"RP0Sa8T_CKfN0_gP2_u30QE\"\n}\n",
+      "ended_at": "2026-12-04T17:49:59.767497+00:00",
+      "elapsed_seconds": 3.987,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Strategy.\n- **Local**: classe `Paragrafo`, especificamente no método `distribuir(String texto, String modo)`.\n- **Justificativa**: O método `distribuir` implementa múltiplos algoritmos de formatação de texto (modos \"COMPACTO\" e \"LEITURA\") dentro de uma única estrutura condicional (`if/else`). Isso viola o Princípio de Responsabilidade Única e dificulta a manutenção ou extensão de novos modos de distribuição. O padrão Strategy é aplicável aqui para encapsular cada algoritmo de formatação em classes distintas que implementam uma interface comum, permitindo que o objeto `Paragrafo` alterne entre comportamentos de forma polimórfica, eliminando o acoplamento com strings de controle e a lógica condicional extensa.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:49:59.767525+00:00"
+}

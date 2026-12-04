@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C18",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "38959069f56ca175ba8cab3fb18fbcf41d44cda3148150626a73f86d2389d30b",
+  "prompt_sha256": "d9ce1bab233a7ed251e13d4d226038ed98a4d263c8b4f64458099931125b3a9a",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.List;\n\npublic class C18 {\n    interface Trecho {\n        int largura();\n        String desenhar();\n    }\n    static final class Texto implements Trecho {\n        private final String valor;\n        Texto(String valor) {\n            this.valor = valor;\n        }\n        public int largura() {\n            return valor.length();\n        }\n        public String desenhar() {\n            return valor;\n        }\n    }\n    static final class Numero implements Trecho {\n        private final int valor;\n        Numero(int valor) {\n            this.valor = valor;\n        }\n        public int largura() {\n            return Integer.toString(valor).length();\n        }\n        public String desenhar() {\n            return Integer.toString(valor);\n        }\n    }\n    static final class Celula {\n        private final Trecho trecho;\n        private final int margem;\n        private final boolean borda;\n        private final boolean destaque;\n        Celula(Trecho trecho, int margem, boolean borda, boolean destaque) {\n            if (margem < 0) throw new IllegalArgumentException();\n            this.trecho = trecho;\n            this.margem = margem;\n            this.borda = borda;\n            this.destaque = destaque;\n        }\n        int largura() {\n            return trecho.largura() + (destaque ? 2 : 0) + margem * 2 + (borda ? 2 : 0);\n        }\n        String desenhar() {\n            String conteudo = destaque ? \"*\" + trecho.desenhar() + \"*\" : trecho.desenhar();\n            String espacos = \" \".repeat(margem);\n            String resultado = espacos + conteudo + espacos;\n            return borda ? \"|\" + resultado + \"|\" : resultado;\n        }\n    }\n    public static void main(String[] args) {\n        List<Celula> celulas = List.of(new Celula(new Texto(\"Total\"), 1, true, false),\n                new Celula(new Numero(42), 2, false, true),\n                new Celula(new Numero(7), 0, true, true));\n        for (Celula celula : celulas) {\n            System.out.println(celula.desenhar());\n            System.out.println(\"Largura: \" + celula.largura());\n        }\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.List;\n\npublic class C18 {\n    interface Trecho {\n        int largura();\n        String desenhar();\n    }\n    static final class Texto implements Trecho {\n        private final String valor;\n        Texto(String valor) {\n            this.valor = valor;\n        }\n        public int largura() {\n            return valor.length();\n        }\n        public String desenhar() {\n            return valor;\n        }\n    }\n    static final class Numero implements Trecho {\n        private final int valor;\n        Numero(int valor) {\n            this.valor = valor;\n        }\n        public int largura() {\n            return Integer.toString(valor).length();\n        }\n        public String desenhar() {\n            return Integer.toString(valor);\n        }\n    }\n    static final class Celula {\n        private final Trecho trecho;\n        private final int margem;\n        private final boolean borda;\n        private final boolean destaque;\n        Celula(Trecho trecho, int margem, boolean borda, boolean destaque) {\n            if (margem < 0) throw new IllegalArgumentException();\n            this.trecho = trecho;\n            this.margem = margem;\n            this.borda = borda;\n            this.destaque = destaque;\n        }\n        int largura() {\n            return trecho.largura() + (destaque ? 2 : 0) + margem * 2 + (borda ? 2 : 0);\n        }\n        String desenhar() {\n            String conteudo = destaque ? \"*\" + trecho.desenhar() + \"*\" : trecho.desenhar();\n            String espacos = \" \".repeat(margem);\n            String resultado = espacos + conteudo + espacos;\n            return borda ? \"|\" + resultado + \"|\" : resultado;\n        }\n    }\n    public static void main(String[] args) {\n        List<Celula> celulas = List.of(new Celula(new Texto(\"Total\"), 1, true, false),\n                new Celula(new Numero(42), 2, false, true),\n                new Celula(new Numero(7), 0, true, true));\n        for (Celula celula : celulas) {\n            System.out.println(celula.desenhar());\n            System.out.println(\"Largura: \" + celula.largura());\n        }\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "a11c4b95b863ef18037c6e80a54f6278d0e143ea6b66bb49f16dcd57cee140ee",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:08:09.689365+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:08:09.689617+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-8c8f4088-cffd-42b0-bb9b-cf65f87eb5e1\",\"object\":\"chat.completion\",\"created\":1796407690,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** não se aplica  \\n- **Justificativa:**  \\n  O código já utiliza polimorfismo simples: a interface `Trecho` define o contrato e as classes `Texto` e `Numero` implementam esse contrato. A classe `Celula` compõe um `Trecho` e delega a ele a responsabilidade de calcular largura e desenhar. Não há necessidade de introduzir um padrão adicional (como Strategy, Decorator, etc.) porque a estrutura atual já expressa claramente a separação de responsabilidades, evita duplicação de código e não apresenta problemas de manutenção ou extensibilidade que justifiquem a aplicação de um padrão GoF.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code has interface Trecho with implementations Texto and Numero. Celula uses Trecho. This is simple composition. No obvious need for pattern. Maybe Strategy? But Trecho already is strategy. But it's simple. No need. So answer: Oportunidade: não. Padrão recomendado: nenhum. Local: não se aplica. Justificativa: código já segue polimorfismo simples, não há complexidade.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.242497765,\"prompt_tokens\":718,\"prompt_time\":0.038616823,\"completion_tokens\":261,\"completion_time\":0.292389592,\"total_tokens\":979,\"total_time\":0.331006415,\"completion_tokens_details\":{\"reasoning_tokens\":100}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_feb9b278f1\",\"x_groq\":{\"id\":\"req_01m913w0tgep29mesy136vb59t\",\"seed\":431845676},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:08:10.660615+00:00",
+      "elapsed_seconds": 0.966,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** não se aplica  \n- **Justificativa:**  \n  O código já utiliza polimorfismo simples: a interface `Trecho` define o contrato e as classes `Texto` e `Numero` implementam esse contrato. A classe `Celula` compõe um `Trecho` e delega a ele a responsabilidade de calcular largura e desenhar. Não há necessidade de introduzir um padrão adicional (como Strategy, Decorator, etc.) porque a estrutura atual já expressa claramente a separação de responsabilidades, evita duplicação de código e não apresenta problemas de manutenção ou extensibilidade que justifiquem a aplicação de um padrão GoF.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:08:10.660642+00:00"
+}

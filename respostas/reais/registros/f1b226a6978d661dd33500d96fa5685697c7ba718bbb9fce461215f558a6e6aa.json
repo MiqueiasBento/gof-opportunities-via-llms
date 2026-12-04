@@ -1,0 +1,141 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C14",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "62614389a36af0002a6258990024a42a0be596c476286ae19806176191b4f2ef",
+  "prompt_sha256": "e7285982d5197671cddb701a11a58bb3bea0b15afdc6f9208d90eb888bbf44e3",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C14 {\n    static final class Calendario {\n        private LocalDate data;\n        void mover(LocalDate nova) {\n            data = nova;\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    static final class Correio {\n        private final List<String> mensagens = new ArrayList<>();\n        void avisar(String nome, LocalDate data) {\n            mensagens.add(nome + \": \" + data);\n        }\n        int enviadas() {\n            return mensagens.size();\n        }\n    }\n    static final class Compromisso {\n        private final String nome;\n        private LocalDate data;\n        private final Calendario calendario;\n        private final Correio correio;\n        Compromisso(String nome, LocalDate data, Calendario calendario, Correio correio) {\n            this.nome = nome;\n            this.data = data;\n            this.calendario = calendario;\n            this.correio = correio;\n            calendario.mover(data);\n        }\n        void remarcar(LocalDate nova) {\n            if (nova.equals(data)) return;\n            data = nova;\n            calendario.mover(nova);\n            correio.avisar(nome, nova);\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    public static void main(String[] args) {\n        Calendario calendario = new Calendario();\n        Correio correio = new Correio();\n        Compromisso reuniao = new Compromisso(\"Equipe\", LocalDate.of(2026, 10, 1),\n                calendario, correio);\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        System.out.println(reuniao.data());\n        System.out.println(calendario.data());\n        System.out.println(correio.enviadas());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C14 {\n    static final class Calendario {\n        private LocalDate data;\n        void mover(LocalDate nova) {\n            data = nova;\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    static final class Correio {\n        private final List<String> mensagens = new ArrayList<>();\n        void avisar(String nome, LocalDate data) {\n            mensagens.add(nome + \": \" + data);\n        }\n        int enviadas() {\n            return mensagens.size();\n        }\n    }\n    static final class Compromisso {\n        private final String nome;\n        private LocalDate data;\n        private final Calendario calendario;\n        private final Correio correio;\n        Compromisso(String nome, LocalDate data, Calendario calendario, Correio correio) {\n            this.nome = nome;\n            this.data = data;\n            this.calendario = calendario;\n            this.correio = correio;\n            calendario.mover(data);\n        }\n        void remarcar(LocalDate nova) {\n            if (nova.equals(data)) return;\n            data = nova;\n            calendario.mover(nova);\n            correio.avisar(nome, nova);\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    public static void main(String[] args) {\n        Calendario calendario = new Calendario();\n        Correio correio = new Correio();\n        Compromisso reuniao = new Compromisso(\"Equipe\", LocalDate.of(2026, 10, 1),\n                calendario, correio);\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        System.out.println(reuniao.data());\n        System.out.println(calendario.data());\n        System.out.println(correio.enviadas());\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "f1b226a6978d661dd33500d96fa5685697c7ba718bbb9fce461215f558a6e6aa",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:52:16.681121+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:52:16.681370+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h7m42.811954647s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50862s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:52:17.300216+00:00",
+      "elapsed_seconds": 0.61,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T17:52:19.311121+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h7m40.307516364s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50860s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:52:19.851060+00:00",
+      "elapsed_seconds": 0.531,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T17:52:23.859743+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h7m35.694339865s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50855s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:52:24.459873+00:00",
+      "elapsed_seconds": 0.553,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T20:02:33.863850+00:00",
+      "collection_batch": "2026-12-04_165617",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 11h57m25.748983273s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"43045s\"\n      }\n    ]\n  }\n}\n",
+      "daily_quota_exhausted": true,
+      "suggested_retry_seconds": 43045.0,
+      "ended_at": "2026-12-04T20:02:34.570457+00:00",
+      "elapsed_seconds": 0.697,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 5,
+      "started_at": "2026-12-04T20:26:22.688885+00:00",
+      "collection_batch": "2026-12-04_172622_projeto1",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: não.\\n- **Padrão recomendado**: nenhum.\\n- **Local**: não se aplica.\\n- **Justificativa**: O código apresenta uma coordenação simples e direta entre as classes `Compromisso`, `Calendario` e `Correio`. Embora o método `remarcar` realize a atualização de múltiplos objetos após uma mudança de estado (o que poderia sugerir um *Observer* ou *Mediator*), a lógica é linear, o número de dependências é fixo e reduzido, e não há indícios de que novos elementos precisem ser notificados dinamicamente. A estrutura atual é clara e a aplicação de um padrão GoF introduziria complexidade desnecessária (overengineering) sem benefícios imediatos de flexibilidade ou reuso.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 681,\n    \"candidatesTokenCount\": 167,\n    \"totalTokenCount\": 1604,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 681\n      }\n    ],\n    \"thoughtsTokenCount\": 756,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"7yETa8nxE66fur8PrrfI6AY\"\n}\n",
+      "ended_at": "2026-12-04T20:26:35.793615+00:00",
+      "elapsed_seconds": 13.101,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: não.\n- **Padrão recomendado**: nenhum.\n- **Local**: não se aplica.\n- **Justificativa**: O código apresenta uma coordenação simples e direta entre as classes `Compromisso`, `Calendario` e `Correio`. Embora o método `remarcar` realize a atualização de múltiplos objetos após uma mudança de estado (o que poderia sugerir um *Observer* ou *Mediator*), a lógica é linear, o número de dependências é fixo e reduzido, e não há indícios de que novos elementos precisem ser notificados dinamicamente. A estrutura atual é clara e a aplicação de um padrão GoF introduziria complexidade desnecessária (overengineering) sem benefícios imediatos de flexibilidade ou reuso.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T20:26:35.793637+00:00"
+}

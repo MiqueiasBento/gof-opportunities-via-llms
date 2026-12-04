@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C17",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "1f70b5957c0e5f532668987acbac9ae5049445f2336c3900d056fbba5bbfa079",
+  "prompt_sha256": "1b508d4f59ded006080568574781635f27c593bd3112c87f80f7f148fc7d9fe4",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.Arrays;\n\npublic class C17 {\n    interface Canal {\n        void gravar(byte[] dados);\n        byte[] ler();\n    }\n    static final class Memoria implements Canal {\n        private byte[] dados = new byte[0];\n        public void gravar(byte[] dados) {\n            this.dados = dados.clone();\n        }\n        public byte[] ler() {\n            return dados.clone();\n        }\n    }\n    static final class Arquivo {\n        private final Canal canal;\n        private final boolean inverter;\n        private final boolean marcar;\n        Arquivo(Canal canal, boolean inverter, boolean marcar) {\n            this.canal = canal;\n            this.inverter = inverter;\n            this.marcar = marcar;\n        }\n        void salvar(byte[] original) {\n            byte[] dados = original.clone();\n            if (inverter) {\n                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];\n            }\n            if (marcar) {\n                dados = Arrays.copyOf(dados, dados.length + 1);\n                dados[dados.length - 1] = 42;\n            }\n            canal.gravar(dados);\n        }\n        byte[] abrir() {\n            byte[] dados = canal.ler();\n            if (marcar) {\n                if (dados.length == 0 || dados[dados.length - 1] != 42)\n                    throw new IllegalStateException(\"Marca inválida\");\n                dados = Arrays.copyOf(dados, dados.length - 1);\n            }\n            if (inverter) {\n                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];\n            }\n            return dados;\n        }\n    }\n    public static void main(String[] args) {\n        Canal canal = new Memoria();\n        Arquivo arquivo = new Arquivo(canal, true, true);\n        arquivo.salvar(new byte[] {10, 20, 30});\n        System.out.println(Arrays.toString(canal.ler()));\n        System.out.println(Arrays.toString(arquivo.abrir()));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.Arrays;\n\npublic class C17 {\n    interface Canal {\n        void gravar(byte[] dados);\n        byte[] ler();\n    }\n    static final class Memoria implements Canal {\n        private byte[] dados = new byte[0];\n        public void gravar(byte[] dados) {\n            this.dados = dados.clone();\n        }\n        public byte[] ler() {\n            return dados.clone();\n        }\n    }\n    static final class Arquivo {\n        private final Canal canal;\n        private final boolean inverter;\n        private final boolean marcar;\n        Arquivo(Canal canal, boolean inverter, boolean marcar) {\n            this.canal = canal;\n            this.inverter = inverter;\n            this.marcar = marcar;\n        }\n        void salvar(byte[] original) {\n            byte[] dados = original.clone();\n            if (inverter) {\n                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];\n            }\n            if (marcar) {\n                dados = Arrays.copyOf(dados, dados.length + 1);\n                dados[dados.length - 1] = 42;\n            }\n            canal.gravar(dados);\n        }\n        byte[] abrir() {\n            byte[] dados = canal.ler();\n            if (marcar) {\n                if (dados.length == 0 || dados[dados.length - 1] != 42)\n                    throw new IllegalStateException(\"Marca inválida\");\n                dados = Arrays.copyOf(dados, dados.length - 1);\n            }\n            if (inverter) {\n                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];\n            }\n            return dados;\n        }\n    }\n    public static void main(String[] args) {\n        Canal canal = new Memoria();\n        Arquivo arquivo = new Arquivo(canal, true, true);\n        arquivo.salvar(new byte[] {10, 20, 30});\n        System.out.println(Arrays.toString(canal.ler()));\n        System.out.println(Arrays.toString(arquivo.abrir()));\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "132f2f2e6d400a679ff42afe3950bf94714a99f0bc9f0426f72b6b8d593042f5",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:54:05.934660+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:54:05.934895+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-411e0ad3-c100-438d-a055-befdb8c7145b\",\"object\":\"chat.completion\",\"created\":1796406846,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** classes `Arquivo`, `Memoria` e a interface `Canal`  \\n- **Justificativa:**  \\n  O código implementa apenas uma lógica de gravação/ leitura simples, com duas transformações opcionais (inversão de bits e marcação de fim). Essas transformações são aplicadas de forma condicional dentro dos métodos `salvar` e `abrir`. Não há duplicação de código nem necessidade de trocar dinamicamente a estratégia de gravação/ leitura em tempo de execução. Os parâmetros `inverter` e `marcar` são valores de configuração que não exigem encapsulamento em objetos separados.  \\n\\n  Um padrão como **Strategy** ou **Decorator** poderia ser usado para isolar cada transformação, mas isso acrescentaria complexidade desnecessária ao código atual, que já funciona de forma clara e direta. Portanto, não há evidências de que a aplicação de um novo padrão GoF traga benefícios significativos neste contexto.\",\"reasoning\":\"We need to analyze if a GoF pattern is justified. The code has a Canal interface, Memoria implementation, Arquivo class that uses Canal and has flags inverter and marcar. This is like strategy pattern? The behavior changes based on flags. Could use Strategy pattern to encapsulate algorithms for invert and mark. But flags are simple booleans; not a strong case. No duplication. No need. So opportunity inconclusivo? Probably no pattern needed. Provide recommendation: nenhum.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.208178535,\"prompt_tokens\":681,\"prompt_time\":0.076918964,\"completion_tokens\":323,\"completion_time\":0.34192792,\"total_tokens\":1004,\"total_time\":0.418846884,\"completion_tokens_details\":{\"reasoning_tokens\":98}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_aef561cf8e\",\"x_groq\":{\"id\":\"req_01m91328tdebyv770p8qmjp6dx\",\"seed\":895033910},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T17:54:06.944073+00:00",
+      "elapsed_seconds": 1.005,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** classes `Arquivo`, `Memoria` e a interface `Canal`  \n- **Justificativa:**  \n  O código implementa apenas uma lógica de gravação/ leitura simples, com duas transformações opcionais (inversão de bits e marcação de fim). Essas transformações são aplicadas de forma condicional dentro dos métodos `salvar` e `abrir`. Não há duplicação de código nem necessidade de trocar dinamicamente a estratégia de gravação/ leitura em tempo de execução. Os parâmetros `inverter` e `marcar` são valores de configuração que não exigem encapsulamento em objetos separados.  \n\n  Um padrão como **Strategy** ou **Decorator** poderia ser usado para isolar cada transformação, mas isso acrescentaria complexidade desnecessária ao código atual, que já funciona de forma clara e direta. Portanto, não há evidências de que a aplicação de um novo padrão GoF traga benefícios significativos neste contexto.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:54:06.944099+00:00"
+}

@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C22",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "2321dbc1cf8fbd651280c7441918d2d3e39e2a4cf2e48f3ec3f8ac0c19987bb8",
+  "prompt_sha256": "ee744bc3d7419ff3b3fdec735fc653b0a766afd7cdc08efc6897431a5ae8b0fd",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C22 {\n    static final class Amostra {\n        final double valor;\n        final String unidade;\n        Amostra(double valor, String unidade) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            this.valor = valor;\n            this.unidade = unidade;\n        }\n        double celsius() {\n            switch (unidade) {\n                case \"C\": return valor;\n                case \"F\": return (valor - 32) * 5 / 9;\n                case \"K\": return valor - 273.15;\n                default: throw new IllegalArgumentException(\"Unidade inválida\");\n            }\n        }\n    }\n    static List<Double> converter(List<Amostra> amostras) {\n        List<Double> resultado = new ArrayList<>();\n        for (Amostra amostra : amostras) {\n            double valor = amostra.celsius();\n            if (valor < -273.15) throw new IllegalArgumentException(\"Temperatura impossível\");\n            resultado.add(valor);\n        }\n        return List.copyOf(resultado);\n    }\n    public static void main(String[] args) {\n        List<Amostra> amostras = List.of(new Amostra(0, \"C\"),\n                new Amostra(32, \"F\"), new Amostra(273.15, \"K\"));\n        List<Double> valores = converter(amostras);\n        System.out.println(valores);\n        double soma = 0;\n        for (double valor : valores) soma += valor;\n        System.out.println(\"Média: \" + soma / valores.size());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C22 {\n    static final class Amostra {\n        final double valor;\n        final String unidade;\n        Amostra(double valor, String unidade) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            this.valor = valor;\n            this.unidade = unidade;\n        }\n        double celsius() {\n            switch (unidade) {\n                case \"C\": return valor;\n                case \"F\": return (valor - 32) * 5 / 9;\n                case \"K\": return valor - 273.15;\n                default: throw new IllegalArgumentException(\"Unidade inválida\");\n            }\n        }\n    }\n    static List<Double> converter(List<Amostra> amostras) {\n        List<Double> resultado = new ArrayList<>();\n        for (Amostra amostra : amostras) {\n            double valor = amostra.celsius();\n            if (valor < -273.15) throw new IllegalArgumentException(\"Temperatura impossível\");\n            resultado.add(valor);\n        }\n        return List.copyOf(resultado);\n    }\n    public static void main(String[] args) {\n        List<Amostra> amostras = List.of(new Amostra(0, \"C\"),\n                new Amostra(32, \"F\"), new Amostra(273.15, \"K\"));\n        List<Double> valores = converter(amostras);\n        System.out.println(valores);\n        double soma = 0;\n        for (double valor : valores) soma += valor;\n        System.out.println(\"Média: \" + soma / valores.size());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "0a8c66528f7be9ce7fa6b9507544cc911e841216ce77620290dde29642b0adcf",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:44:39.339900+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:44:39.340179+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-0248cbda-320b-4f7d-bf89-e6419e3842a7\",\"object\":\"chat.completion\",\"created\":1796406280,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** nenhuma classe/método específico  \\n- **Justificativa:**  \\n  O código realiza apenas a conversão de temperatura entre três unidades (C, F, K) e valida o resultado. A lógica de conversão está encapsulada em um único método (`celsius()`) e não há necessidade de trocar dinamicamente a estratégia de conversão nem de criar objetos de conversão reutilizáveis. O uso de um padrão como Strategy, Adapter ou Template Method não traz benefício claro, pois a complexidade e a extensão do código são mínimas. Portanto, não há evidências que justifiquem a introdução de um novo padrão GoF neste trecho.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code has a simple conversion. Maybe Strategy pattern for unit conversion? But it's simple switch. Could use Strategy but not necessary. So inconclusivo? Probably no pattern needed. Provide recommendation none.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.208114934,\"prompt_tokens\":581,\"prompt_time\":0.040387217,\"completion_tokens\":216,\"completion_time\":0.250035382,\"total_tokens\":797,\"total_time\":0.290422599,\"completion_tokens_details\":{\"reasoning_tokens\":54}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_1d46a73b8b\",\"x_groq\":{\"id\":\"req_01m912gzasepqvbtey70f1d5sg\",\"seed\":1916287220},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T17:44:40.071942+00:00",
+      "elapsed_seconds": 0.723,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** nenhuma classe/método específico  \n- **Justificativa:**  \n  O código realiza apenas a conversão de temperatura entre três unidades (C, F, K) e valida o resultado. A lógica de conversão está encapsulada em um único método (`celsius()`) e não há necessidade de trocar dinamicamente a estratégia de conversão nem de criar objetos de conversão reutilizáveis. O uso de um padrão como Strategy, Adapter ou Template Method não traz benefício claro, pois a complexidade e a extensão do código são mínimas. Portanto, não há evidências que justifiquem a introdução de um novo padrão GoF neste trecho.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:44:40.071974+00:00"
+}

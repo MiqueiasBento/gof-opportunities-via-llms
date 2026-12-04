@@ -1,0 +1,139 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C04",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "94abefde9d993522bc923185b61e8062a3c6c597128a6bf531e862cfe56af019",
+  "prompt_sha256": "b728b3a4f4330fb840e2ae5c4c2d8f5bd31c9d6c214d4adecfb0a41092dd9085",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C04 {\n    static final class Emprestimo {\n        final String titulo;\n        final LocalDate retirada;\n        final LocalDate devolucaoPrevista;\n        final LocalDate devolucaoReal;\n\n        Emprestimo(String titulo, LocalDate retirada,\n                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {\n            if (titulo == null || titulo.isBlank() || retirada == null\n                    || devolucaoPrevista == null || devolucaoReal == null) {\n                throw new IllegalArgumentException(\"Dados ausentes\");\n            }\n            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {\n                throw new IllegalArgumentException(\"Datas invalidas\");\n            }\n            this.titulo = titulo;\n            this.retirada = retirada;\n            this.devolucaoPrevista = devolucaoPrevista;\n            this.devolucaoReal = devolucaoReal;\n        }\n\n        long diasDeAtraso() {\n            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));\n        }\n\n        String situacao() {\n            if (devolucaoReal.isBefore(devolucaoPrevista)) {\n                return \"Antecipada\";\n            }\n            if (devolucaoReal.equals(devolucaoPrevista)) {\n                return \"No prazo\";\n            }\n            return \"Atrasada\";\n        }\n    }\n\n    static String resumir(List<Emprestimo> emprestimos) {\n        StringBuilder texto = new StringBuilder();\n        long totalDias = 0;\n        for (Emprestimo emprestimo : emprestimos) {\n            totalDias += emprestimo.diasDeAtraso();\n            texto.append(emprestimo.titulo).append(\": \")\n                    .append(emprestimo.situacao()).append('\\n');\n        }\n        return texto.append(\"Dias de atraso: \").append(totalDias).toString();\n    }\n\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 3, 1);\n        LocalDate limite = inicio.plusDays(7);\n        List<Emprestimo> emprestimos = List.of(\n                new Emprestimo(\"Livro A\", inicio, limite, inicio.plusDays(5)),\n                new Emprestimo(\"Livro B\", inicio, limite, limite),\n                new Emprestimo(\"Livro C\", inicio, limite, inicio.plusDays(10)));\n        System.out.println(resumir(emprestimos));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C04 {\n    static final class Emprestimo {\n        final String titulo;\n        final LocalDate retirada;\n        final LocalDate devolucaoPrevista;\n        final LocalDate devolucaoReal;\n\n        Emprestimo(String titulo, LocalDate retirada,\n                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {\n            if (titulo == null || titulo.isBlank() || retirada == null\n                    || devolucaoPrevista == null || devolucaoReal == null) {\n                throw new IllegalArgumentException(\"Dados ausentes\");\n            }\n            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {\n                throw new IllegalArgumentException(\"Datas invalidas\");\n            }\n            this.titulo = titulo;\n            this.retirada = retirada;\n            this.devolucaoPrevista = devolucaoPrevista;\n            this.devolucaoReal = devolucaoReal;\n        }\n\n        long diasDeAtraso() {\n            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));\n        }\n\n        String situacao() {\n            if (devolucaoReal.isBefore(devolucaoPrevista)) {\n                return \"Antecipada\";\n            }\n            if (devolucaoReal.equals(devolucaoPrevista)) {\n                return \"No prazo\";\n            }\n            return \"Atrasada\";\n        }\n    }\n\n    static String resumir(List<Emprestimo> emprestimos) {\n        StringBuilder texto = new StringBuilder();\n        long totalDias = 0;\n        for (Emprestimo emprestimo : emprestimos) {\n            totalDias += emprestimo.diasDeAtraso();\n            texto.append(emprestimo.titulo).append(\": \")\n                    .append(emprestimo.situacao()).append('\\n');\n        }\n        return texto.append(\"Dias de atraso: \").append(totalDias).toString();\n    }\n\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 3, 1);\n        LocalDate limite = inicio.plusDays(7);\n        List<Emprestimo> emprestimos = List.of(\n                new Emprestimo(\"Livro A\", inicio, limite, inicio.plusDays(5)),\n                new Emprestimo(\"Livro B\", inicio, limite, limite),\n                new Emprestimo(\"Livro C\", inicio, limite, inicio.plusDays(10)));\n        System.out.println(resumir(emprestimos));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "746b3498a8e2c7d841ae6e1e990ceae3538717be6b77573106abb88409817944",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:44:54.061608+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:44:54.061850+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h15m4.283555059s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"47704s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:44:54.602667+00:00",
+      "elapsed_seconds": 0.537,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T18:44:56.612164+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h15m1.707448297s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"47701s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:44:57.162988+00:00",
+      "elapsed_seconds": 0.546,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T18:45:01.168887+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h14m57.008850294s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"47697s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:45:01.875664+00:00",
+      "elapsed_seconds": 0.697,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T21:31:52.076102+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:31:52.565805+00:00",
+      "elapsed_seconds": 0.485,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 5,
+      "started_at": "2026-12-04T21:41:31.613574+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto3",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: não.\\n- **Padrão recomendado**: nenhum.\\n- **Local**: não se aplica.\\n- **Justificativa**: O código apresenta uma implementação simples, coesa e funcional de um objeto de valor (`Emprestimo`) e um método utilitário de processamento (`resumir`). A lógica contida no método `situacao()` consiste em verificações condicionais simples sobre datas imutáveis, o que não justifica padrões como *State* ou *Strategy*, pois não há variação comportamental complexa ou estados mutáveis que alterem o comportamento do objeto. O uso de um *Builder* também não é estritamente necessário, dado que o construtor possui apenas quatro parâmetros, todos obrigatórios e validados consistentemente. Introduzir um padrão GoF neste cenário resultaria em complexidade acidental sem benefícios claros de manutenção ou extensibilidade.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 826,\n    \"candidatesTokenCount\": 186,\n    \"totalTokenCount\": 1645,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 826\n      }\n    ],\n    \"thoughtsTokenCount\": 633,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"jDMTa9m8A-6FuMYPg7qx-Qo\"\n}\n",
+      "ended_at": "2026-12-04T21:41:36.994318+00:00",
+      "elapsed_seconds": 5.371,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: não.\n- **Padrão recomendado**: nenhum.\n- **Local**: não se aplica.\n- **Justificativa**: O código apresenta uma implementação simples, coesa e funcional de um objeto de valor (`Emprestimo`) e um método utilitário de processamento (`resumir`). A lógica contida no método `situacao()` consiste em verificações condicionais simples sobre datas imutáveis, o que não justifica padrões como *State* ou *Strategy*, pois não há variação comportamental complexa ou estados mutáveis que alterem o comportamento do objeto. O uso de um *Builder* também não é estritamente necessário, dado que o construtor possui apenas quatro parâmetros, todos obrigatórios e validados consistentemente. Introduzir um padrão GoF neste cenário resultaria em complexidade acidental sem benefícios claros de manutenção ou extensibilidade.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T21:41:36.994345+00:00"
+}

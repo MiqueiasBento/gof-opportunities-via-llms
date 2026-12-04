@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C16",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "8e776de27506b834251432b6fd6f2bb1f5f2a96bf11ef8b8d624dae07dd0dd80",
+  "prompt_sha256": "3fd5f02a81f29da659e0b2535dbc231d86fd36b02ce932902b60ba61603836d2",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C16 {\n    interface Repositorio {\n        String buscar(String chave);\n    }\n    static final class Memoria implements Repositorio {\n        private int leituras;\n        public String buscar(String chave) {\n            leituras++;\n            return \"registro:\" + chave;\n        }\n        int leituras() {\n            return leituras;\n        }\n    }\n    static final class Consulta {\n        private final Repositorio dados;\n        private final boolean cacheAtivo;\n        private final boolean auditoriaAtiva;\n        private final Map<String, String> cache = new HashMap<>();\n        private final List<String> eventos = new ArrayList<>();\n        Consulta(Repositorio dados, boolean cacheAtivo, boolean auditoriaAtiva) {\n            this.dados = dados;\n            this.cacheAtivo = cacheAtivo;\n            this.auditoriaAtiva = auditoriaAtiva;\n        }\n        String buscar(String chave) {\n            if (chave.isBlank()) throw new IllegalArgumentException();\n            if (auditoriaAtiva) eventos.add(\"Consulta: \" + chave);\n            if (cacheAtivo && cache.containsKey(chave)) return cache.get(chave);\n            String valor = dados.buscar(chave);\n            if (cacheAtivo) cache.put(chave, valor);\n            return valor;\n        }\n        int eventos() {\n            return eventos.size();\n        }\n    }\n    public static void main(String[] args) {\n        Memoria memoria = new Memoria();\n        Consulta consulta = new Consulta(memoria, true, true);\n        System.out.println(consulta.buscar(\"A\"));\n        System.out.println(consulta.buscar(\"A\"));\n        System.out.println(\"Leituras: \" + memoria.leituras());\n        System.out.println(\"Eventos: \" + consulta.eventos());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C16 {\n    interface Repositorio {\n        String buscar(String chave);\n    }\n    static final class Memoria implements Repositorio {\n        private int leituras;\n        public String buscar(String chave) {\n            leituras++;\n            return \"registro:\" + chave;\n        }\n        int leituras() {\n            return leituras;\n        }\n    }\n    static final class Consulta {\n        private final Repositorio dados;\n        private final boolean cacheAtivo;\n        private final boolean auditoriaAtiva;\n        private final Map<String, String> cache = new HashMap<>();\n        private final List<String> eventos = new ArrayList<>();\n        Consulta(Repositorio dados, boolean cacheAtivo, boolean auditoriaAtiva) {\n            this.dados = dados;\n            this.cacheAtivo = cacheAtivo;\n            this.auditoriaAtiva = auditoriaAtiva;\n        }\n        String buscar(String chave) {\n            if (chave.isBlank()) throw new IllegalArgumentException();\n            if (auditoriaAtiva) eventos.add(\"Consulta: \" + chave);\n            if (cacheAtivo && cache.containsKey(chave)) return cache.get(chave);\n            String valor = dados.buscar(chave);\n            if (cacheAtivo) cache.put(chave, valor);\n            return valor;\n        }\n        int eventos() {\n            return eventos.size();\n        }\n    }\n    public static void main(String[] args) {\n        Memoria memoria = new Memoria();\n        Consulta consulta = new Consulta(memoria, true, true);\n        System.out.println(consulta.buscar(\"A\"));\n        System.out.println(consulta.buscar(\"A\"));\n        System.out.println(\"Leituras: \" + memoria.leituras());\n        System.out.println(\"Eventos: \" + consulta.eventos());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "d15d26770cec2961ef1ca7e515ad5e27810bb0502eb92b45eeb8fb7a4e2bd69a",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:44:36.277804+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:44:36.278169+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-0474f3d7-1813-445c-bcc7-5bad4a1e3ee8\",\"object\":\"chat.completion\",\"created\":1796406277,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** sim  \\n- **Padrão recomendado:** Decorator  \\n- **Local:** classe `Consulta` (método `buscar`)  \\n- **Justificativa:**  \\n  O código combina três responsabilidades distintas – acesso ao repositório, cache e auditoria – dentro de uma única classe, controladas por dois booleanos (`cacheAtivo` e `auditoriaAtiva`). Isso dificulta a extensão (por exemplo, adicionar outro comportamento como logging ou segurança) e torna o método `buscar` mais complexo e propenso a erros.  \\n  O padrão Decorator permite encapsular cada comportamento em uma classe separada que implementa a mesma interface (`Repositorio`) e delega a chamada ao objeto “decorado”. Assim, cada aspecto (caching, auditoria, etc.) pode ser adicionado ou removido dinamicamente, mantendo o código mais modular, testável e aderente ao princípio de responsabilidade única.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code has a Consulta class that decorates a Repositorio with caching and auditing. This is like Decorator pattern. But it's implemented manually with flags. Could use Decorator to separate concerns. So opportunity yes. Recommend Decorator. Local: Consulta class. Justification: multiple responsibilities, flags, hard to extend.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.243455918,\"prompt_tokens\":630,\"prompt_time\":0.059792448,\"completion_tokens\":280,\"completion_time\":0.304319925,\"total_tokens\":910,\"total_time\":0.364112373,\"completion_tokens_details\":{\"reasoning_tokens\":79}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_9b8528b477\",\"x_groq\":{\"id\":\"req_01m912gwgwec5r2vj0xrj9fcd2\",\"seed\":352431504},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T17:44:37.313276+00:00",
+      "elapsed_seconds": 1.027,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** sim  \n- **Padrão recomendado:** Decorator  \n- **Local:** classe `Consulta` (método `buscar`)  \n- **Justificativa:**  \n  O código combina três responsabilidades distintas – acesso ao repositório, cache e auditoria – dentro de uma única classe, controladas por dois booleanos (`cacheAtivo` e `auditoriaAtiva`). Isso dificulta a extensão (por exemplo, adicionar outro comportamento como logging ou segurança) e torna o método `buscar` mais complexo e propenso a erros.  \n  O padrão Decorator permite encapsular cada comportamento em uma classe separada que implementa a mesma interface (`Repositorio`) e delega a chamada ao objeto “decorado”. Assim, cada aspecto (caching, auditoria, etc.) pode ser adicionado ou removido dinamicamente, mantendo o código mais modular, testável e aderente ao princípio de responsabilidade única.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:44:37.313299+00:00"
+}

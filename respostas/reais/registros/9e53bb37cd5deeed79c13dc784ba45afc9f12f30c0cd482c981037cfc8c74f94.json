@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C23",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "f0ac9023c16ca4992259889b49f944612376214a2ee6819a0d6cd9f9bfc4654b",
+  "prompt_sha256": "fb2a46bb40ffa4b864bc7d512b0831e40f5c6bb14fff084f0dd83313512f60f5",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C23 {\n    static final class Ponto {\n        final int x;\n        final int y;\n        Ponto(int x, int y) {\n            this.x = x;\n            this.y = y;\n        }\n        public String toString() {\n            return \"(\" + x + \",\" + y + \")\";\n        }\n    }\n    static final class Percurso {\n        private final List<Ponto> pontos = new ArrayList<>();\n        void adicionar(Ponto ponto) {\n            pontos.add(ponto);\n        }\n        double distancia() {\n            double total = 0;\n            for (int i = 1; i < pontos.size(); i++) {\n                Ponto anterior = pontos.get(i - 1);\n                Ponto atual = pontos.get(i);\n                total += Math.hypot((double) atual.x - anterior.x, (double) atual.y - anterior.y);\n            }\n            return total;\n        }\n        List<Ponto> dentro(int limiteX, int limiteY) {\n            if (limiteX < 0 || limiteY < 0) throw new IllegalArgumentException();\n            List<Ponto> encontrados = new ArrayList<>();\n            for (Ponto ponto : pontos) {\n                if (ponto.x >= 0 && ponto.y >= 0 && ponto.x <= limiteX && ponto.y <= limiteY)\n                    encontrados.add(ponto);\n            }\n            return List.copyOf(encontrados);\n        }\n    }\n    public static void main(String[] args) {\n        Percurso percurso = new Percurso();\n        percurso.adicionar(new Ponto(0, 0));\n        percurso.adicionar(new Ponto(3, 4));\n        percurso.adicionar(new Ponto(6, 4));\n        System.out.println(percurso.distancia());\n        System.out.println(percurso.dentro(4, 5));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C23 {\n    static final class Ponto {\n        final int x;\n        final int y;\n        Ponto(int x, int y) {\n            this.x = x;\n            this.y = y;\n        }\n        public String toString() {\n            return \"(\" + x + \",\" + y + \")\";\n        }\n    }\n    static final class Percurso {\n        private final List<Ponto> pontos = new ArrayList<>();\n        void adicionar(Ponto ponto) {\n            pontos.add(ponto);\n        }\n        double distancia() {\n            double total = 0;\n            for (int i = 1; i < pontos.size(); i++) {\n                Ponto anterior = pontos.get(i - 1);\n                Ponto atual = pontos.get(i);\n                total += Math.hypot((double) atual.x - anterior.x, (double) atual.y - anterior.y);\n            }\n            return total;\n        }\n        List<Ponto> dentro(int limiteX, int limiteY) {\n            if (limiteX < 0 || limiteY < 0) throw new IllegalArgumentException();\n            List<Ponto> encontrados = new ArrayList<>();\n            for (Ponto ponto : pontos) {\n                if (ponto.x >= 0 && ponto.y >= 0 && ponto.x <= limiteX && ponto.y <= limiteY)\n                    encontrados.add(ponto);\n            }\n            return List.copyOf(encontrados);\n        }\n    }\n    public static void main(String[] args) {\n        Percurso percurso = new Percurso();\n        percurso.adicionar(new Ponto(0, 0));\n        percurso.adicionar(new Ponto(3, 4));\n        percurso.adicionar(new Ponto(6, 4));\n        System.out.println(percurso.distancia());\n        System.out.println(percurso.dentro(4, 5));\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "9e53bb37cd5deeed79c13dc784ba45afc9f12f30c0cd482c981037cfc8c74f94",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:03:37.721926+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:03:37.722311+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-1a4a04e4-0a9b-43de-b1c8-9a09fe3d7f52\",\"object\":\"chat.completion\",\"created\":1796407418,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** não se aplica  \\n- **Justificativa:**  \\n  O código apresentado é pequeno e direto: uma classe `Ponto` imutável e uma classe `Percurso` que mantém uma lista de pontos, calcula a distância total e filtra pontos dentro de limites. Não há duplicação de lógica, não há necessidade de criar objetos de forma flexível, nem de alterar comportamentos em tempo de execução. Nenhum dos padrões GoF (Factory, Builder, Strategy, Decorator, etc.) resolve um problema real ou traz benefícios claros neste contexto. Portanto, a aplicação de um novo padrão não é justificada.\",\"reasoning\":\"Need to evaluate if a GoF pattern needed. Code simple. No obvious need. Maybe Builder? No. Strategy? No. Decorator? No. So answer: Oportunidade: não. Padrão recomendado: nenhum. Local: não se aplica. Justificativa: code simple, no duplication, no complexity.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.303521139,\"prompt_tokens\":633,\"prompt_time\":0.037898266,\"completion_tokens\":222,\"completion_time\":0.230246975,\"total_tokens\":855,\"total_time\":0.268145241,\"completion_tokens_details\":{\"reasoning_tokens\":67}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_75c733514d\",\"x_groq\":{\"id\":\"req_01m913kq76e8jaz7qyspwc9wc7\",\"seed\":901343526},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:03:38.695523+00:00",
+      "elapsed_seconds": 0.961,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** não se aplica  \n- **Justificativa:**  \n  O código apresentado é pequeno e direto: uma classe `Ponto` imutável e uma classe `Percurso` que mantém uma lista de pontos, calcula a distância total e filtra pontos dentro de limites. Não há duplicação de lógica, não há necessidade de criar objetos de forma flexível, nem de alterar comportamentos em tempo de execução. Nenhum dos padrões GoF (Factory, Builder, Strategy, Decorator, etc.) resolve um problema real ou traz benefícios claros neste contexto. Portanto, a aplicação de um novo padrão não é justificada.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:03:38.695551+00:00"
+}

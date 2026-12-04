@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C04",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "94abefde9d993522bc923185b61e8062a3c6c597128a6bf531e862cfe56af019",
+  "prompt_sha256": "b728b3a4f4330fb840e2ae5c4c2d8f5bd31c9d6c214d4adecfb0a41092dd9085",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C04 {\n    static final class Emprestimo {\n        final String titulo;\n        final LocalDate retirada;\n        final LocalDate devolucaoPrevista;\n        final LocalDate devolucaoReal;\n\n        Emprestimo(String titulo, LocalDate retirada,\n                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {\n            if (titulo == null || titulo.isBlank() || retirada == null\n                    || devolucaoPrevista == null || devolucaoReal == null) {\n                throw new IllegalArgumentException(\"Dados ausentes\");\n            }\n            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {\n                throw new IllegalArgumentException(\"Datas invalidas\");\n            }\n            this.titulo = titulo;\n            this.retirada = retirada;\n            this.devolucaoPrevista = devolucaoPrevista;\n            this.devolucaoReal = devolucaoReal;\n        }\n\n        long diasDeAtraso() {\n            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));\n        }\n\n        String situacao() {\n            if (devolucaoReal.isBefore(devolucaoPrevista)) {\n                return \"Antecipada\";\n            }\n            if (devolucaoReal.equals(devolucaoPrevista)) {\n                return \"No prazo\";\n            }\n            return \"Atrasada\";\n        }\n    }\n\n    static String resumir(List<Emprestimo> emprestimos) {\n        StringBuilder texto = new StringBuilder();\n        long totalDias = 0;\n        for (Emprestimo emprestimo : emprestimos) {\n            totalDias += emprestimo.diasDeAtraso();\n            texto.append(emprestimo.titulo).append(\": \")\n                    .append(emprestimo.situacao()).append('\\n');\n        }\n        return texto.append(\"Dias de atraso: \").append(totalDias).toString();\n    }\n\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 3, 1);\n        LocalDate limite = inicio.plusDays(7);\n        List<Emprestimo> emprestimos = List.of(\n                new Emprestimo(\"Livro A\", inicio, limite, inicio.plusDays(5)),\n                new Emprestimo(\"Livro B\", inicio, limite, limite),\n                new Emprestimo(\"Livro C\", inicio, limite, inicio.plusDays(10)));\n        System.out.println(resumir(emprestimos));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C04 {\n    static final class Emprestimo {\n        final String titulo;\n        final LocalDate retirada;\n        final LocalDate devolucaoPrevista;\n        final LocalDate devolucaoReal;\n\n        Emprestimo(String titulo, LocalDate retirada,\n                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {\n            if (titulo == null || titulo.isBlank() || retirada == null\n                    || devolucaoPrevista == null || devolucaoReal == null) {\n                throw new IllegalArgumentException(\"Dados ausentes\");\n            }\n            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {\n                throw new IllegalArgumentException(\"Datas invalidas\");\n            }\n            this.titulo = titulo;\n            this.retirada = retirada;\n            this.devolucaoPrevista = devolucaoPrevista;\n            this.devolucaoReal = devolucaoReal;\n        }\n\n        long diasDeAtraso() {\n            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));\n        }\n\n        String situacao() {\n            if (devolucaoReal.isBefore(devolucaoPrevista)) {\n                return \"Antecipada\";\n            }\n            if (devolucaoReal.equals(devolucaoPrevista)) {\n                return \"No prazo\";\n            }\n            return \"Atrasada\";\n        }\n    }\n\n    static String resumir(List<Emprestimo> emprestimos) {\n        StringBuilder texto = new StringBuilder();\n        long totalDias = 0;\n        for (Emprestimo emprestimo : emprestimos) {\n            totalDias += emprestimo.diasDeAtraso();\n            texto.append(emprestimo.titulo).append(\": \")\n                    .append(emprestimo.situacao()).append('\\n');\n        }\n        return texto.append(\"Dias de atraso: \").append(totalDias).toString();\n    }\n\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 3, 1);\n        LocalDate limite = inicio.plusDays(7);\n        List<Emprestimo> emprestimos = List.of(\n                new Emprestimo(\"Livro A\", inicio, limite, inicio.plusDays(5)),\n                new Emprestimo(\"Livro B\", inicio, limite, limite),\n                new Emprestimo(\"Livro C\", inicio, limite, inicio.plusDays(10)));\n        System.out.println(resumir(emprestimos));\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "566cc56f381912051e6cdafd871aeabcc06ccd9d949386e910e801fdc996c8e0",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:50:11.140344+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:50:11.140622+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-2a4a6083-5588-4536-bdde-87ae7f1e2f82\",\"object\":\"chat.completion\",\"created\":1796406611,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** não se aplica  \\n- **Justificativa:**  \\n  O código apresenta apenas uma classe simples (`Emprestimo`) com validação de dados, cálculo de atraso e determinação de situação, além de um método utilitário (`resumir`) que itera sobre uma lista e concatena resultados.  \\n  Não há duplicação de lógica, não há objetos que mudam de comportamento em tempo de execução, nem necessidade de criar objetos de forma flexível.  \\n  Portanto, nenhuma das 23 soluções de design patterns da GoF se justifica neste contexto; o código já está enxuto e direto, e a introdução de um padrão traria complexidade desnecessária.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. Code has Emprestimo class with methods diasDeAtraso and situacao. resumir aggregates. No obvious need for pattern. Maybe Strategy for situacao? But simple. So answer: Oportunidade: não. Padrão recomendado: nenhum. Local: não se aplica. Justificativa: code simple, no duplication, no complexity.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.205540171,\"prompt_tokens\":785,\"prompt_time\":0.070885887,\"completion_tokens\":252,\"completion_time\":0.263897871,\"total_tokens\":1037,\"total_time\":0.334783758,\"completion_tokens_details\":{\"reasoning_tokens\":85}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_d23c14756c\",\"x_groq\":{\"id\":\"req_01m912v3dpe1wbf33rg429kadt\",\"seed\":1374507935},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T17:50:12.055862+00:00",
+      "elapsed_seconds": 0.907,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** não se aplica  \n- **Justificativa:**  \n  O código apresenta apenas uma classe simples (`Emprestimo`) com validação de dados, cálculo de atraso e determinação de situação, além de um método utilitário (`resumir`) que itera sobre uma lista e concatena resultados.  \n  Não há duplicação de lógica, não há objetos que mudam de comportamento em tempo de execução, nem necessidade de criar objetos de forma flexível.  \n  Portanto, nenhuma das 23 soluções de design patterns da GoF se justifica neste contexto; o código já está enxuto e direto, e a introdução de um padrão traria complexidade desnecessária.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:50:12.055888+00:00"
+}

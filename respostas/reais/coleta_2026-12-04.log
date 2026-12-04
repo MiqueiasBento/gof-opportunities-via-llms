@@ -1,0 +1,475 @@
+Modo: real; 288 células; saída: /home/miqueias/Documentos/UFC/8o semestre/Reuso de Software/LLMs e aplicação de padrões (TF)/repositorio/respostas/reais
+C07 groq P1 r2: success
+C01 groq P2 r2: success
+C19 groq P2 r3: success
+C19 gemini P1 r3: success
+C15 gemini P2 r3: success
+C02 groq P1 r3: success
+C24 groq P1 r1: success
+C10 groq P1 r1: success
+C21 gemini P2 r1: success
+C01 gemini P2 r1: skipped
+C03 groq P1 r3: success
+C11 groq P2 r1: success
+C16 gemini P2 r1: success
+C09 gemini P1 r1: success
+C03 gemini P1 r3: success
+C04 groq P2 r3: success
+C17 gemini P1 r1: success
+C22 groq P1 r2: success
+C13 gemini P2 r2: success
+C23 groq P1 r2: success
+C21 groq P2 r3: success
+C08 gemini P1 r2: success
+C10 groq P2 r1: success
+C07 groq P1 r3: success
+C07 groq P1 r1: success
+C15 gemini P1 r2: success
+C09 gemini P1 r2: success
+C03 groq P2 r1: skipped
+C23 gemini P2 r2: success
+C08 groq P2 r3: success
+C08 gemini P1 r1: success
+C20 gemini P1 r2: success
+C18 gemini P1 r1: success
+C16 groq P1 r2: success
+C22 groq P1 r1: success
+C13 groq P1 r2: success
+C22 gemini P1 r3: success
+C18 gemini P2 r1: success
+C13 gemini P1 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+C12 gemini P1 r2: success
+C06 gemini P2 r1: success
+C19 groq P2 r2: success
+C21 groq P1 r2: success
+C20 groq P2 r3: success
+C09 groq P1 r3: success
+C16 gemini P2 r3: success
+C13 groq P2 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C02 gemini P1 r3: error
+C15 gemini P2 r2: success
+C20 groq P1 r2: success
+C14 gemini P2 r2: success
+C20 groq P1 r1: success
+C02 groq P1 r1: skipped
+C08 gemini P2 r3: success
+C20 gemini P1 r1: success
+C23 gemini P1 r3: success
+C15 gemini P1 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+C06 gemini P2 r3: success
+C05 groq P2 r2: success
+C02 groq P2 r1: skipped
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C04 gemini P2 r2: error
+C04 groq P1 r3: success
+C02 gemini P1 r1: skipped
+C04 gemini P2 r1: skipped
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C11 gemini P1 r1: error
+C10 groq P1 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+C09 gemini P2 r2: success
+C01 groq P1 r2: success
+C07 gemini P1 r3: success
+C18 groq P2 r1: success
+C19 groq P1 r1: success
+C15 groq P1 r2: success
+C04 groq P1 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C14 gemini P1 r1: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C06 gemini P1 r3: error
+C05 groq P2 r3: success
+C13 gemini P1 r1: success
+C16 groq P2 r3: success
+C15 groq P1 r3: success
+C03 groq P1 r1: skipped
+C12 groq P1 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C21 gemini P1 r3: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C07 gemini P2 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+C16 gemini P2 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C18 gemini P1 r3: error
+C04 groq P2 r1: skipped
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C17 gemini P2 r3: error
+C02 groq P2 r3: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C14 gemini P1 r3: error
+C19 groq P1 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C10 gemini P2 r3: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C24 gemini P1 r1: error
+C17 groq P2 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C13 gemini P2 r1: success
+C23 groq P2 r3: success
+C06 groq P1 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C10 gemini P1 r1: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C21 gemini P2 r2: error
+C03 groq P2 r2: success
+C18 groq P1 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C06 gemini P2 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C02 gemini P2 r2: error
+C06 groq P1 r3: success
+C17 groq P1 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C08 gemini P2 r1: error
+C09 groq P2 r3: success
+C05 groq P2 r1: success
+C13 groq P1 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C12 gemini P2 r2: error
+C03 gemini P2 r2: success
+C12 gemini P1 r3: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C05 gemini P1 r1: error
+C23 groq P1 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C02 gemini P2 r3: error
+C24 groq P2 r3: success
+C12 groq P1 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C04 gemini P2 r3: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C17 gemini P2 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C07 gemini P1 r2: error
+C19 groq P2 r1: success
+C01 groq P2 r1: skipped
+C13 groq P2 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C03 gemini P1 r2: error
+C12 groq P2 r3: success
+C14 groq P1 r2: success
+C19 gemini P2 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C22 gemini P1 r1: error
+C15 groq P2 r3: success
+C05 groq P1 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C07 gemini P2 r2: error
+C08 groq P2 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C18 gemini P2 r3: error
+C18 groq P2 r3: success
+C22 groq P1 r3: success
+C16 gemini P1 r3: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C22 gemini P1 r2: error
+C15 groq P2 r1: success
+C20 groq P2 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C17 gemini P2 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C14 gemini P2 r1: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C14 gemini P1 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C06 gemini P1 r1: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C05 gemini P1 r3: error
+C15 groq P2 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C01 gemini P2 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C14 gemini P2 r3: error
+C22 groq P2 r3: success
+C11 groq P1 r2: success
+C14 groq P2 r2: success
+C08 groq P1 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C01 gemini P2 r3: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C22 gemini P2 r3: error
+C21 groq P1 r1: success
+C08 groq P1 r3: success
+C15 gemini P1 r3: success
+C06 groq P2 r1: success
+C22 groq P2 r2: success
+C17 groq P2 r1: success
+C05 groq P1 r3: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C17 gemini P1 r3: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C20 gemini P2 r3: error
+C18 groq P2 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C11 gemini P1 r2: error
+C21 groq P2 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C18 gemini P1 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C08 gemini P1 r3: error
+C24 groq P2 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C22 gemini P2 r1: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C10 gemini P2 r2: error
+C16 groq P2 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C05 gemini P2 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C19 gemini P2 r1: error
+C24 groq P1 r2: success
+C12 groq P2 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C10 gemini P2 r1: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C06 gemini P1 r2: error
+C24 groq P1 r3: success
+C12 groq P1 r3: success
+C03 groq P2 r3: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C16 gemini P1 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C01 gemini P1 r3: error
+C24 groq P2 r1: success
+C23 groq P1 r3: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C23 gemini P1 r2: error
+C14 groq P1 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C23 gemini P2 r3: error
+C08 groq P1 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C09 gemini P1 r3: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C21 gemini P1 r2: error
+C06 groq P1 r2: success
+C23 groq P2 r1: success
+C07 groq P2 r2: success
+C15 groq P1 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C21 gemini P2 r3: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C21 gemini P1 r1: error
+C04 gemini P1 r1: skipped
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C22 gemini P2 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C23 gemini P1 r1: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C24 gemini P1 r3: error
+C08 groq P2 r1: success
+C12 groq P2 r2: success
+C05 groq P1 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C24 gemini P2 r2: error
+C18 groq P1 r1: success
+C03 gemini P1 r1: skipped
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C18 gemini P2 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C13 gemini P1 r3: error
+C09 groq P2 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C17 gemini P1 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C11 gemini P2 r1: error
+C01 groq P1 r3: success
+C10 groq P2 r2: success
+C03 gemini P2 r1: skipped
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C11 gemini P2 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C09 gemini P2 r1: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C10 gemini P1 r3: error
+C13 groq P1 r3: success
+C04 groq P1 r1: skipped
+C09 groq P2 r2: success
+C02 groq P1 r2: success
+C16 groq P2 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C20 gemini P2 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C09 gemini P2 r3: error
+C14 groq P1 r3: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C11 gemini P2 r3: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C19 gemini P1 r1: error
+C18 groq P1 r3: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C05 gemini P2 r1: error
+C03 groq P1 r2: success
+C04 groq P2 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C24 gemini P2 r1: error
+C17 groq P2 r3: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C05 gemini P1 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C19 gemini P2 r3: error
+C07 groq P2 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C05 gemini P2 r3: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C10 gemini P1 r2: error
+C14 groq P2 r3: success
+C11 groq P2 r3: success
+C13 groq P2 r3: success
+C16 groq P1 r3: success
+C09 groq P1 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C11 gemini P1 r3: error
+C09 groq P1 r1: success
+C17 groq P1 r3: success
+C10 groq P2 r3: success
+C17 groq P1 r2: success
+C22 groq P2 r1: success
+C23 groq P2 r2: success
+C21 groq P1 r3: success
+C01 groq P1 r1: skipped
+C20 groq P1 r3: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C23 gemini P2 r1: error
+C01 groq P2 r3: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C07 gemini P2 r3: error
+C02 gemini P2 r1: skipped
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C15 gemini P2 r1: error
+C06 groq P2 r3: success
+C16 groq P1 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C12 gemini P2 r3: uncertain
+C12 gemini P2 r1: uncertain
+C12 gemini P1 r1: uncertain
+C10 groq P1 r3: uncertain
+C14 groq P2 r1: uncertain
+C20 gemini P1 r3: uncertain
+C24 gemini P2 r3: uncertain
+C11 groq P2 r2: uncertain
+C24 gemini P1 r2: uncertain
+C04 gemini P1 r2: uncertain
+C11 groq P1 r3: uncertain
+C16 gemini P1 r1: uncertain
+C02 gemini P1 r2: uncertain
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C13 gemini P2 r3: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C20 gemini P2 r1: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C07 gemini P1 r1: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C03 gemini P2 r3: error
+C01 gemini P1 r1: skipped
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C04 gemini P1 r3: error
+C11 groq P1 r1: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C19 gemini P1 r2: error
+C19 groq P1 r3: success
+C07 groq P2 r3: success
+C21 groq P2 r2: success
+C20 groq P2 r2: success
+C06 groq P2 r2: success
+C02 groq P2 r2: success
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C01 gemini P1 r2: error
+  HTTP temporário; nova tentativa em 2.0s
+  HTTP temporário; nova tentativa em 4.0s
+C08 gemini P2 r2: error

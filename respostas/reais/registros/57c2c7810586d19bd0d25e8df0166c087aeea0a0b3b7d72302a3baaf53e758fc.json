@@ -1,0 +1,139 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C13",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P2",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "2b73179cdd131d871b93311fe63f08fe9abcb0bebb4050401a14a0cb4efaf8be",
+  "prompt_sha256": "f589324d826ed47bfb3dff4b3142665a2268e39de2c40902c13b57bfd06a880d",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nDesfazer e importação passarão a alterar o título em sequência, várias vezes antes da próxima atualização da tela. O histórico precisa registrar cada alteração, e outros painéis poderão ser ativados ou desativados durante a sessão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C13 {\n    static final class Documento {\n        private String titulo = \"\";\n        private int versao;\n        String titulo() {\n            return titulo;\n        }\n        int versao() {\n            return versao;\n        }\n        void renomear(String novo) {\n            if (novo.equals(titulo)) return;\n            titulo = novo;\n            versao++;\n        }\n    }\n    static final class Historico {\n        private final Documento documento;\n        private final List<String> alteracoes = new ArrayList<>();\n        private int versaoVista;\n        Historico(Documento documento) {\n            this.documento = documento;\n        }\n        void verificar() {\n            if (documento.versao() == versaoVista) return;\n            versaoVista = documento.versao();\n            alteracoes.add(documento.titulo());\n        }\n        int tamanho() {\n            return alteracoes.size();\n        }\n    }\n    static final class Contador {\n        private final Documento documento;\n        private int palavras;\n        private int versaoVista;\n        Contador(Documento documento) {\n            this.documento = documento;\n        }\n        void verificar() {\n            if (documento.versao() == versaoVista) return;\n            versaoVista = documento.versao();\n            String titulo = documento.titulo();\n            palavras = titulo.isBlank() ? 0 : titulo.trim().split(\" +\").length;\n        }\n        int palavras() {\n            return palavras;\n        }\n    }\n    public static void main(String[] args) {\n        Documento documento = new Documento();\n        Historico historico = new Historico(documento);\n        Contador contador = new Contador(documento);\n        for (String titulo : List.of(\"Relatório\", \"Relatório do campus\", \"Relatório final\")) {\n            documento.renomear(titulo);\n        }\n        historico.verificar();\n        contador.verificar();\n        documento.renomear(\"\");\n        historico.verificar();\n        contador.verificar();\n        System.out.println(\"Versão: \" + documento.versao());\n        System.out.println(\"Histórico: \" + historico.tamanho());\n        System.out.println(\"Palavras: \" + contador.palavras());\n    }\n}\n```\n",
+  "context": "Desfazer e importação passarão a alterar o título em sequência, várias vezes antes da próxima atualização da tela. O histórico precisa registrar cada alteração, e outros painéis poderão ser ativados ou desativados durante a sessão.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nDesfazer e importação passarão a alterar o título em sequência, várias vezes antes da próxima atualização da tela. O histórico precisa registrar cada alteração, e outros painéis poderão ser ativados ou desativados durante a sessão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C13 {\n    static final class Documento {\n        private String titulo = \"\";\n        private int versao;\n        String titulo() {\n            return titulo;\n        }\n        int versao() {\n            return versao;\n        }\n        void renomear(String novo) {\n            if (novo.equals(titulo)) return;\n            titulo = novo;\n            versao++;\n        }\n    }\n    static final class Historico {\n        private final Documento documento;\n        private final List<String> alteracoes = new ArrayList<>();\n        private int versaoVista;\n        Historico(Documento documento) {\n            this.documento = documento;\n        }\n        void verificar() {\n            if (documento.versao() == versaoVista) return;\n            versaoVista = documento.versao();\n            alteracoes.add(documento.titulo());\n        }\n        int tamanho() {\n            return alteracoes.size();\n        }\n    }\n    static final class Contador {\n        private final Documento documento;\n        private int palavras;\n        private int versaoVista;\n        Contador(Documento documento) {\n            this.documento = documento;\n        }\n        void verificar() {\n            if (documento.versao() == versaoVista) return;\n            versaoVista = documento.versao();\n            String titulo = documento.titulo();\n            palavras = titulo.isBlank() ? 0 : titulo.trim().split(\" +\").length;\n        }\n        int palavras() {\n            return palavras;\n        }\n    }\n    public static void main(String[] args) {\n        Documento documento = new Documento();\n        Historico historico = new Historico(documento);\n        Contador contador = new Contador(documento);\n        for (String titulo : List.of(\"Relatório\", \"Relatório do campus\", \"Relatório final\")) {\n            documento.renomear(titulo);\n        }\n        historico.verificar();\n        contador.verificar();\n        documento.renomear(\"\");\n        historico.verificar();\n        contador.verificar();\n        System.out.println(\"Versão: \" + documento.versao());\n        System.out.println(\"Histórico: \" + historico.tamanho());\n        System.out.println(\"Palavras: \" + contador.palavras());\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "57c2c7810586d19bd0d25e8df0166c087aeea0a0b3b7d72302a3baaf53e758fc",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:43:59.610138+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:43:59.610552+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h15m58.584032083s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"47758s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:44:00.224896+00:00",
+      "elapsed_seconds": 0.603,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T18:44:02.231003+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h15m55.775645553s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"47755s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:44:03.084116+00:00",
+      "elapsed_seconds": 0.847,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T18:44:07.092509+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h15m47.530253958s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"47747s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:44:11.285808+00:00",
+      "elapsed_seconds": 0.553,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T21:12:44.152001+00:00",
+      "collection_batch": "projetos_20261204_180748_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:12:44.755091+00:00",
+      "elapsed_seconds": 0.592,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 5,
+      "started_at": "2026-12-04T21:26:52.299006+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto1",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Observer.\\n- **Local**: Classe `Documento` (sujeito) e classes `Historico` e `Contador` (observadores).\\n- **Justificativa**: O código apresenta um problema de acoplamento e sincronização manual. Atualmente, as classes interessadas (`Historico` e `Contador`) dependem de chamadas explícitas ao método `verificar()` para se atualizarem após mudanças no `Documento`. O contexto informa que ocorrerão múltiplas alterações em sequência e que outros painéis (interessados) podem ser ativados ou desativados. O padrão Observer resolveria a necessidade de registrar cada alteração no histórico de forma automática e permitiria que novos componentes fossem adicionados ou removidos dinamicamente sem que o `Documento` ou o método `main` precisassem gerenciar manualmente a atualização de cada dependente.\",\n            \"thoughtSignature\": \"EqoBCqcBAVjVB3t3sq0sKNP8oeQzPD+ElpitujWH1HVoHKGj4OaXuodXG91NhkPYrxYaSkA/zmMOFgKaCQMu5J0MbHrotfaAotsGWQGVO2YZkTILvweeyfcWCR92YBD9J6q1Qf9dL9l9flZOqnRJwp1XP80Y/wI2ieDQ5marx1YjsP9rcxFvBTQqmnQvlakmknOetCGHoNaP+HhFYRwT4if4D+M5FfokBSfBKjk=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 809,\n    \"candidatesTokenCount\": 201,\n    \"totalTokenCount\": 1010,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 809\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"HTATa-irCoWao_UP0aPj4QM\"\n}\n",
+      "ended_at": "2026-12-04T21:26:54.884240+00:00",
+      "elapsed_seconds": 2.161,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Observer.\n- **Local**: Classe `Documento` (sujeito) e classes `Historico` e `Contador` (observadores).\n- **Justificativa**: O código apresenta um problema de acoplamento e sincronização manual. Atualmente, as classes interessadas (`Historico` e `Contador`) dependem de chamadas explícitas ao método `verificar()` para se atualizarem após mudanças no `Documento`. O contexto informa que ocorrerão múltiplas alterações em sequência e que outros painéis (interessados) podem ser ativados ou desativados. O padrão Observer resolveria a necessidade de registrar cada alteração no histórico de forma automática e permitiria que novos componentes fossem adicionados ou removidos dinamicamente sem que o `Documento` ou o método `main` precisassem gerenciar manualmente a atualização de cada dependente.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T21:26:54.884265+00:00"
+}

@@ -1,0 +1,75 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C11",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P2",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "b0ec411fbb5da2b7203cc7c3170d7610a4bc5e7037dfa7f712262880e670bed0",
+  "prompt_sha256": "a32360ebe7a7c1a9afee73cd3bf53984ef5bd6bae80d2294210d33a9e020e394",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nNovas visualizações e avisos acompanharão vagas da turma. A lista deve poder ser desativada e novos consumidores incluídos sem editar as operações de matrícula e cancelamento.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C11 {\n    static final class Painel {\n        private int livres;\n        void mostrar(int livres) {\n            this.livres = livres;\n        }\n        int livres() {\n            return livres;\n        }\n    }\n    static final class ListaDeEspera {\n        private final List<String> avisos = new ArrayList<>();\n        void conferir(int livres) {\n            if (livres > 0) avisos.add(\"Há vaga disponível\");\n        }\n        int avisos() {\n            return avisos.size();\n        }\n    }\n    static final class Turma {\n        private final int capacidade;\n        private int inscritos;\n        private final Painel painel;\n        private final ListaDeEspera espera;\n        Turma(int capacidade, Painel painel, ListaDeEspera espera) {\n            if (capacidade < 1) throw new IllegalArgumentException();\n            this.capacidade = capacidade;\n            this.painel = painel;\n            this.espera = espera;\n            painel.mostrar(capacidade);\n        }\n        void matricular() {\n            if (inscritos == capacidade) throw new IllegalStateException(\"Sem vaga\");\n            inscritos++;\n            painel.mostrar(capacidade - inscritos);\n            espera.conferir(capacidade - inscritos);\n        }\n        void cancelar() {\n            if (inscritos == 0) throw new IllegalStateException(\"Turma vazia\");\n            inscritos--;\n            painel.mostrar(capacidade - inscritos);\n            espera.conferir(capacidade - inscritos);\n        }\n    }\n    public static void main(String[] args) {\n        Painel painel = new Painel();\n        ListaDeEspera espera = new ListaDeEspera();\n        Turma turma = new Turma(1, painel, espera);\n        turma.matricular();\n        turma.cancelar();\n        System.out.println(\"Vagas: \" + painel.livres());\n        System.out.println(\"Avisos: \" + espera.avisos());\n    }\n}\n```\n",
+  "context": "Novas visualizações e avisos acompanharão vagas da turma. A lista deve poder ser desativada e novos consumidores incluídos sem editar as operações de matrícula e cancelamento.",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nNovas visualizações e avisos acompanharão vagas da turma. A lista deve poder ser desativada e novos consumidores incluídos sem editar as operações de matrícula e cancelamento.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C11 {\n    static final class Painel {\n        private int livres;\n        void mostrar(int livres) {\n            this.livres = livres;\n        }\n        int livres() {\n            return livres;\n        }\n    }\n    static final class ListaDeEspera {\n        private final List<String> avisos = new ArrayList<>();\n        void conferir(int livres) {\n            if (livres > 0) avisos.add(\"Há vaga disponível\");\n        }\n        int avisos() {\n            return avisos.size();\n        }\n    }\n    static final class Turma {\n        private final int capacidade;\n        private int inscritos;\n        private final Painel painel;\n        private final ListaDeEspera espera;\n        Turma(int capacidade, Painel painel, ListaDeEspera espera) {\n            if (capacidade < 1) throw new IllegalArgumentException();\n            this.capacidade = capacidade;\n            this.painel = painel;\n            this.espera = espera;\n            painel.mostrar(capacidade);\n        }\n        void matricular() {\n            if (inscritos == capacidade) throw new IllegalStateException(\"Sem vaga\");\n            inscritos++;\n            painel.mostrar(capacidade - inscritos);\n            espera.conferir(capacidade - inscritos);\n        }\n        void cancelar() {\n            if (inscritos == 0) throw new IllegalStateException(\"Turma vazia\");\n            inscritos--;\n            painel.mostrar(capacidade - inscritos);\n            espera.conferir(capacidade - inscritos);\n        }\n    }\n    public static void main(String[] args) {\n        Painel painel = new Painel();\n        ListaDeEspera espera = new ListaDeEspera();\n        Turma turma = new Turma(1, painel, espera);\n        turma.matricular();\n        turma.cancelar();\n        System.out.println(\"Vagas: \" + painel.livres());\n        System.out.println(\"Avisos: \" + espera.avisos());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "edf4dab89272e97467976fc2716610042b3f32908f30340cf7732de43776d853",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:11:28.381883+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:11:28.382099+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "uncertain",
+      "error": {
+        "type": "URLError",
+        "message": "Falha de transporte; conclusão remota desconhecida."
+      },
+      "ended_at": "2026-12-04T18:11:28.386494+00:00",
+      "elapsed_seconds": 0.001,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T19:56:26.272141+00:00",
+      "collection_batch": "2026-12-04_165617",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-9eec36d3-0d38-43b6-b117-899c3c0983ee\",\"object\":\"chat.completion\",\"created\":1796414186,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** sim  \\n- **Padrão recomendado:** Observer  \\n- **Local:**  \\n  - `Turma` (notificador)  \\n  - `Painel` e `ListaDeEspera` (observadores)  \\n- **Justificativa:**  \\n  O método `matricular()` e `cancelar()` atualizam o painel e a lista de espera diretamente, o que força a classe `Turma` a conhecer todas as entidades que precisam ser notificadas. Quando o requisito de “novas visualizações e avisos” surgir, será necessário alterar o código de `Turma` para incluir cada novo consumidor, violando o princípio de responsabilidade única e tornando a manutenção onerosa.  \\n  Aplicar o padrão **Observer** permite que `Turma` apenas notifique um conjunto de observadores registrados, sem precisar saber quem são. Assim, novos tipos de visualizações ou avisos podem ser adicionados como novos observadores sem modificar a lógica de matrícula/cancelamento. O padrão é adequado porque há um relacionamento de “um‑para‑muitos” entre a fonte de eventos (`Turma`) e os receptores (`Painel`, `ListaDeEspera`, e futuros consumidores).\",\"reasoning\":\"We need to analyze if a GoF pattern is justified. The code has Turma, Painel, ListaDeEspera. They are tightly coupled. Adding new views or notifications would require editing Turma. Could use Observer pattern. So opportunity yes. Recommend Observer. Local: Turma, Painel, ListaDeEspera. Justification: need to notify multiple observers when capacity changes. So answer.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.204992449,\"prompt_tokens\":697,\"prompt_time\":0.036594842,\"completion_tokens\":342,\"completion_time\":0.365519035,\"total_tokens\":1039,\"total_time\":0.402113877,\"completion_tokens_details\":{\"reasoning_tokens\":83}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_487ff4efc6\",\"x_groq\":{\"id\":\"req_01m91a28tsep5a7pv49x7yh3q3\",\"seed\":1051840322},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T19:56:27.048915+00:00",
+      "elapsed_seconds": 0.771,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** sim  \n- **Padrão recomendado:** Observer  \n- **Local:**  \n  - `Turma` (notificador)  \n  - `Painel` e `ListaDeEspera` (observadores)  \n- **Justificativa:**  \n  O método `matricular()` e `cancelar()` atualizam o painel e a lista de espera diretamente, o que força a classe `Turma` a conhecer todas as entidades que precisam ser notificadas. Quando o requisito de “novas visualizações e avisos” surgir, será necessário alterar o código de `Turma` para incluir cada novo consumidor, violando o princípio de responsabilidade única e tornando a manutenção onerosa.  \n  Aplicar o padrão **Observer** permite que `Turma` apenas notifique um conjunto de observadores registrados, sem precisar saber quem são. Assim, novos tipos de visualizações ou avisos podem ser adicionados como novos observadores sem modificar a lógica de matrícula/cancelamento. O padrão é adequado porque há um relacionamento de “um‑para‑muitos” entre a fonte de eventos (`Turma`) e os receptores (`Painel`, `ListaDeEspera`, e futuros consumidores).",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T19:56:27.048940+00:00"
+}

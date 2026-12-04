@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C15",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P2",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "926b3b26c43a5e3df0b0b918f48e041b153e3d7358be154107671ffdeadd9ddb",
+  "prompt_sha256": "22a8ac36730f97e09d0465ad5db4cfec6ab89971d36c73f70792d7d242d60c1b",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO balcão oferece ingredientes adicionais repetíveis para diferentes bebidas. Novos ingredientes mudam preço e descrição; os mesmos acréscimos precisam ser usados por todos os canais de venda sem ampliar a classe Pedido.\n\nCódigo:\n```java\nimport java.util.List;\n\npublic class C15 {\n    interface Bebida {\n        int preco();\n        String descricao();\n    }\n    static final class Cafe implements Bebida {\n        public int preco() {\n            return 400;\n        }\n        public String descricao() {\n            return \"Café\";\n        }\n    }\n    static final class Cha implements Bebida {\n        public int preco() {\n            return 300;\n        }\n        public String descricao() {\n            return \"Chá\";\n        }\n    }\n    static final class Pedido {\n        private final Bebida bebida;\n        private final int leite;\n        private final int chocolate;\n        Pedido(Bebida bebida, int leite, int chocolate) {\n            if (leite < 0 || chocolate < 0) throw new IllegalArgumentException();\n            this.bebida = bebida;\n            this.leite = leite;\n            this.chocolate = chocolate;\n        }\n        int preco() {\n            return bebida.preco() + leite * 80 + chocolate * 120;\n        }\n        String descricao() {\n            String texto = bebida.descricao();\n            for (int i = 0; i < leite; i++) texto += \" + leite\";\n            for (int i = 0; i < chocolate; i++) texto += \" + chocolate\";\n            return texto;\n        }\n        String recibo() {\n            return descricao() + \" = \" + preco() + \" centavos\";\n        }\n    }\n    public static void main(String[] args) {\n        List<Pedido> pedidos = List.of(new Pedido(new Cafe(), 1, 2),\n                new Pedido(new Cha(), 0, 1), new Pedido(new Cafe(), 0, 0));\n        int total = 0;\n        for (Pedido pedido : pedidos) {\n            System.out.println(pedido.recibo());\n            total += pedido.preco();\n        }\n        System.out.println(\"Total: \" + total);\n    }\n}\n```\n",
+  "context": "O balcão oferece ingredientes adicionais repetíveis para diferentes bebidas. Novos ingredientes mudam preço e descrição; os mesmos acréscimos precisam ser usados por todos os canais de venda sem ampliar a classe Pedido.",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO balcão oferece ingredientes adicionais repetíveis para diferentes bebidas. Novos ingredientes mudam preço e descrição; os mesmos acréscimos precisam ser usados por todos os canais de venda sem ampliar a classe Pedido.\n\nCódigo:\n```java\nimport java.util.List;\n\npublic class C15 {\n    interface Bebida {\n        int preco();\n        String descricao();\n    }\n    static final class Cafe implements Bebida {\n        public int preco() {\n            return 400;\n        }\n        public String descricao() {\n            return \"Café\";\n        }\n    }\n    static final class Cha implements Bebida {\n        public int preco() {\n            return 300;\n        }\n        public String descricao() {\n            return \"Chá\";\n        }\n    }\n    static final class Pedido {\n        private final Bebida bebida;\n        private final int leite;\n        private final int chocolate;\n        Pedido(Bebida bebida, int leite, int chocolate) {\n            if (leite < 0 || chocolate < 0) throw new IllegalArgumentException();\n            this.bebida = bebida;\n            this.leite = leite;\n            this.chocolate = chocolate;\n        }\n        int preco() {\n            return bebida.preco() + leite * 80 + chocolate * 120;\n        }\n        String descricao() {\n            String texto = bebida.descricao();\n            for (int i = 0; i < leite; i++) texto += \" + leite\";\n            for (int i = 0; i < chocolate; i++) texto += \" + chocolate\";\n            return texto;\n        }\n        String recibo() {\n            return descricao() + \" = \" + preco() + \" centavos\";\n        }\n    }\n    public static void main(String[] args) {\n        List<Pedido> pedidos = List.of(new Pedido(new Cafe(), 1, 2),\n                new Pedido(new Cha(), 0, 1), new Pedido(new Cafe(), 0, 0));\n        int total = 0;\n        for (Pedido pedido : pedidos) {\n            System.out.println(pedido.recibo());\n            total += pedido.preco();\n        }\n        System.out.println(\"Total: \" + total);\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "8ca3f744483645d28a815b60533161a309172ba5d4060ec0fe640a676a463791",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:58:06.541022+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:58:06.541229+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-00d42726-56db-4091-8ffa-378556a8815b\",\"object\":\"chat.completion\",\"created\":1796407088,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** sim  \\n- **Padrão recomendado:** Decorator  \\n- **Local:** `Bebida` (interface e classes concretas `Cafe`, `Cha`) e a classe `Pedido` (que atualmente armazena contadores de ingredientes).  \\n- **Justificativa:**  \\n  O código atual exige que cada novo ingrediente (ex.: “leite”, “chocolate”) seja adicionado como um campo separado na classe `Pedido`. Isso força a alteração da classe toda vez que um ingrediente novo for introduzido, violando o princípio de abertura/fechamento e dificultando a manutenção e a extensão.  \\n\\n  O padrão Decorator permite “decorar” objetos `Bebida` com componentes adicionais que encapsulam comportamento extra (preço e descrição). Cada ingrediente pode ser implementado como um decorador que recebe um objeto `Bebida` e adiciona seu custo e texto à composição. Assim, novos ingredientes podem ser introduzidos como novas classes decoradoras sem tocar na hierarquia de bebidas nem na classe `Pedido`.  \\n\\n  A aplicação do Decorator atende ao requisito de reutilizar os mesmos acréscimos em todos os canais de venda e evita a expansão da classe `Pedido`.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The context: ingredients additional repeated for different drinks. New ingredients change price and description; same additions used by all sales channels without expanding Pedido class. Currently Pedido has fields leite, chocolate. If new ingredients added, need to modify Pedido. So we can use Decorator pattern to add ingredients dynamically. So opportunity: yes. Pattern recommended: Decorator. Local: Bebida interface and concrete classes; Pedido could be refactored to use Bebida decorated. Justification: need to add ingredients without modifying Pedido. So answer.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":1.6968684299999999,\"prompt_tokens\":689,\"prompt_time\":0.059648985,\"completion_tokens\":381,\"completion_time\":0.397859771,\"total_tokens\":1070,\"total_time\":0.457508756,\"completion_tokens_details\":{\"reasoning_tokens\":119}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_e23fc997ca\",\"x_groq\":{\"id\":\"req_01m9139kq8e3wr38m2ar8jzngk\",\"seed\":1555968677},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T17:58:08.994389+00:00",
+      "elapsed_seconds": 2.45,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** sim  \n- **Padrão recomendado:** Decorator  \n- **Local:** `Bebida` (interface e classes concretas `Cafe`, `Cha`) e a classe `Pedido` (que atualmente armazena contadores de ingredientes).  \n- **Justificativa:**  \n  O código atual exige que cada novo ingrediente (ex.: “leite”, “chocolate”) seja adicionado como um campo separado na classe `Pedido`. Isso força a alteração da classe toda vez que um ingrediente novo for introduzido, violando o princípio de abertura/fechamento e dificultando a manutenção e a extensão.  \n\n  O padrão Decorator permite “decorar” objetos `Bebida` com componentes adicionais que encapsulam comportamento extra (preço e descrição). Cada ingrediente pode ser implementado como um decorador que recebe um objeto `Bebida` e adiciona seu custo e texto à composição. Assim, novos ingredientes podem ser introduzidos como novas classes decoradoras sem tocar na hierarquia de bebidas nem na classe `Pedido`.  \n\n  A aplicação do Decorator atende ao requisito de reutilizar os mesmos acréscimos em todos os canais de venda e evita a expansão da classe `Pedido`.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:58:08.994418+00:00"
+}

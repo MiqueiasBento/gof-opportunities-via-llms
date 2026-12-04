@@ -1,0 +1,120 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C11",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "b0ec411fbb5da2b7203cc7c3170d7610a4bc5e7037dfa7f712262880e670bed0",
+  "prompt_sha256": "00bae5278d7f3f50879b886138b5dc528a8db67d30510f4443932282238959c0",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C11 {\n    static final class Painel {\n        private int livres;\n        void mostrar(int livres) {\n            this.livres = livres;\n        }\n        int livres() {\n            return livres;\n        }\n    }\n    static final class ListaDeEspera {\n        private final List<String> avisos = new ArrayList<>();\n        void conferir(int livres) {\n            if (livres > 0) avisos.add(\"Há vaga disponível\");\n        }\n        int avisos() {\n            return avisos.size();\n        }\n    }\n    static final class Turma {\n        private final int capacidade;\n        private int inscritos;\n        private final Painel painel;\n        private final ListaDeEspera espera;\n        Turma(int capacidade, Painel painel, ListaDeEspera espera) {\n            if (capacidade < 1) throw new IllegalArgumentException();\n            this.capacidade = capacidade;\n            this.painel = painel;\n            this.espera = espera;\n            painel.mostrar(capacidade);\n        }\n        void matricular() {\n            if (inscritos == capacidade) throw new IllegalStateException(\"Sem vaga\");\n            inscritos++;\n            painel.mostrar(capacidade - inscritos);\n            espera.conferir(capacidade - inscritos);\n        }\n        void cancelar() {\n            if (inscritos == 0) throw new IllegalStateException(\"Turma vazia\");\n            inscritos--;\n            painel.mostrar(capacidade - inscritos);\n            espera.conferir(capacidade - inscritos);\n        }\n    }\n    public static void main(String[] args) {\n        Painel painel = new Painel();\n        ListaDeEspera espera = new ListaDeEspera();\n        Turma turma = new Turma(1, painel, espera);\n        turma.matricular();\n        turma.cancelar();\n        System.out.println(\"Vagas: \" + painel.livres());\n        System.out.println(\"Avisos: \" + espera.avisos());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C11 {\n    static final class Painel {\n        private int livres;\n        void mostrar(int livres) {\n            this.livres = livres;\n        }\n        int livres() {\n            return livres;\n        }\n    }\n    static final class ListaDeEspera {\n        private final List<String> avisos = new ArrayList<>();\n        void conferir(int livres) {\n            if (livres > 0) avisos.add(\"Há vaga disponível\");\n        }\n        int avisos() {\n            return avisos.size();\n        }\n    }\n    static final class Turma {\n        private final int capacidade;\n        private int inscritos;\n        private final Painel painel;\n        private final ListaDeEspera espera;\n        Turma(int capacidade, Painel painel, ListaDeEspera espera) {\n            if (capacidade < 1) throw new IllegalArgumentException();\n            this.capacidade = capacidade;\n            this.painel = painel;\n            this.espera = espera;\n            painel.mostrar(capacidade);\n        }\n        void matricular() {\n            if (inscritos == capacidade) throw new IllegalStateException(\"Sem vaga\");\n            inscritos++;\n            painel.mostrar(capacidade - inscritos);\n            espera.conferir(capacidade - inscritos);\n        }\n        void cancelar() {\n            if (inscritos == 0) throw new IllegalStateException(\"Turma vazia\");\n            inscritos--;\n            painel.mostrar(capacidade - inscritos);\n            espera.conferir(capacidade - inscritos);\n        }\n    }\n    public static void main(String[] args) {\n        Painel painel = new Painel();\n        ListaDeEspera espera = new ListaDeEspera();\n        Turma turma = new Turma(1, painel, espera);\n        turma.matricular();\n        turma.cancelar();\n        System.out.println(\"Vagas: \" + painel.livres());\n        System.out.println(\"Avisos: \" + espera.avisos());\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "70a0947d76bfb3937c55f82796cd4d01fc3472e9338992b09d6b015c935dc739",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:49:19.426119+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:49:19.426323+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h10m40.087045975s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"51040s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:49:20.147803+00:00",
+      "elapsed_seconds": 0.718,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T17:49:22.160319+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h10m37.019448767s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"51037s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:49:23.125429+00:00",
+      "elapsed_seconds": 0.958,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T17:49:27.130592+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h10m32.529626535s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"51032s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:49:27.623553+00:00",
+      "elapsed_seconds": 0.488,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T19:59:36.829270+00:00",
+      "collection_batch": "2026-12-04_165617",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Observer.\\n- **Local**: Classe `Turma` (sujeito); classes `Painel` e `ListaDeEspera` (observadores).\\n- **Justificativa**: A classe `Turma` possui acoplamento rígido com `Painel` e `ListaDeEspera`, sendo responsável por notificar manualmente cada um desses objetos sempre que ocorre uma mudança no estado de ocupação (métodos `matricular` e `cancelar`). A aplicação do padrão Observer permitiria que `Turma` notificasse uma lista genérica de interessados sobre a alteração nas vagas, eliminando a necessidade de a classe conhecer as implementações concretas de seus dependentes e facilitando a inclusão de novos tipos de monitores ou listas sem modificar o código da turma.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 690,\n    \"candidatesTokenCount\": 179,\n    \"totalTokenCount\": 1387,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 690\n      }\n    ],\n    \"thoughtsTokenCount\": 518,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"qRsTa526DqqZzLEP44LKGA\"\n}\n",
+      "ended_at": "2026-12-04T19:59:41.931287+00:00",
+      "elapsed_seconds": 5.092,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Observer.\n- **Local**: Classe `Turma` (sujeito); classes `Painel` e `ListaDeEspera` (observadores).\n- **Justificativa**: A classe `Turma` possui acoplamento rígido com `Painel` e `ListaDeEspera`, sendo responsável por notificar manualmente cada um desses objetos sempre que ocorre uma mudança no estado de ocupação (métodos `matricular` e `cancelar`). A aplicação do padrão Observer permitiria que `Turma` notificasse uma lista genérica de interessados sobre a alteração nas vagas, eliminando a necessidade de a classe conhecer as implementações concretas de seus dependentes e facilitando a inclusão de novos tipos de monitores ou listas sem modificar o código da turma.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T19:59:41.931307+00:00"
+}

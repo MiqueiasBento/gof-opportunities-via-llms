@@ -1,0 +1,5 @@
+provider,prompt,n,positivos,controles,TP,FN,FP,TN,U_positivo,U_controle,decisoes_interpretadas,recall,recall_decisoes_conclusivas,taxa_falsos_positivos,cobertura_decisao,precisao,padrao_exato_positivos,padrao_denominador_positivos,concordancia_padrao_positivos,alternativas_condicionais,concordancia_rotulo_inclui_nenhum
+gemini,P1,72,48,24,42,6,0,24,0,0,72,0.875,0.875,0.0,1.0,1.0,39,48,0.8125,3,0.875
+gemini,P2,72,48,24,48,0,0,24,0,0,72,1.0,1.0,0.0,1.0,1.0,48,48,1.0,0,1.0
+groq,P1,72,48,24,25,17,0,24,6,0,66,0.5208333333333334,0.5952380952380952,0.0,0.9166666666666666,1.0,24,48,0.5,0,0.6666666666666666
+groq,P2,72,48,24,46,2,0,24,0,0,72,0.9583333333333334,0.9583333333333334,0.0,1.0,1.0,46,48,0.9583333333333334,0,0.9722222222222222

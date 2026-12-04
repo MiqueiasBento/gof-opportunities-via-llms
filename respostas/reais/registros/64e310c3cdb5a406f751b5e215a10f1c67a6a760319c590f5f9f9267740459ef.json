@@ -1,0 +1,158 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C24",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "be761d02467dc5d98256fea0df09a844e74bb4b4c0d0c15c1098b41332a5d3c7",
+  "prompt_sha256": "5f0f7069819afea88e4d3c00fc8257b162fba580696a7a67b7e365ee170b232e",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C24 {\n    static final class Questao {\n        final char resposta;\n        final int peso;\n        Questao(char resposta, int peso) {\n            if (resposta < 'A' || resposta > 'E' || peso < 1) throw new IllegalArgumentException();\n            this.resposta = resposta;\n            this.peso = peso;\n        }\n    }\n    static final class Correcao {\n        final int pontos;\n        final int maximo;\n        final List<Integer> erros;\n        Correcao(int pontos, int maximo, List<Integer> erros) {\n            this.pontos = pontos;\n            this.maximo = maximo;\n            this.erros = List.copyOf(erros);\n        }\n    }\n    static Correcao corrigir(List<Questao> prova, String respostas) {\n        if (prova.size() != respostas.length()) throw new IllegalArgumentException(\"Tamanho\");\n        int pontos = 0;\n        int maximo = 0;\n        List<Integer> erros = new ArrayList<>();\n        for (int i = 0; i < prova.size(); i++) {\n            Questao questao = prova.get(i);\n            maximo += questao.peso;\n            if (Character.toUpperCase(respostas.charAt(i)) == questao.resposta)\n                pontos += questao.peso;\n            else erros.add(i + 1);\n        }\n        return new Correcao(pontos, maximo, erros);\n    }\n    public static void main(String[] args) {\n        List<Questao> prova = List.of(new Questao('A', 2), new Questao('B', 3),\n                new Questao('C', 5));\n        Correcao resultado = corrigir(prova, \"adc\");\n        System.out.println(resultado.pontos + \"/\" + resultado.maximo);\n        System.out.println(resultado.erros);\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C24 {\n    static final class Questao {\n        final char resposta;\n        final int peso;\n        Questao(char resposta, int peso) {\n            if (resposta < 'A' || resposta > 'E' || peso < 1) throw new IllegalArgumentException();\n            this.resposta = resposta;\n            this.peso = peso;\n        }\n    }\n    static final class Correcao {\n        final int pontos;\n        final int maximo;\n        final List<Integer> erros;\n        Correcao(int pontos, int maximo, List<Integer> erros) {\n            this.pontos = pontos;\n            this.maximo = maximo;\n            this.erros = List.copyOf(erros);\n        }\n    }\n    static Correcao corrigir(List<Questao> prova, String respostas) {\n        if (prova.size() != respostas.length()) throw new IllegalArgumentException(\"Tamanho\");\n        int pontos = 0;\n        int maximo = 0;\n        List<Integer> erros = new ArrayList<>();\n        for (int i = 0; i < prova.size(); i++) {\n            Questao questao = prova.get(i);\n            maximo += questao.peso;\n            if (Character.toUpperCase(respostas.charAt(i)) == questao.resposta)\n                pontos += questao.peso;\n            else erros.add(i + 1);\n        }\n        return new Correcao(pontos, maximo, erros);\n    }\n    public static void main(String[] args) {\n        List<Questao> prova = List.of(new Questao('A', 2), new Questao('B', 3),\n                new Questao('C', 5));\n        Correcao resultado = corrigir(prova, \"adc\");\n        System.out.println(resultado.pontos + \"/\" + resultado.maximo);\n        System.out.println(resultado.erros);\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "64e310c3cdb5a406f751b5e215a10f1c67a6a760319c590f5f9f9267740459ef",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:52:39.631433+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:52:39.631685+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h7m19.91564835s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50839s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:52:40.231680+00:00",
+      "elapsed_seconds": 0.591,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T17:52:42.235335+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 17.36224121s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"5\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"17s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:52:42.789462+00:00",
+      "elapsed_seconds": 0.551,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T17:52:46.798590+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h7m12.862516911s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50832s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:52:47.295121+00:00",
+      "elapsed_seconds": 0.489,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T21:15:56.133626+00:00",
+      "collection_batch": "projetos_20261204_180748_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:15:57.364496+00:00",
+      "elapsed_seconds": 1.226,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 5,
+      "started_at": "2026-12-04T21:30:42.218564+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:30:43.472254+00:00",
+      "elapsed_seconds": 1.244,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 6,
+      "started_at": "2026-12-04T21:39:58.564951+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto3",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: não.\\n- **Padrão recomendado**: nenhum.\\n- **Local**: não se aplica.\\n- **Justificativa**: O código apresenta uma lógica simples e direta para processar uma lista de questões e calcular um resultado. As classes `Questao` e `Correcao` funcionam como objetos de valor (Value Objects) imutáveis, e o método `corrigir` é uma função utilitária puramente procedural que atende plenamente ao requisito. Não há evidências de múltiplas estratégias de correção (Strategy), necessidade de construção em etapas (Builder), estados complexos (State) ou hierarquias de objetos (Composite). A introdução de qualquer padrão GoF neste cenário configuraria sobre-engenharia, aumentando a complexidade sem ganho justificável.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 652,\n    \"candidatesTokenCount\": 169,\n    \"totalTokenCount\": 1342,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 652\n      }\n    ],\n    \"thoughtsTokenCount\": 521,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"LzMTa53AA8iLiLMPtJnxqQE\"\n}\n",
+      "ended_at": "2026-12-04T21:40:03.373535+00:00",
+      "elapsed_seconds": 4.799,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: não.\n- **Padrão recomendado**: nenhum.\n- **Local**: não se aplica.\n- **Justificativa**: O código apresenta uma lógica simples e direta para processar uma lista de questões e calcular um resultado. As classes `Questao` e `Correcao` funcionam como objetos de valor (Value Objects) imutáveis, e o método `corrigir` é uma função utilitária puramente procedural que atende plenamente ao requisito. Não há evidências de múltiplas estratégias de correção (Strategy), necessidade de construção em etapas (Builder), estados complexos (State) ou hierarquias de objetos (Composite). A introdução de qualquer padrão GoF neste cenário configuraria sobre-engenharia, aumentando a complexidade sem ganho justificável.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T21:40:03.373558+00:00"
+}

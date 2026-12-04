@@ -1,0 +1,47 @@
+{
+  "lote": "projetos_20261204_180748_projeto2",
+  "inicio_utc": "2026-12-04T21:12:30.404442+00:00",
+  "status": "interrompida",
+  "estado_inicial": {
+    "gemini": {
+      "success": 103,
+      "error": 35,
+      "uncertain": 6
+    },
+    "groq": {
+      "success": 144
+    }
+  },
+  "alteracoes_operacionais": "RetryInfo, suspensão por cota diária e intervalo mínimo Gemini de 13s; mensagens, parâmetros de geração e IDs preservados.",
+  "credenciais": "Gemini: novo projeto informado pelo usuário; chaves recebidas exclusivamente pelo ambiente.",
+  "retry_uncertain": "Autorizado pelo usuário nesta conversa; histórico anterior preservado.",
+  "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+  "etapas": [
+    {
+      "modelo": "gemini",
+      "inicio_utc": "2026-12-04T21:12:30.491540+00:00",
+      "comando": [
+        "/home/miqueias/Documentos/UFC/8o semestre/Reuso de Software/LLMs e aplicação de padrões (TF)/repositorio/coletar.py",
+        "--modelo",
+        "gemini",
+        "--repeticoes",
+        "3",
+        "--retry-uncertain",
+        "--lote-coleta",
+        "projetos_20261204_180748_projeto2"
+      ]
+    }
+  ],
+  "erro_tipo": "KeyboardInterrupt",
+  "fim_utc": "2026-12-04T21:16:47.119072+00:00",
+  "estado_atual": {
+    "gemini": {
+      "success": 103,
+      "error": 36,
+      "uncertain": 5
+    },
+    "groq": {
+      "success": 144
+    }
+  }
+}

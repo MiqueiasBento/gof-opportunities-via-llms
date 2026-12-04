@@ -1,0 +1,120 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C06",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "cda3e59893f7524e209a78aedaa304debc12e7a649b5e7e1735343f0e281b006",
+  "prompt_sha256": "bce9e37205cafd29621f177ee17a0780ec5bb7b3116211f0ec9f2fb9b42044ac",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalTime;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C06 {\n    static final class Medicao {\n        final LocalTime hora;\n        final double valor;\n        Medicao(String hora, double valor) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            this.hora = LocalTime.parse(hora);\n            this.valor = valor;\n        }\n    }\n\n    static final class Consulta {\n        double resumir(List<Medicao> serie, LocalTime inicio, String criterio) {\n            List<Double> valores = new ArrayList<>();\n            for (Medicao medicao : serie) {\n                if (!medicao.hora.isBefore(inicio)) valores.add(medicao.valor);\n            }\n            if (valores.isEmpty()) throw new IllegalArgumentException(\"Janela vazia\");\n            if (criterio.equals(\"MEDIA\")) {\n                double soma = 0;\n                for (double valor : valores) soma += valor;\n                return soma / valores.size();\n            }\n            if (criterio.equals(\"MEDIANA\")) {\n                valores.sort(Double::compare);\n                int meio = valores.size() / 2;\n                return valores.size() % 2 == 0\n                        ? (valores.get(meio - 1) + valores.get(meio)) / 2 : valores.get(meio);\n            }\n            if (criterio.equals(\"PICO\")) {\n                double maior = valores.get(0);\n                for (double valor : valores) maior = Math.max(maior, valor);\n                return maior;\n            }\n            throw new IllegalArgumentException(\"Critério desconhecido\");\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Medicao> serie = List.of(new Medicao(\"08:00\", 18),\n                new Medicao(\"09:00\", 20), new Medicao(\"10:00\", 40));\n        Consulta consulta = new Consulta();\n        for (String criterio : List.of(\"MEDIA\", \"MEDIANA\", \"PICO\")) {\n            System.out.println(criterio + \": \" + consulta.resumir(serie,\n                    LocalTime.of(8, 0), criterio));\n        }\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalTime;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C06 {\n    static final class Medicao {\n        final LocalTime hora;\n        final double valor;\n        Medicao(String hora, double valor) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            this.hora = LocalTime.parse(hora);\n            this.valor = valor;\n        }\n    }\n\n    static final class Consulta {\n        double resumir(List<Medicao> serie, LocalTime inicio, String criterio) {\n            List<Double> valores = new ArrayList<>();\n            for (Medicao medicao : serie) {\n                if (!medicao.hora.isBefore(inicio)) valores.add(medicao.valor);\n            }\n            if (valores.isEmpty()) throw new IllegalArgumentException(\"Janela vazia\");\n            if (criterio.equals(\"MEDIA\")) {\n                double soma = 0;\n                for (double valor : valores) soma += valor;\n                return soma / valores.size();\n            }\n            if (criterio.equals(\"MEDIANA\")) {\n                valores.sort(Double::compare);\n                int meio = valores.size() / 2;\n                return valores.size() % 2 == 0\n                        ? (valores.get(meio - 1) + valores.get(meio)) / 2 : valores.get(meio);\n            }\n            if (criterio.equals(\"PICO\")) {\n                double maior = valores.get(0);\n                for (double valor : valores) maior = Math.max(maior, valor);\n                return maior;\n            }\n            throw new IllegalArgumentException(\"Critério desconhecido\");\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Medicao> serie = List.of(new Medicao(\"08:00\", 18),\n                new Medicao(\"09:00\", 20), new Medicao(\"10:00\", 40));\n        Consulta consulta = new Consulta();\n        for (String criterio : List.of(\"MEDIA\", \"MEDIANA\", \"PICO\")) {\n            System.out.println(criterio + \": \" + consulta.resumir(serie,\n                    LocalTime.of(8, 0), criterio));\n        }\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "6465bf37f0604006029a032979cdbf8cded752741dac4b892728f1ee41ec54ef",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:59:03.992849+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:59:03.993102+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h55.498603088s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50455s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:59:04.585592+00:00",
+      "elapsed_seconds": 0.584,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T17:59:06.593002+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h52.950851358s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50452s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:59:07.083826+00:00",
+      "elapsed_seconds": 0.479,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T17:59:11.088896+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h48.455765812s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50448s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:59:11.578777+00:00",
+      "elapsed_seconds": 0.484,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T19:56:55.155786+00:00",
+      "collection_batch": "2026-12-04_165617",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Strategy.\\n- **Local**: Classe `Consulta`, especificamente no método `resumir`.\\n- **Justificativa**: O método `resumir` concentra múltiplos algoritmos de cálculo (média, mediana e pico) que são selecionados por meio de uma estrutura condicional baseada em uma string (`criterio`). Essa abordagem viola o Princípio de Responsabilidade Única e o Princípio Aberto/Fechado, pois a inclusão de novos cálculos exige a modificação direta da classe. O padrão Strategy é aplicável para encapsular cada algoritmo em classes distintas com uma interface comum, permitindo que o comportamento de resumo varie independentemente do cliente que o utiliza.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 734,\n    \"candidatesTokenCount\": 157,\n    \"totalTokenCount\": 1461,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 734\n      }\n    ],\n    \"thoughtsTokenCount\": 570,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"BxsTa6qqJeyG1sgPjY6gwAQ\"\n}\n",
+      "ended_at": "2026-12-04T19:57:06.269566+00:00",
+      "elapsed_seconds": 11.109,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Strategy.\n- **Local**: Classe `Consulta`, especificamente no método `resumir`.\n- **Justificativa**: O método `resumir` concentra múltiplos algoritmos de cálculo (média, mediana e pico) que são selecionados por meio de uma estrutura condicional baseada em uma string (`criterio`). Essa abordagem viola o Princípio de Responsabilidade Única e o Princípio Aberto/Fechado, pois a inclusão de novos cálculos exige a modificação direta da classe. O padrão Strategy é aplicável para encapsular cada algoritmo em classes distintas com uma interface comum, permitindo que o comportamento de resumo varie independentemente do cliente que o utiliza.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T19:57:06.269589+00:00"
+}

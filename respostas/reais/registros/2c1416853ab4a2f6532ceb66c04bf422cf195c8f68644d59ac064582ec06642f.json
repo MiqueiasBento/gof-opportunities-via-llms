@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C08",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "af5020c893b4eaaddb519e9febb24a8a55d14379beed0d4952749e85d4bb466d",
+  "prompt_sha256": "67d93995591c48189f75fed70b07e5578217e5a73bf1c4318381ce07bf28ec46",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.List;\n\npublic class C08 {\n    interface Documento {\n        void adicionar(String valor);\n        String concluir();\n    }\n    static final class DocumentoTexto implements Documento {\n        private final StringBuilder dados = new StringBuilder();\n        public void adicionar(String valor) {\n            dados.append(valor).append('\\n');\n        }\n        public String concluir() {\n            return dados.toString();\n        }\n    }\n    static final class DocumentoTabela implements Documento {\n        private final StringBuilder dados = new StringBuilder(\"valor\\n\");\n        public void adicionar(String valor) {\n            dados.append('\"').append(valor.replace(\"\\\"\", \"\\\"\\\"\")).append(\"\\\"\\n\");\n        }\n        public String concluir() {\n            return dados.toString();\n        }\n    }\n    static abstract class Exportacao {\n        abstract String titulo();\n        final String exportar(List<String> linhas) {\n            Documento documento;\n            if (this instanceof ExportacaoTexto) documento = new DocumentoTexto();\n            else if (this instanceof ExportacaoTabela) documento = new DocumentoTabela();\n            else throw new IllegalStateException(\"Formato não suportado\");\n            documento.adicionar(titulo());\n            for (String linha : linhas) {\n                if (!linha.isBlank()) documento.adicionar(linha);\n            }\n            return documento.concluir();\n        }\n    }\n    static final class ExportacaoTexto extends Exportacao {\n        String titulo() {\n            return \"Relatório de visitas\";\n        }\n    }\n    static final class ExportacaoTabela extends Exportacao {\n        String titulo() {\n            return \"Visitas por setor\";\n        }\n    }\n    public static void main(String[] args) {\n        List<String> linhas = List.of(\"Entrada: 12\", \"Sala: 7\", \"\");\n        Exportacao texto = new ExportacaoTexto();\n        Exportacao tabela = new ExportacaoTabela();\n        System.out.print(texto.exportar(linhas));\n        System.out.print(tabela.exportar(linhas));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.List;\n\npublic class C08 {\n    interface Documento {\n        void adicionar(String valor);\n        String concluir();\n    }\n    static final class DocumentoTexto implements Documento {\n        private final StringBuilder dados = new StringBuilder();\n        public void adicionar(String valor) {\n            dados.append(valor).append('\\n');\n        }\n        public String concluir() {\n            return dados.toString();\n        }\n    }\n    static final class DocumentoTabela implements Documento {\n        private final StringBuilder dados = new StringBuilder(\"valor\\n\");\n        public void adicionar(String valor) {\n            dados.append('\"').append(valor.replace(\"\\\"\", \"\\\"\\\"\")).append(\"\\\"\\n\");\n        }\n        public String concluir() {\n            return dados.toString();\n        }\n    }\n    static abstract class Exportacao {\n        abstract String titulo();\n        final String exportar(List<String> linhas) {\n            Documento documento;\n            if (this instanceof ExportacaoTexto) documento = new DocumentoTexto();\n            else if (this instanceof ExportacaoTabela) documento = new DocumentoTabela();\n            else throw new IllegalStateException(\"Formato não suportado\");\n            documento.adicionar(titulo());\n            for (String linha : linhas) {\n                if (!linha.isBlank()) documento.adicionar(linha);\n            }\n            return documento.concluir();\n        }\n    }\n    static final class ExportacaoTexto extends Exportacao {\n        String titulo() {\n            return \"Relatório de visitas\";\n        }\n    }\n    static final class ExportacaoTabela extends Exportacao {\n        String titulo() {\n            return \"Visitas por setor\";\n        }\n    }\n    public static void main(String[] args) {\n        List<String> linhas = List.of(\"Entrada: 12\", \"Sala: 7\", \"\");\n        Exportacao texto = new ExportacaoTexto();\n        Exportacao tabela = new ExportacaoTabela();\n        System.out.print(texto.exportar(linhas));\n        System.out.print(tabela.exportar(linhas));\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "2c1416853ab4a2f6532ceb66c04bf422cf195c8f68644d59ac064582ec06642f",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:00:21.718327+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:00:21.718584+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-1025d903-6443-4c35-b5fd-947f8a873e62\",\"object\":\"chat.completion\",\"created\":1796407222,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"**Oportunidade:** sim  \\n**Padrão recomendado:** Factory Method  \\n**Local:** método `exportar` da classe `Exportacao` (e suas subclasses `ExportacaoTexto` e `ExportacaoTabela`)  \\n**Justificativa:**  \\nO método `exportar` decide qual implementação de `Documento` (texto ou tabela) criar usando `instanceof`. Essa decisão está acoplada ao tipo concreto de exportação, o que dificulta a extensão (ex.: adicionar um novo formato de exportação) e viola o princípio de aberto/fechado.  \\n\\nO padrão **Factory Method** permite que cada subclasse de `Exportacao` forneça sua própria implementação de `Documento`, delegando a criação para um método abstrato (`criarDocumento()`). Assim, a lógica de escolha fica encapsulada nas subclasses, eliminando o `instanceof` e tornando o código mais extensível e testável.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code uses Exportacao abstract class with concrete subclasses. In exportar method, it chooses Documento based on instanceof. This is a case for Factory Method or Abstract Factory. But it's inside method, using instanceof. Could use Factory Method pattern: each Exportacao subclass could create its own Documento. So recommendation: Factory Method. Provide justification.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.241125262,\"prompt_tokens\":636,\"prompt_time\":0.031031264,\"completion_tokens\":277,\"completion_time\":0.307589753,\"total_tokens\":913,\"total_time\":0.338621017,\"completion_tokens_details\":{\"reasoning_tokens\":81}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_feb9b278f1\",\"x_groq\":{\"id\":\"req_01m913dqtmezyaky42wtme7hyf\",\"seed\":1950250576},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:00:22.711089+00:00",
+      "elapsed_seconds": 0.984,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "**Oportunidade:** sim  \n**Padrão recomendado:** Factory Method  \n**Local:** método `exportar` da classe `Exportacao` (e suas subclasses `ExportacaoTexto` e `ExportacaoTabela`)  \n**Justificativa:**  \nO método `exportar` decide qual implementação de `Documento` (texto ou tabela) criar usando `instanceof`. Essa decisão está acoplada ao tipo concreto de exportação, o que dificulta a extensão (ex.: adicionar um novo formato de exportação) e viola o princípio de aberto/fechado.  \n\nO padrão **Factory Method** permite que cada subclasse de `Exportacao` forneça sua própria implementação de `Documento`, delegando a criação para um método abstrato (`criarDocumento()`). Assim, a lógica de escolha fica encapsulada nas subclasses, eliminando o `instanceof` e tornando o código mais extensível e testável.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:00:22.711119+00:00"
+}

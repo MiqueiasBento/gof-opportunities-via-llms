@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C14",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "62614389a36af0002a6258990024a42a0be596c476286ae19806176191b4f2ef",
+  "prompt_sha256": "e7285982d5197671cddb701a11a58bb3bea0b15afdc6f9208d90eb888bbf44e3",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C14 {\n    static final class Calendario {\n        private LocalDate data;\n        void mover(LocalDate nova) {\n            data = nova;\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    static final class Correio {\n        private final List<String> mensagens = new ArrayList<>();\n        void avisar(String nome, LocalDate data) {\n            mensagens.add(nome + \": \" + data);\n        }\n        int enviadas() {\n            return mensagens.size();\n        }\n    }\n    static final class Compromisso {\n        private final String nome;\n        private LocalDate data;\n        private final Calendario calendario;\n        private final Correio correio;\n        Compromisso(String nome, LocalDate data, Calendario calendario, Correio correio) {\n            this.nome = nome;\n            this.data = data;\n            this.calendario = calendario;\n            this.correio = correio;\n            calendario.mover(data);\n        }\n        void remarcar(LocalDate nova) {\n            if (nova.equals(data)) return;\n            data = nova;\n            calendario.mover(nova);\n            correio.avisar(nome, nova);\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    public static void main(String[] args) {\n        Calendario calendario = new Calendario();\n        Correio correio = new Correio();\n        Compromisso reuniao = new Compromisso(\"Equipe\", LocalDate.of(2026, 10, 1),\n                calendario, correio);\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        System.out.println(reuniao.data());\n        System.out.println(calendario.data());\n        System.out.println(correio.enviadas());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C14 {\n    static final class Calendario {\n        private LocalDate data;\n        void mover(LocalDate nova) {\n            data = nova;\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    static final class Correio {\n        private final List<String> mensagens = new ArrayList<>();\n        void avisar(String nome, LocalDate data) {\n            mensagens.add(nome + \": \" + data);\n        }\n        int enviadas() {\n            return mensagens.size();\n        }\n    }\n    static final class Compromisso {\n        private final String nome;\n        private LocalDate data;\n        private final Calendario calendario;\n        private final Correio correio;\n        Compromisso(String nome, LocalDate data, Calendario calendario, Correio correio) {\n            this.nome = nome;\n            this.data = data;\n            this.calendario = calendario;\n            this.correio = correio;\n            calendario.mover(data);\n        }\n        void remarcar(LocalDate nova) {\n            if (nova.equals(data)) return;\n            data = nova;\n            calendario.mover(nova);\n            correio.avisar(nome, nova);\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    public static void main(String[] args) {\n        Calendario calendario = new Calendario();\n        Correio correio = new Correio();\n        Compromisso reuniao = new Compromisso(\"Equipe\", LocalDate.of(2026, 10, 1),\n                calendario, correio);\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        System.out.println(reuniao.data());\n        System.out.println(calendario.data());\n        System.out.println(correio.enviadas());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "49a6ed702661989d3b161127accb09616d583190df64d8b46cb8821dcd973c02",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:03:50.919401+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:03:50.919670+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-37de6087-76f1-4dd2-8f36-86f8587b3ac9\",\"object\":\"chat.completion\",\"created\":1796407431,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** nenhuma classe/método  \\n- **Justificativa:**  \\n  O código apresenta apenas três classes simples (`Calendario`, `Correio` e `Compromisso`) que colaboram de forma direta: o `Compromisso` atualiza o `Calendario` e notifica o `Correio` quando é remarcado. Não há acoplamento excessivo, polimorfismo, ou necessidade de criar objetos em tempo de execução que justifiquem a introdução de um padrão de projeto GoF (por exemplo, Observer, Strategy, Factory, etc.). As responsabilidades são bem delimitadas, e a lógica de negócio é curta e direta. Portanto, não há evidências que indiquem a necessidade de aplicar um novo padrão de projeto.\",\"reasoning\":\"Need to decide if pattern needed. Code simple. No obvious need. Maybe Observer? But no decoupling. So inconclusivo? Probably no pattern.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.143182458,\"prompt_tokens\":647,\"prompt_time\":0.038269848,\"completion_tokens\":216,\"completion_time\":0.305325073,\"total_tokens\":863,\"total_time\":0.343594921,\"completion_tokens_details\":{\"reasoning_tokens\":33}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_34cb00738d\",\"x_groq\":{\"id\":\"req_01m913m43zenfs851qmsyg53nf\",\"seed\":194727819},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:03:51.800890+00:00",
+      "elapsed_seconds": 0.872,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** nenhuma classe/método  \n- **Justificativa:**  \n  O código apresenta apenas três classes simples (`Calendario`, `Correio` e `Compromisso`) que colaboram de forma direta: o `Compromisso` atualiza o `Calendario` e notifica o `Correio` quando é remarcado. Não há acoplamento excessivo, polimorfismo, ou necessidade de criar objetos em tempo de execução que justifiquem a introdução de um padrão de projeto GoF (por exemplo, Observer, Strategy, Factory, etc.). As responsabilidades são bem delimitadas, e a lógica de negócio é curta e direta. Portanto, não há evidências que indiquem a necessidade de aplicar um novo padrão de projeto.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:03:51.800916+00:00"
+}

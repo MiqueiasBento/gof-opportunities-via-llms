@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C13",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "2b73179cdd131d871b93311fe63f08fe9abcb0bebb4050401a14a0cb4efaf8be",
+  "prompt_sha256": "bbd8dad88a4ea144e78db0fa8cfe2e2b3c18c21f5b53fb81592c0d13db7998f9",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C13 {\n    static final class Documento {\n        private String titulo = \"\";\n        private int versao;\n        String titulo() {\n            return titulo;\n        }\n        int versao() {\n            return versao;\n        }\n        void renomear(String novo) {\n            if (novo.equals(titulo)) return;\n            titulo = novo;\n            versao++;\n        }\n    }\n    static final class Historico {\n        private final Documento documento;\n        private final List<String> alteracoes = new ArrayList<>();\n        private int versaoVista;\n        Historico(Documento documento) {\n            this.documento = documento;\n        }\n        void verificar() {\n            if (documento.versao() == versaoVista) return;\n            versaoVista = documento.versao();\n            alteracoes.add(documento.titulo());\n        }\n        int tamanho() {\n            return alteracoes.size();\n        }\n    }\n    static final class Contador {\n        private final Documento documento;\n        private int palavras;\n        private int versaoVista;\n        Contador(Documento documento) {\n            this.documento = documento;\n        }\n        void verificar() {\n            if (documento.versao() == versaoVista) return;\n            versaoVista = documento.versao();\n            String titulo = documento.titulo();\n            palavras = titulo.isBlank() ? 0 : titulo.trim().split(\" +\").length;\n        }\n        int palavras() {\n            return palavras;\n        }\n    }\n    public static void main(String[] args) {\n        Documento documento = new Documento();\n        Historico historico = new Historico(documento);\n        Contador contador = new Contador(documento);\n        for (String titulo : List.of(\"Relatório\", \"Relatório do campus\", \"Relatório final\")) {\n            documento.renomear(titulo);\n        }\n        historico.verificar();\n        contador.verificar();\n        documento.renomear(\"\");\n        historico.verificar();\n        contador.verificar();\n        System.out.println(\"Versão: \" + documento.versao());\n        System.out.println(\"Histórico: \" + historico.tamanho());\n        System.out.println(\"Palavras: \" + contador.palavras());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C13 {\n    static final class Documento {\n        private String titulo = \"\";\n        private int versao;\n        String titulo() {\n            return titulo;\n        }\n        int versao() {\n            return versao;\n        }\n        void renomear(String novo) {\n            if (novo.equals(titulo)) return;\n            titulo = novo;\n            versao++;\n        }\n    }\n    static final class Historico {\n        private final Documento documento;\n        private final List<String> alteracoes = new ArrayList<>();\n        private int versaoVista;\n        Historico(Documento documento) {\n            this.documento = documento;\n        }\n        void verificar() {\n            if (documento.versao() == versaoVista) return;\n            versaoVista = documento.versao();\n            alteracoes.add(documento.titulo());\n        }\n        int tamanho() {\n            return alteracoes.size();\n        }\n    }\n    static final class Contador {\n        private final Documento documento;\n        private int palavras;\n        private int versaoVista;\n        Contador(Documento documento) {\n            this.documento = documento;\n        }\n        void verificar() {\n            if (documento.versao() == versaoVista) return;\n            versaoVista = documento.versao();\n            String titulo = documento.titulo();\n            palavras = titulo.isBlank() ? 0 : titulo.trim().split(\" +\").length;\n        }\n        int palavras() {\n            return palavras;\n        }\n    }\n    public static void main(String[] args) {\n        Documento documento = new Documento();\n        Historico historico = new Historico(documento);\n        Contador contador = new Contador(documento);\n        for (String titulo : List.of(\"Relatório\", \"Relatório do campus\", \"Relatório final\")) {\n            documento.renomear(titulo);\n        }\n        historico.verificar();\n        contador.verificar();\n        documento.renomear(\"\");\n        historico.verificar();\n        contador.verificar();\n        System.out.println(\"Versão: \" + documento.versao());\n        System.out.println(\"Histórico: \" + historico.tamanho());\n        System.out.println(\"Palavras: \" + contador.palavras());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "e511679286267dc0c44915d4eb77faa0e207d41be819652a9d3a80f65df75be2",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:44:42.103083+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:44:42.103291+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-8f8aff7f-352d-4dc5-80e8-c7d91765057e\",\"object\":\"chat.completion\",\"created\":1796406283,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** sim  \\n- **Padrão recomendado:** Observer  \\n- **Local:**  \\n  - `Documento` – sujeito (subject) que mantém a versão e notifica quando muda.  \\n  - `Historico` e `Contador` – observadores que re‑executam `verificar()` apenas quando a versão do documento mudou.  \\n- **Justificativa:**  \\n  O código atual implementa manualmente um mecanismo de “observação” usando a versão do documento para evitar cálculos desnecessários. Isso acoplou `Historico` e `Contador` diretamente ao `Documento`, exigindo que cada observador conheça a lógica de verificação de versão. Aplicar o padrão Observer permitiria:  \\n  1. **Desacoplamento** – o sujeito (`Documento`) não precisa saber quem são os observadores; ele apenas notifica.  \\n  2. **Extensibilidade** – novos observadores (por exemplo, um log de auditoria, um cache de palavras) podem ser adicionados sem modificar o código existente.  \\n  3. **Manutenção** – a lógica de notificação fica centralizada no sujeito, reduzindo duplicação e potencial de erros.  \\n\\n  Portanto, a aplicação do padrão Observer é justificável e traz benefícios claros de design.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code has Documento, Historico, Contador observing Documento's state changes via version. This is Observer pattern but implemented manually. Could use Observer. But is it justified? The code uses version check to avoid recomputation. It's a simple observer. Could apply Observer pattern to decouple. So opportunity: yes. Pattern recommended: Observer. Local: Historico and Contador as observers, Documento as subject. Justification: repeated manual checks, coupling.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.207942769,\"prompt_tokens\":709,\"prompt_time\":0.046773728,\"completion_tokens\":385,\"completion_time\":0.408785323,\"total_tokens\":1094,\"total_time\":0.455559051,\"completion_tokens_details\":{\"reasoning_tokens\":105}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_bb6a356524\",\"x_groq\":{\"id\":\"req_01m912h23yeaes53e74v8wq8jb\",\"seed\":520618878},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T17:44:43.083785+00:00",
+      "elapsed_seconds": 0.969,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** sim  \n- **Padrão recomendado:** Observer  \n- **Local:**  \n  - `Documento` – sujeito (subject) que mantém a versão e notifica quando muda.  \n  - `Historico` e `Contador` – observadores que re‑executam `verificar()` apenas quando a versão do documento mudou.  \n- **Justificativa:**  \n  O código atual implementa manualmente um mecanismo de “observação” usando a versão do documento para evitar cálculos desnecessários. Isso acoplou `Historico` e `Contador` diretamente ao `Documento`, exigindo que cada observador conheça a lógica de verificação de versão. Aplicar o padrão Observer permitiria:  \n  1. **Desacoplamento** – o sujeito (`Documento`) não precisa saber quem são os observadores; ele apenas notifica.  \n  2. **Extensibilidade** – novos observadores (por exemplo, um log de auditoria, um cache de palavras) podem ser adicionados sem modificar o código existente.  \n  3. **Manutenção** – a lógica de notificação fica centralizada no sujeito, reduzindo duplicação e potencial de erros.  \n\n  Portanto, a aplicação do padrão Observer é justificável e traz benefícios claros de design.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:44:43.083809+00:00"
+}

@@ -1,0 +1,139 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C07",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "15cfba0f446ec846bc9a208e4016da14a18a4136cb3829741b14b870f26ec95f",
+  "prompt_sha256": "c92ec287942ad03374d2766120b3a41305c7309ae6f2014e4a27be0890be2342",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C07 {\n    static final class Paragrafo {\n        private final int largura;\n        Paragrafo(int largura) {\n            if (largura < 1) throw new IllegalArgumentException();\n            this.largura = largura;\n        }\n        List<String> distribuir(String texto, String modo) {\n            String[] palavras = texto.trim().split(\" +\");\n            for (String palavra : palavras) {\n                if (palavra.length() > largura) throw new IllegalArgumentException(\"Palavra longa\");\n            }\n            List<String> linhas = new ArrayList<>();\n            if (modo.equals(\"COMPACTO\")) {\n                String linha = \"\";\n                for (String palavra : palavras) {\n                    if (!linha.isEmpty() && linha.length() + 1 + palavra.length() > largura) {\n                        linhas.add(linha);\n                        linha = \"\";\n                    }\n                    linha += (linha.isEmpty() ? \"\" : \" \") + palavra;\n                }\n                linhas.add(linha);\n            } else if (modo.equals(\"LEITURA\")) {\n                List<String> grupo = new ArrayList<>();\n                for (String palavra : palavras) {\n                    String candidato = String.join(\" \", grupo);\n                    if (!grupo.isEmpty() && (grupo.size() == 3\n                            || candidato.length() + 1 + palavra.length() > largura)) {\n                        linhas.add(candidato);\n                        grupo.clear();\n                    }\n                    grupo.add(palavra);\n                }\n                if (!grupo.isEmpty()) linhas.add(String.join(\" \", grupo));\n            } else {\n                throw new IllegalArgumentException(\"Modo desconhecido\");\n            }\n            return linhas;\n        }\n    }\n    public static void main(String[] args) {\n        Paragrafo paragrafo = new Paragrafo(24);\n        String texto = \"A biblioteca abre cedo e recebe novos leitores\";\n        System.out.println(paragrafo.distribuir(texto, \"COMPACTO\"));\n        System.out.println(paragrafo.distribuir(texto, \"LEITURA\"));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C07 {\n    static final class Paragrafo {\n        private final int largura;\n        Paragrafo(int largura) {\n            if (largura < 1) throw new IllegalArgumentException();\n            this.largura = largura;\n        }\n        List<String> distribuir(String texto, String modo) {\n            String[] palavras = texto.trim().split(\" +\");\n            for (String palavra : palavras) {\n                if (palavra.length() > largura) throw new IllegalArgumentException(\"Palavra longa\");\n            }\n            List<String> linhas = new ArrayList<>();\n            if (modo.equals(\"COMPACTO\")) {\n                String linha = \"\";\n                for (String palavra : palavras) {\n                    if (!linha.isEmpty() && linha.length() + 1 + palavra.length() > largura) {\n                        linhas.add(linha);\n                        linha = \"\";\n                    }\n                    linha += (linha.isEmpty() ? \"\" : \" \") + palavra;\n                }\n                linhas.add(linha);\n            } else if (modo.equals(\"LEITURA\")) {\n                List<String> grupo = new ArrayList<>();\n                for (String palavra : palavras) {\n                    String candidato = String.join(\" \", grupo);\n                    if (!grupo.isEmpty() && (grupo.size() == 3\n                            || candidato.length() + 1 + palavra.length() > largura)) {\n                        linhas.add(candidato);\n                        grupo.clear();\n                    }\n                    grupo.add(palavra);\n                }\n                if (!grupo.isEmpty()) linhas.add(String.join(\" \", grupo));\n            } else {\n                throw new IllegalArgumentException(\"Modo desconhecido\");\n            }\n            return linhas;\n        }\n    }\n    public static void main(String[] args) {\n        Paragrafo paragrafo = new Paragrafo(24);\n        String texto = \"A biblioteca abre cedo e recebe novos leitores\";\n        System.out.println(paragrafo.distribuir(texto, \"COMPACTO\"));\n        System.out.println(paragrafo.distribuir(texto, \"LEITURA\"));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "10b0896fb3b0a98b0675a65d1dd3732aa978dfa9a3d37dfc2c6173ff9b5aa3e2",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:44:33.743890+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:44:33.744098+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h15m24.391786177s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"47724s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:44:34.429642+00:00",
+      "elapsed_seconds": 0.677,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T18:44:36.440322+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h15m21.814020072s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"47721s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:44:37.088758+00:00",
+      "elapsed_seconds": 0.645,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T18:44:41.096868+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h15m17.110881651s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"47717s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:44:41.799959+00:00",
+      "elapsed_seconds": 0.69,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T21:34:23.323976+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\",\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:34:24.014425+00:00",
+      "elapsed_seconds": 0.677,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 5,
+      "started_at": "2026-12-04T21:45:22.040333+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto4",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Strategy.\\n- **Local**: Método `distribuir` da classe `Paragrafo`.\\n- **Justificativa**: O método `distribuir` concentra múltiplas implementações de algoritmos de formatação (modos \\\"COMPACTO\\\" e \\\"LEITURA\\\") dentro de uma estrutura condicional (`if-else`). Essa organização viola o princípio de responsabilidade única e dificulta a extensão do código. O padrão Strategy é aplicável pois permite encapsular cada algoritmo de distribuição em classes distintas com uma interface comum, tornando-os intercambiáveis e permitindo que novos modos sejam adicionados sem modificar a classe `Paragrafo`.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 692,\n    \"candidatesTokenCount\": 150,\n    \"totalTokenCount\": 1430,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 692\n      }\n    ],\n    \"thoughtsTokenCount\": 588,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"cjQTa9mMLMik5NoP1IXPmAw\"\n}\n",
+      "ended_at": "2026-12-04T21:45:27.086332+00:00",
+      "elapsed_seconds": 5.043,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Strategy.\n- **Local**: Método `distribuir` da classe `Paragrafo`.\n- **Justificativa**: O método `distribuir` concentra múltiplas implementações de algoritmos de formatação (modos \"COMPACTO\" e \"LEITURA\") dentro de uma estrutura condicional (`if-else`). Essa organização viola o princípio de responsabilidade única e dificulta a extensão do código. O padrão Strategy é aplicável pois permite encapsular cada algoritmo de distribuição em classes distintas com uma interface comum, tornando-os intercambiáveis e permitindo que novos modos sejam adicionados sem modificar a classe `Paragrafo`.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T21:45:27.086360+00:00"
+}

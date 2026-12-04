@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C12",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "58a36c4daee111eb81e8450c39637fe7b94db35232f170c069a9235dab385518",
+  "prompt_sha256": "6f63b9894a56bd75575970569224711ebf655adcfd6060732e351d886509ca29",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C12 {\n    static final class Grafico {\n        private final List<Double> pontos = new ArrayList<>();\n        void incluir(double valor) {\n            pontos.add(valor);\n        }\n        int tamanho() {\n            return pontos.size();\n        }\n    }\n    static final class Alarme {\n        private final double limite;\n        private int disparos;\n        Alarme(double limite) {\n            this.limite = limite;\n        }\n        void examinar(double valor) {\n            if (valor > limite) disparos++;\n        }\n        int disparos() {\n            return disparos;\n        }\n    }\n    static final class Estacao {\n        private double leitura;\n        double leitura() {\n            return leitura;\n        }\n        void receber(double valor) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            leitura = valor;\n        }\n    }\n    static final class Coletor {\n        private final Estacao estacao;\n        private final Grafico grafico;\n        private final Alarme alarme;\n        Coletor(Estacao estacao, Grafico grafico, Alarme alarme) {\n            this.estacao = estacao;\n            this.grafico = grafico;\n            this.alarme = alarme;\n        }\n        void executar(List<Double> lote) {\n            for (double valor : lote) {\n                estacao.receber(valor);\n                grafico.incluir(estacao.leitura());\n                alarme.examinar(estacao.leitura());\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Grafico grafico = new Grafico();\n        Alarme alarme = new Alarme(30);\n        new Coletor(new Estacao(), grafico, alarme).executar(List.of(25.0, 31.0, 32.0));\n        System.out.println(\"Pontos: \" + grafico.tamanho());\n        System.out.println(\"Alarmes: \" + alarme.disparos());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C12 {\n    static final class Grafico {\n        private final List<Double> pontos = new ArrayList<>();\n        void incluir(double valor) {\n            pontos.add(valor);\n        }\n        int tamanho() {\n            return pontos.size();\n        }\n    }\n    static final class Alarme {\n        private final double limite;\n        private int disparos;\n        Alarme(double limite) {\n            this.limite = limite;\n        }\n        void examinar(double valor) {\n            if (valor > limite) disparos++;\n        }\n        int disparos() {\n            return disparos;\n        }\n    }\n    static final class Estacao {\n        private double leitura;\n        double leitura() {\n            return leitura;\n        }\n        void receber(double valor) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            leitura = valor;\n        }\n    }\n    static final class Coletor {\n        private final Estacao estacao;\n        private final Grafico grafico;\n        private final Alarme alarme;\n        Coletor(Estacao estacao, Grafico grafico, Alarme alarme) {\n            this.estacao = estacao;\n            this.grafico = grafico;\n            this.alarme = alarme;\n        }\n        void executar(List<Double> lote) {\n            for (double valor : lote) {\n                estacao.receber(valor);\n                grafico.incluir(estacao.leitura());\n                alarme.examinar(estacao.leitura());\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Grafico grafico = new Grafico();\n        Alarme alarme = new Alarme(30);\n        new Coletor(new Estacao(), grafico, alarme).executar(List.of(25.0, 31.0, 32.0));\n        System.out.println(\"Pontos: \" + grafico.tamanho());\n        System.out.println(\"Alarmes: \" + alarme.disparos());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "75885276df727a5a9a581bbf080c84a2628970a30dde2e1f220184ba6b92ed60",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:03:07.817405+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:03:07.817663+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-3dea6b46-6c48-4010-875b-ce0bd9c9d21d\",\"object\":\"chat.completion\",\"created\":1796407388,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** não se aplica  \\n- **Justificativa:**  \\n  O código apresentado é pequeno, direto e não apresenta problemas de acoplamento, duplicação ou complexidade que justifiquem a introdução de um padrão de projeto.  \\n  - Cada classe (`Grafico`, `Alarme`, `Estacao`, `Coletor`) tem uma única responsabilidade bem delimitada.  \\n  - Não há necessidade de criar objetos de forma flexível (Factory), de delegar responsabilidades (Decorator), de controlar a criação de instâncias (Singleton), nem de separar a lógica de criação de objetos de sua utilização (Builder).  \\n  - Não há necessidade de observar mudanças em objetos (`Observer`) nem de encapsular algoritmos (`Strategy`).  \\n  - A interação entre as classes é simples e direta, sem polimorfismo ou hierarquias que exigiriam um padrão de substituição de objetos (`Adapter`).  \\n\\n  Portanto, com base nas evidências disponíveis, não há justificativa para aplicar nenhum padrão GoF neste trecho de código.\",\"reasoning\":\"Need to analyze if any GoF pattern needed. Code is simple. No obvious need. Maybe Observer? But not. So answer: Oportunidade: não. Padrão recomendado: nenhum. Local: não se aplica. Justificativa: code simple, no duplication, no complexity.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.285004053,\"prompt_tokens\":663,\"prompt_time\":0.131988651,\"completion_tokens\":298,\"completion_time\":0.326406501,\"total_tokens\":961,\"total_time\":0.458395152,\"completion_tokens_details\":{\"reasoning_tokens\":60}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_c5a89987dc\",\"x_groq\":{\"id\":\"req_01m913jt0yeht88x8g8js5mz2q\",\"seed\":1001570226},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:03:09.000596+00:00",
+      "elapsed_seconds": 1.168,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** não se aplica  \n- **Justificativa:**  \n  O código apresentado é pequeno, direto e não apresenta problemas de acoplamento, duplicação ou complexidade que justifiquem a introdução de um padrão de projeto.  \n  - Cada classe (`Grafico`, `Alarme`, `Estacao`, `Coletor`) tem uma única responsabilidade bem delimitada.  \n  - Não há necessidade de criar objetos de forma flexível (Factory), de delegar responsabilidades (Decorator), de controlar a criação de instâncias (Singleton), nem de separar a lógica de criação de objetos de sua utilização (Builder).  \n  - Não há necessidade de observar mudanças em objetos (`Observer`) nem de encapsular algoritmos (`Strategy`).  \n  - A interação entre as classes é simples e direta, sem polimorfismo ou hierarquias que exigiriam um padrão de substituição de objetos (`Adapter`).  \n\n  Portanto, com base nas evidências disponíveis, não há justificativa para aplicar nenhum padrão GoF neste trecho de código.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:03:09.000624+00:00"
+}

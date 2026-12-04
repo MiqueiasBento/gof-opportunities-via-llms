@@ -1,0 +1,95 @@
+{
+  "lote": "projetos_20261204_182628",
+  "inicio_utc": "2026-12-04T21:26:28.660415+00:00",
+  "status": "concluida",
+  "estado_inicial": {
+    "gemini": {
+      "success": 103,
+      "error": 36,
+      "uncertain": 5
+    },
+    "groq": {
+      "success": 144
+    }
+  },
+  "projetos": [
+    {
+      "projeto": 1,
+      "variavel_ambiente": "GEMINI_PROJETO_1",
+      "lote": "projetos_20261204_182628_projeto1",
+      "inicio_utc": "2026-12-04T21:26:29.130952+00:00",
+      "exit_code": 1,
+      "fim_utc": "2026-12-04T21:28:23.757840+00:00",
+      "estado": {
+        "gemini": {
+          "success": 108,
+          "error": 31,
+          "uncertain": 5
+        },
+        "groq": {
+          "success": 144
+        }
+      }
+    },
+    {
+      "projeto": 2,
+      "variavel_ambiente": "GEMINI_PROJETO_2",
+      "lote": "projetos_20261204_182628_projeto2",
+      "inicio_utc": "2026-12-04T21:28:24.378752+00:00",
+      "exit_code": 1,
+      "fim_utc": "2026-12-04T21:36:41.600276+00:00",
+      "estado": {
+        "gemini": {
+          "success": 108,
+          "error": 36
+        },
+        "groq": {
+          "success": 144
+        }
+      }
+    },
+    {
+      "projeto": 3,
+      "variavel_ambiente": "GEMINI_PROJETO_3",
+      "lote": "projetos_20261204_182628_projeto3",
+      "inicio_utc": "2026-12-04T21:36:42.046243+00:00",
+      "exit_code": 1,
+      "fim_utc": "2026-12-04T21:43:54.589544+00:00",
+      "estado": {
+        "gemini": {
+          "success": 130,
+          "error": 14
+        },
+        "groq": {
+          "success": 144
+        }
+      }
+    },
+    {
+      "projeto": 4,
+      "variavel_ambiente": "GEMINI_PROJETO_4",
+      "lote": "projetos_20261204_182628_projeto4",
+      "inicio_utc": "2026-12-04T21:43:54.903548+00:00",
+      "exit_code": 0,
+      "fim_utc": "2026-12-04T21:48:38.473315+00:00",
+      "estado": {
+        "gemini": {
+          "success": 144
+        },
+        "groq": {
+          "success": 144
+        }
+      }
+    }
+  ],
+  "observacao": "Projetos adicionais fornecidos e autorizados pelo usuário. Nenhum valor de chave é registrado. Cada tentativa identifica seu lote; os parâmetros experimentais permanecem os mesmos.",
+  "estado_atual": {
+    "gemini": {
+      "success": 144
+    },
+    "groq": {
+      "success": 144
+    }
+  },
+  "fim_utc": "2026-12-04T21:48:38.701724+00:00"
+}

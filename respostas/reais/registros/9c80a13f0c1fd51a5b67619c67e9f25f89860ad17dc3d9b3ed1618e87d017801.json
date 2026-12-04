@@ -1,0 +1,101 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C07",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P2",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "15cfba0f446ec846bc9a208e4016da14a18a4136cb3829741b14b870f26ec95f",
+  "prompt_sha256": "fdf481e1637dc2eb1a9c12e15cb1bcc2369c0945947e1eba47f0c34238fe0b1e",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO leitor oferece modos compacto e de leitura por grupos. Novos modos de composição serão avaliados sem alterar a validação de largura ou o cliente que exibe as linhas.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C07 {\n    static final class Paragrafo {\n        private final int largura;\n        Paragrafo(int largura) {\n            if (largura < 1) throw new IllegalArgumentException();\n            this.largura = largura;\n        }\n        List<String> distribuir(String texto, String modo) {\n            String[] palavras = texto.trim().split(\" +\");\n            for (String palavra : palavras) {\n                if (palavra.length() > largura) throw new IllegalArgumentException(\"Palavra longa\");\n            }\n            List<String> linhas = new ArrayList<>();\n            if (modo.equals(\"COMPACTO\")) {\n                String linha = \"\";\n                for (String palavra : palavras) {\n                    if (!linha.isEmpty() && linha.length() + 1 + palavra.length() > largura) {\n                        linhas.add(linha);\n                        linha = \"\";\n                    }\n                    linha += (linha.isEmpty() ? \"\" : \" \") + palavra;\n                }\n                linhas.add(linha);\n            } else if (modo.equals(\"LEITURA\")) {\n                List<String> grupo = new ArrayList<>();\n                for (String palavra : palavras) {\n                    String candidato = String.join(\" \", grupo);\n                    if (!grupo.isEmpty() && (grupo.size() == 3\n                            || candidato.length() + 1 + palavra.length() > largura)) {\n                        linhas.add(candidato);\n                        grupo.clear();\n                    }\n                    grupo.add(palavra);\n                }\n                if (!grupo.isEmpty()) linhas.add(String.join(\" \", grupo));\n            } else {\n                throw new IllegalArgumentException(\"Modo desconhecido\");\n            }\n            return linhas;\n        }\n    }\n    public static void main(String[] args) {\n        Paragrafo paragrafo = new Paragrafo(24);\n        String texto = \"A biblioteca abre cedo e recebe novos leitores\";\n        System.out.println(paragrafo.distribuir(texto, \"COMPACTO\"));\n        System.out.println(paragrafo.distribuir(texto, \"LEITURA\"));\n    }\n}\n```\n",
+  "context": "O leitor oferece modos compacto e de leitura por grupos. Novos modos de composição serão avaliados sem alterar a validação de largura ou o cliente que exibe as linhas.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO leitor oferece modos compacto e de leitura por grupos. Novos modos de composição serão avaliados sem alterar a validação de largura ou o cliente que exibe as linhas.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C07 {\n    static final class Paragrafo {\n        private final int largura;\n        Paragrafo(int largura) {\n            if (largura < 1) throw new IllegalArgumentException();\n            this.largura = largura;\n        }\n        List<String> distribuir(String texto, String modo) {\n            String[] palavras = texto.trim().split(\" +\");\n            for (String palavra : palavras) {\n                if (palavra.length() > largura) throw new IllegalArgumentException(\"Palavra longa\");\n            }\n            List<String> linhas = new ArrayList<>();\n            if (modo.equals(\"COMPACTO\")) {\n                String linha = \"\";\n                for (String palavra : palavras) {\n                    if (!linha.isEmpty() && linha.length() + 1 + palavra.length() > largura) {\n                        linhas.add(linha);\n                        linha = \"\";\n                    }\n                    linha += (linha.isEmpty() ? \"\" : \" \") + palavra;\n                }\n                linhas.add(linha);\n            } else if (modo.equals(\"LEITURA\")) {\n                List<String> grupo = new ArrayList<>();\n                for (String palavra : palavras) {\n                    String candidato = String.join(\" \", grupo);\n                    if (!grupo.isEmpty() && (grupo.size() == 3\n                            || candidato.length() + 1 + palavra.length() > largura)) {\n                        linhas.add(candidato);\n                        grupo.clear();\n                    }\n                    grupo.add(palavra);\n                }\n                if (!grupo.isEmpty()) linhas.add(String.join(\" \", grupo));\n            } else {\n                throw new IllegalArgumentException(\"Modo desconhecido\");\n            }\n            return linhas;\n        }\n    }\n    public static void main(String[] args) {\n        Paragrafo paragrafo = new Paragrafo(24);\n        String texto = \"A biblioteca abre cedo e recebe novos leitores\";\n        System.out.println(paragrafo.distribuir(texto, \"COMPACTO\"));\n        System.out.println(paragrafo.distribuir(texto, \"LEITURA\"));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "9c80a13f0c1fd51a5b67619c67e9f25f89860ad17dc3d9b3ed1618e87d017801",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:51:12.167093+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:51:12.167486+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h8m47.380604458s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50927s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:51:12.778708+00:00",
+      "elapsed_seconds": 0.607,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T17:51:14.786485+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h8m44.803544875s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50924s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:51:15.339044+00:00",
+      "elapsed_seconds": 0.543,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T17:51:19.347208+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Strategy.\\n- **Local**: Classe `Paragrafo`, especificamente no método `distribuir`.\\n- **Justificativa**: O método `distribuir` concentra diferentes algoritmos de formatação (modos \\\"COMPACTO\\\" e \\\"LEITURA\\\") selecionados por meio de uma estrutura condicional baseada em uma String. O contexto informa que novos modos de composição serão avaliados, o que exigiria modificações constantes na classe `Paragrafo` (violando o Princípio Aberto/Fechado). A aplicação do Strategy permitiria encapsular cada lógica de distribuição em classes distintas, facilitando a inclusão de novos modos sem alterar a lógica de validação ou o cliente.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 736,\n    \"candidatesTokenCount\": 163,\n    \"totalTokenCount\": 1539,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 736\n      }\n    ],\n    \"thoughtsTokenCount\": 640,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"l_0Sa93WL6mziLMPjqr48As\"\n}\n",
+      "ended_at": "2026-12-04T17:51:28.755244+00:00",
+      "elapsed_seconds": 9.402,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Strategy.\n- **Local**: Classe `Paragrafo`, especificamente no método `distribuir`.\n- **Justificativa**: O método `distribuir` concentra diferentes algoritmos de formatação (modos \"COMPACTO\" e \"LEITURA\") selecionados por meio de uma estrutura condicional baseada em uma String. O contexto informa que novos modos de composição serão avaliados, o que exigiria modificações constantes na classe `Paragrafo` (violando o Princípio Aberto/Fechado). A aplicação do Strategy permitiria encapsular cada lógica de distribuição em classes distintas, facilitando a inclusão de novos modos sem alterar a lógica de validação ou o cliente.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:51:28.755269+00:00"
+}

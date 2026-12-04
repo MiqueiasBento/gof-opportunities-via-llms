@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C14",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P2",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "62614389a36af0002a6258990024a42a0be596c476286ae19806176191b4f2ef",
+  "prompt_sha256": "02f41cc477a67d56b8a32fc1152e4c0a4f3d317a1b910037bd148e7414ace66a",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nCada usuário escolhe quais integrações acompanham remarcações. Calendário, correio e futuros painéis precisam poder entrar e sair do acompanhamento durante a sessão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C14 {\n    static final class Calendario {\n        private LocalDate data;\n        void mover(LocalDate nova) {\n            data = nova;\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    static final class Correio {\n        private final List<String> mensagens = new ArrayList<>();\n        void avisar(String nome, LocalDate data) {\n            mensagens.add(nome + \": \" + data);\n        }\n        int enviadas() {\n            return mensagens.size();\n        }\n    }\n    static final class Compromisso {\n        private final String nome;\n        private LocalDate data;\n        private final Calendario calendario;\n        private final Correio correio;\n        Compromisso(String nome, LocalDate data, Calendario calendario, Correio correio) {\n            this.nome = nome;\n            this.data = data;\n            this.calendario = calendario;\n            this.correio = correio;\n            calendario.mover(data);\n        }\n        void remarcar(LocalDate nova) {\n            if (nova.equals(data)) return;\n            data = nova;\n            calendario.mover(nova);\n            correio.avisar(nome, nova);\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    public static void main(String[] args) {\n        Calendario calendario = new Calendario();\n        Correio correio = new Correio();\n        Compromisso reuniao = new Compromisso(\"Equipe\", LocalDate.of(2026, 10, 1),\n                calendario, correio);\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        System.out.println(reuniao.data());\n        System.out.println(calendario.data());\n        System.out.println(correio.enviadas());\n    }\n}\n```\n",
+  "context": "Cada usuário escolhe quais integrações acompanham remarcações. Calendário, correio e futuros painéis precisam poder entrar e sair do acompanhamento durante a sessão.",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nCada usuário escolhe quais integrações acompanham remarcações. Calendário, correio e futuros painéis precisam poder entrar e sair do acompanhamento durante a sessão.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C14 {\n    static final class Calendario {\n        private LocalDate data;\n        void mover(LocalDate nova) {\n            data = nova;\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    static final class Correio {\n        private final List<String> mensagens = new ArrayList<>();\n        void avisar(String nome, LocalDate data) {\n            mensagens.add(nome + \": \" + data);\n        }\n        int enviadas() {\n            return mensagens.size();\n        }\n    }\n    static final class Compromisso {\n        private final String nome;\n        private LocalDate data;\n        private final Calendario calendario;\n        private final Correio correio;\n        Compromisso(String nome, LocalDate data, Calendario calendario, Correio correio) {\n            this.nome = nome;\n            this.data = data;\n            this.calendario = calendario;\n            this.correio = correio;\n            calendario.mover(data);\n        }\n        void remarcar(LocalDate nova) {\n            if (nova.equals(data)) return;\n            data = nova;\n            calendario.mover(nova);\n            correio.avisar(nome, nova);\n        }\n        LocalDate data() {\n            return data;\n        }\n    }\n    public static void main(String[] args) {\n        Calendario calendario = new Calendario();\n        Correio correio = new Correio();\n        Compromisso reuniao = new Compromisso(\"Equipe\", LocalDate.of(2026, 10, 1),\n                calendario, correio);\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        reuniao.remarcar(LocalDate.of(2026, 10, 2));\n        System.out.println(reuniao.data());\n        System.out.println(calendario.data());\n        System.out.println(correio.enviadas());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "5095e4ca69b6c6c5bd7d6289900ff2309d83d68ed4f2d58d4d41eb76b9d9abcb",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:59:52.528569+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:59:52.528864+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-c1e6928b-2843-48ca-9dbf-e10f5ba4d070\",\"object\":\"chat.completion\",\"created\":1796407193,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** sim  \\n- **Padrão recomendado:** Observer  \\n- **Local:**  \\n  - `Compromisso.remarcar(...)` – ponto onde a mudança de data ocorre.  \\n  - `Calendario` e `Correio` – classes que atualmente são chamadas diretamente por `Compromisso`.  \\n- **Justificativa:**  \\n  O código atual acopla fortemente `Compromisso` a `Calendario` e `Correio`. Quando uma reunião é remarcada, `Compromisso` chama explicitamente `calendario.mover(nova)` e `correio.avisar(nome, nova)`. Isso impede que novos tipos de integração (por exemplo, painéis, notificações push, etc.) sejam adicionados ou removidos dinamicamente durante a sessão, exatamente o que o contexto de uso exige.  \\n\\n  Aplicar o padrão Observer permitiria que `Compromisso` mantivesse apenas uma lista de observadores (`Observer`) e notificasse todos eles quando a data mudasse, sem conhecer a implementação concreta de cada integração. Assim, novos observadores poderiam ser registrados ou desregistrados em tempo de execução, atendendo ao requisito de “entrar e sair do acompanhamento” sem alterar o código de `Compromisso`.  \\n\\n  Portanto, a introdução do padrão Observer é justificável e traz maior flexibilidade e extensibilidade ao sistema.\",\"reasoning\":\"We need to analyze if there's opportunity for GoF pattern. The code has Calendario, Correio, Compromisso. Compromisso holds references to both. When remarcar, it updates both. This is a kind of Observer? But not implemented. Could use Observer pattern to decouple. But currently tight coupling. However, is it justified? The requirement: users choose which integrations follow rescheduling. So dynamic addition/removal of observers. So Observer pattern fits. So opportunity: yes. Pattern recommended: Observer. Local: Compromisso.remarcar triggers notifications to observers; Calendario and Correio could be observers. Justification: decouple Compromisso from specific integrations, allow dynamic subscription. So answer.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.243464416,\"prompt_tokens\":687,\"prompt_time\":0.0453298,\"completion_tokens\":444,\"completion_time\":0.469530954,\"total_tokens\":1131,\"total_time\":0.514860754,\"completion_tokens_details\":{\"reasoning_tokens\":147}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_565badff47\",\"x_groq\":{\"id\":\"req_01m913cvayetbr40r2n50jtf5f\",\"seed\":952093242},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T17:59:53.733879+00:00",
+      "elapsed_seconds": 1.194,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** sim  \n- **Padrão recomendado:** Observer  \n- **Local:**  \n  - `Compromisso.remarcar(...)` – ponto onde a mudança de data ocorre.  \n  - `Calendario` e `Correio` – classes que atualmente são chamadas diretamente por `Compromisso`.  \n- **Justificativa:**  \n  O código atual acopla fortemente `Compromisso` a `Calendario` e `Correio`. Quando uma reunião é remarcada, `Compromisso` chama explicitamente `calendario.mover(nova)` e `correio.avisar(nome, nova)`. Isso impede que novos tipos de integração (por exemplo, painéis, notificações push, etc.) sejam adicionados ou removidos dinamicamente durante a sessão, exatamente o que o contexto de uso exige.  \n\n  Aplicar o padrão Observer permitiria que `Compromisso` mantivesse apenas uma lista de observadores (`Observer`) e notificasse todos eles quando a data mudasse, sem conhecer a implementação concreta de cada integração. Assim, novos observadores poderiam ser registrados ou desregistrados em tempo de execução, atendendo ao requisito de “entrar e sair do acompanhamento” sem alterar o código de `Compromisso`.  \n\n  Portanto, a introdução do padrão Observer é justificável e traz maior flexibilidade e extensibilidade ao sistema.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:59:53.733908+00:00"
+}

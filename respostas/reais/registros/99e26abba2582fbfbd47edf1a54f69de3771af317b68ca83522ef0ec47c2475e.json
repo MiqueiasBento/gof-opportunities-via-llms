@@ -1,0 +1,120 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C17",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "1f70b5957c0e5f532668987acbac9ae5049445f2336c3900d056fbba5bbfa079",
+  "prompt_sha256": "1b508d4f59ded006080568574781635f27c593bd3112c87f80f7f148fc7d9fe4",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.Arrays;\n\npublic class C17 {\n    interface Canal {\n        void gravar(byte[] dados);\n        byte[] ler();\n    }\n    static final class Memoria implements Canal {\n        private byte[] dados = new byte[0];\n        public void gravar(byte[] dados) {\n            this.dados = dados.clone();\n        }\n        public byte[] ler() {\n            return dados.clone();\n        }\n    }\n    static final class Arquivo {\n        private final Canal canal;\n        private final boolean inverter;\n        private final boolean marcar;\n        Arquivo(Canal canal, boolean inverter, boolean marcar) {\n            this.canal = canal;\n            this.inverter = inverter;\n            this.marcar = marcar;\n        }\n        void salvar(byte[] original) {\n            byte[] dados = original.clone();\n            if (inverter) {\n                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];\n            }\n            if (marcar) {\n                dados = Arrays.copyOf(dados, dados.length + 1);\n                dados[dados.length - 1] = 42;\n            }\n            canal.gravar(dados);\n        }\n        byte[] abrir() {\n            byte[] dados = canal.ler();\n            if (marcar) {\n                if (dados.length == 0 || dados[dados.length - 1] != 42)\n                    throw new IllegalStateException(\"Marca inválida\");\n                dados = Arrays.copyOf(dados, dados.length - 1);\n            }\n            if (inverter) {\n                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];\n            }\n            return dados;\n        }\n    }\n    public static void main(String[] args) {\n        Canal canal = new Memoria();\n        Arquivo arquivo = new Arquivo(canal, true, true);\n        arquivo.salvar(new byte[] {10, 20, 30});\n        System.out.println(Arrays.toString(canal.ler()));\n        System.out.println(Arrays.toString(arquivo.abrir()));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.Arrays;\n\npublic class C17 {\n    interface Canal {\n        void gravar(byte[] dados);\n        byte[] ler();\n    }\n    static final class Memoria implements Canal {\n        private byte[] dados = new byte[0];\n        public void gravar(byte[] dados) {\n            this.dados = dados.clone();\n        }\n        public byte[] ler() {\n            return dados.clone();\n        }\n    }\n    static final class Arquivo {\n        private final Canal canal;\n        private final boolean inverter;\n        private final boolean marcar;\n        Arquivo(Canal canal, boolean inverter, boolean marcar) {\n            this.canal = canal;\n            this.inverter = inverter;\n            this.marcar = marcar;\n        }\n        void salvar(byte[] original) {\n            byte[] dados = original.clone();\n            if (inverter) {\n                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];\n            }\n            if (marcar) {\n                dados = Arrays.copyOf(dados, dados.length + 1);\n                dados[dados.length - 1] = 42;\n            }\n            canal.gravar(dados);\n        }\n        byte[] abrir() {\n            byte[] dados = canal.ler();\n            if (marcar) {\n                if (dados.length == 0 || dados[dados.length - 1] != 42)\n                    throw new IllegalStateException(\"Marca inválida\");\n                dados = Arrays.copyOf(dados, dados.length - 1);\n            }\n            if (inverter) {\n                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];\n            }\n            return dados;\n        }\n    }\n    public static void main(String[] args) {\n        Canal canal = new Memoria();\n        Arquivo arquivo = new Arquivo(canal, true, true);\n        arquivo.salvar(new byte[] {10, 20, 30});\n        System.out.println(Arrays.toString(canal.ler()));\n        System.out.println(Arrays.toString(arquivo.abrir()));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "99e26abba2582fbfbd47edf1a54f69de3771af317b68ca83522ef0ec47c2475e",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:06:16.847605+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:06:16.847833+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h53m42.666608379s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50022s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:06:17.408800+00:00",
+      "elapsed_seconds": 0.55,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T18:06:19.421569+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h53m39.916775905s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50019s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:06:20.173272+00:00",
+      "elapsed_seconds": 0.743,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T18:06:24.177067+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h53m35.250645432s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50015s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:06:24.884204+00:00",
+      "elapsed_seconds": 0.685,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T19:58:19.135284+00:00",
+      "collection_batch": "2026-12-04_165617",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Decorator.\\n- **Local**: Classe `Arquivo` e métodos `salvar` e `abrir`.\\n- **Justificativa**: A classe `Arquivo` tenta gerenciar múltiplas responsabilidades de processamento de dados (inversão e marcação) através de sinalizadores booleanos (`inverter`, `marcar`) e estruturas condicionais. Isso viola o Princípio de Responsabilidade Única e torna a combinação de funcionalidades rígida. O padrão Decorator é ideal aqui, pois permitiria envolver o `Canal` com camadas específicas para inversão e marcação, eliminando os condicionais e permitindo que essas funcionalidades sejam compostas dinamicamente e de forma independente.\",\n            \"thoughtSignature\": \"ErcBCrQBAVjVB3vLGmRFu2eB7hUvEPsMPSPE+jG7xqY3nK1cTSxYu4MGFpZl6/0U4WPINO86UKhJEeqFvS/aqLDvo3AQJUZRKn9oQjhdIiBsVns8oREwiU28Hf2e+/Cz6ebAiMc5VE5xl7Kv6DZvitl+L5tIsAcKSplvOBW2lA1PCA73EwGnP+8KfXsINgKFhRMlyU7dF5L2BIMG4Yob+czYH44RDqIKhwaDX2rUQrBvbI8UMA2+vD7C\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 710,\n    \"candidatesTokenCount\": 160,\n    \"totalTokenCount\": 872,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 710\n      }\n    ],\n    \"thoughtsTokenCount\": 2,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"WxsTa_qGJa_UiLMP87fe6Q4\"\n}\n",
+      "ended_at": "2026-12-04T19:58:21.541990+00:00",
+      "elapsed_seconds": 2.4,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Decorator.\n- **Local**: Classe `Arquivo` e métodos `salvar` e `abrir`.\n- **Justificativa**: A classe `Arquivo` tenta gerenciar múltiplas responsabilidades de processamento de dados (inversão e marcação) através de sinalizadores booleanos (`inverter`, `marcar`) e estruturas condicionais. Isso viola o Princípio de Responsabilidade Única e torna a combinação de funcionalidades rígida. O padrão Decorator é ideal aqui, pois permitiria envolver o `Canal` com camadas específicas para inversão e marcação, eliminando os condicionais e permitindo que essas funcionalidades sejam compostas dinamicamente e de forma independente.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T19:58:21.542011+00:00"
+}

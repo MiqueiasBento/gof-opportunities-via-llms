@@ -4,3 +4,5 @@ analise/**/*.csv -text
 *.csv whitespace=cr-at-eol
 # Espaços finais nas respostas brutas fazem parte do texto recebido do modelo.
 respostas/**/*.csv whitespace=cr-at-eol,-blank-at-eol
+# As planilhas de análise também preservam integralmente as respostas originais.
+analise/**/*.csv whitespace=cr-at-eol,-blank-at-eol

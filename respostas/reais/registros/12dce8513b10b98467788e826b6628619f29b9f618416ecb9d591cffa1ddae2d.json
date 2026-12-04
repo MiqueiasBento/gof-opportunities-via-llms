@@ -1,0 +1,158 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C22",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P2",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "2321dbc1cf8fbd651280c7441918d2d3e39e2a4cf2e48f3ec3f8ac0c19987bb8",
+  "prompt_sha256": "811a926c113a4fc29dfac56640f4cd2f43ca88e423db3eaccd99dc1004d2ad18",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa normaliza amostras em Celsius a partir das unidades C, F e K e calcula a média do lote de demonstração.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C22 {\n    static final class Amostra {\n        final double valor;\n        final String unidade;\n        Amostra(double valor, String unidade) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            this.valor = valor;\n            this.unidade = unidade;\n        }\n        double celsius() {\n            switch (unidade) {\n                case \"C\": return valor;\n                case \"F\": return (valor - 32) * 5 / 9;\n                case \"K\": return valor - 273.15;\n                default: throw new IllegalArgumentException(\"Unidade inválida\");\n            }\n        }\n    }\n    static List<Double> converter(List<Amostra> amostras) {\n        List<Double> resultado = new ArrayList<>();\n        for (Amostra amostra : amostras) {\n            double valor = amostra.celsius();\n            if (valor < -273.15) throw new IllegalArgumentException(\"Temperatura impossível\");\n            resultado.add(valor);\n        }\n        return List.copyOf(resultado);\n    }\n    public static void main(String[] args) {\n        List<Amostra> amostras = List.of(new Amostra(0, \"C\"),\n                new Amostra(32, \"F\"), new Amostra(273.15, \"K\"));\n        List<Double> valores = converter(amostras);\n        System.out.println(valores);\n        double soma = 0;\n        for (double valor : valores) soma += valor;\n        System.out.println(\"Média: \" + soma / valores.size());\n    }\n}\n```\n",
+  "context": "O programa normaliza amostras em Celsius a partir das unidades C, F e K e calcula a média do lote de demonstração.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa normaliza amostras em Celsius a partir das unidades C, F e K e calcula a média do lote de demonstração.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C22 {\n    static final class Amostra {\n        final double valor;\n        final String unidade;\n        Amostra(double valor, String unidade) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            this.valor = valor;\n            this.unidade = unidade;\n        }\n        double celsius() {\n            switch (unidade) {\n                case \"C\": return valor;\n                case \"F\": return (valor - 32) * 5 / 9;\n                case \"K\": return valor - 273.15;\n                default: throw new IllegalArgumentException(\"Unidade inválida\");\n            }\n        }\n    }\n    static List<Double> converter(List<Amostra> amostras) {\n        List<Double> resultado = new ArrayList<>();\n        for (Amostra amostra : amostras) {\n            double valor = amostra.celsius();\n            if (valor < -273.15) throw new IllegalArgumentException(\"Temperatura impossível\");\n            resultado.add(valor);\n        }\n        return List.copyOf(resultado);\n    }\n    public static void main(String[] args) {\n        List<Amostra> amostras = List.of(new Amostra(0, \"C\"),\n                new Amostra(32, \"F\"), new Amostra(273.15, \"K\"));\n        List<Double> valores = converter(amostras);\n        System.out.println(valores);\n        double soma = 0;\n        for (double valor : valores) soma += valor;\n        System.out.println(\"Média: \" + soma / valores.size());\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "12dce8513b10b98467788e826b6628619f29b9f618416ecb9d591cffa1ddae2d",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:05:00.984460+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:05:00.984601+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h54m58.536453496s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50098s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:05:01.533892+00:00",
+      "elapsed_seconds": 0.537,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T18:05:03.543229+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h54m55.955027212s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50095s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:05:04.093801+00:00",
+      "elapsed_seconds": 0.541,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T18:05:08.101365+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h54m51.499785s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50091s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:05:08.513968+00:00",
+      "elapsed_seconds": 0.409,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T21:14:06.941404+00:00",
+      "collection_batch": "projetos_20261204_180748_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\",\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:14:07.419941+00:00",
+      "elapsed_seconds": 0.464,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 5,
+      "started_at": "2026-12-04T21:28:52.387961+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 401
+      },
+      "http_status": 401,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 401,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"UNAUTHENTICATED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"ACCESS_TOKEN_TYPE_UNSUPPORTED\",\n        \"metadata\": {\n          \"method\": \"google.ai.generativelanguage.v1beta.GenerativeService.GenerateContent\",\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T21:28:52.850168+00:00",
+      "elapsed_seconds": 0.458,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 6,
+      "started_at": "2026-12-04T21:37:29.703362+00:00",
+      "collection_batch": "projetos_20261204_182628_projeto3",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade:** não.\\n- **Padrão recomendado:** nenhum.\\n- **Local:** não se aplica.\\n- **Justificativa:** O código é simples, funcional e lida com um domínio pequeno e estável (unidades de temperatura C, F e K). Embora o uso de um `switch` dentro do método `celsius()` pudesse sugerir a aplicação do padrão **Strategy** para encapsular as fórmulas de conversão, a complexidade atual não justifica a criação de uma hierarquia de classes ou interfaces. Aplicar um padrão GoF neste cenário introduziria complexidade acidental e verbosidade desnecessária, violando o princípio de simplicidade, dado que não há requisitos de extensibilidade para novas unidades ou algoritmos complexos.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 631,\n    \"candidatesTokenCount\": 162,\n    \"totalTokenCount\": 1495,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 631\n      }\n    ],\n    \"thoughtsTokenCount\": 702,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"mjITa6vQC765xdIPmt-u0Qg\"\n}\n",
+      "ended_at": "2026-12-04T21:37:35.413197+00:00",
+      "elapsed_seconds": 5.702,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não.\n- **Padrão recomendado:** nenhum.\n- **Local:** não se aplica.\n- **Justificativa:** O código é simples, funcional e lida com um domínio pequeno e estável (unidades de temperatura C, F e K). Embora o uso de um `switch` dentro do método `celsius()` pudesse sugerir a aplicação do padrão **Strategy** para encapsular as fórmulas de conversão, a complexidade atual não justifica a criação de uma hierarquia de classes ou interfaces. Aplicar um padrão GoF neste cenário introduziria complexidade acidental e verbosidade desnecessária, violando o princípio de simplicidade, dado que não há requisitos de extensibilidade para novas unidades ou algoritmos complexos.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T21:37:35.413242+00:00"
+}

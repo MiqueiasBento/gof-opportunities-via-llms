@@ -1,0 +1,65 @@
+{
+  "lote": "2026-12-04_172622",
+  "inicio_utc": "2026-12-04T20:26:22.252632+00:00",
+  "status": "encerrada_com_pendencias",
+  "estado_inicial": {
+    "gemini": {
+      "success": 66,
+      "error": 71,
+      "uncertain": 7
+    },
+    "groq": {
+      "success": 144
+    }
+  },
+  "projetos": [
+    {
+      "projeto": 1,
+      "variavel_ambiente": "GEMINI_PROJETO_ADICIONAL_1",
+      "lote": "2026-12-04_172622_projeto1",
+      "inicio_utc": "2026-12-04T20:26:22.404714+00:00",
+      "exit_code": 1,
+      "fim_utc": "2026-12-04T20:27:03.138666+00:00",
+      "estado": {
+        "gemini": {
+          "success": 67,
+          "error": 70,
+          "uncertain": 7
+        },
+        "groq": {
+          "success": 144
+        }
+      }
+    },
+    {
+      "projeto": 2,
+      "variavel_ambiente": "GEMINI_PROJETO_ADICIONAL_2",
+      "lote": "2026-12-04_172622_projeto2",
+      "inicio_utc": "2026-12-04T20:27:03.350252+00:00",
+      "exit_code": 1,
+      "fim_utc": "2026-12-04T20:34:13.645633+00:00",
+      "estado": {
+        "gemini": {
+          "success": 89,
+          "error": 49,
+          "uncertain": 6
+        },
+        "groq": {
+          "success": 144
+        }
+      }
+    }
+  ],
+  "observacao": "Projetos adicionais fornecidos e autorizados pelo usuário. Nenhum valor de chave é registrado. Cada tentativa identifica seu lote; os parâmetros experimentais permanecem os mesmos.",
+  "estado_atual": {
+    "gemini": {
+      "success": 89,
+      "error": 49,
+      "uncertain": 6
+    },
+    "groq": {
+      "success": 144
+    }
+  },
+  "fim_utc": "2026-12-04T20:34:13.859732+00:00"
+}

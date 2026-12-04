@@ -267,3 +267,18 @@ Os argumentos são nomes de variáveis, nunca as chaves. Cada projeto recebe um 
 próprio e usa a retomada normal; cota diária esgotada suspende aquele lote. O
 andamento conjunto fica em `analise/PROJETOS_IDENTIFICADOR_UNICO.json`. O uso de
 projetos diferentes deve constar da descrição da coleta no artigo.
+
+## Avaliação após a coleta concluída
+
+As 288 células atuais foram auditadas e preparadas em
+[`analise/avaliacao_final/`](analise/avaliacao_final/). Consulte
+[`LEIA_ME_AVALIACAO.md`](analise/avaliacao_final/LEIA_ME_AVALIACAO.md) para distribuir
+os três blocos de 32 respostas da repetição 1. O
+[`RELATORIO_PRELIMINAR.md`](analise/avaliacao_final/RELATORIO_PRELIMINAR.md) documenta
+métricas automáticas, denominadores, alternativas condicionais e casos de revisão.
+
+Reprodução local, sem APIs: `python3 preparar_avaliacao.py`. Os formulários humanos
+começam vazios e não são sobrescritos depois de preenchidos. A auditoria mantém
+hashes dos arquivos originais e usa somente as 288 células atuais; os oito erros
+históricos do Gemini 2.5 ficam fora dos resultados. Notas de justificativa e
+julgamentos de localização continuam dependentes de avaliação humana.

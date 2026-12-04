@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C11",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "b0ec411fbb5da2b7203cc7c3170d7610a4bc5e7037dfa7f712262880e670bed0",
+  "prompt_sha256": "00bae5278d7f3f50879b886138b5dc528a8db67d30510f4443932282238959c0",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C11 {\n    static final class Painel {\n        private int livres;\n        void mostrar(int livres) {\n            this.livres = livres;\n        }\n        int livres() {\n            return livres;\n        }\n    }\n    static final class ListaDeEspera {\n        private final List<String> avisos = new ArrayList<>();\n        void conferir(int livres) {\n            if (livres > 0) avisos.add(\"Há vaga disponível\");\n        }\n        int avisos() {\n            return avisos.size();\n        }\n    }\n    static final class Turma {\n        private final int capacidade;\n        private int inscritos;\n        private final Painel painel;\n        private final ListaDeEspera espera;\n        Turma(int capacidade, Painel painel, ListaDeEspera espera) {\n            if (capacidade < 1) throw new IllegalArgumentException();\n            this.capacidade = capacidade;\n            this.painel = painel;\n            this.espera = espera;\n            painel.mostrar(capacidade);\n        }\n        void matricular() {\n            if (inscritos == capacidade) throw new IllegalStateException(\"Sem vaga\");\n            inscritos++;\n            painel.mostrar(capacidade - inscritos);\n            espera.conferir(capacidade - inscritos);\n        }\n        void cancelar() {\n            if (inscritos == 0) throw new IllegalStateException(\"Turma vazia\");\n            inscritos--;\n            painel.mostrar(capacidade - inscritos);\n            espera.conferir(capacidade - inscritos);\n        }\n    }\n    public static void main(String[] args) {\n        Painel painel = new Painel();\n        ListaDeEspera espera = new ListaDeEspera();\n        Turma turma = new Turma(1, painel, espera);\n        turma.matricular();\n        turma.cancelar();\n        System.out.println(\"Vagas: \" + painel.livres());\n        System.out.println(\"Avisos: \" + espera.avisos());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C11 {\n    static final class Painel {\n        private int livres;\n        void mostrar(int livres) {\n            this.livres = livres;\n        }\n        int livres() {\n            return livres;\n        }\n    }\n    static final class ListaDeEspera {\n        private final List<String> avisos = new ArrayList<>();\n        void conferir(int livres) {\n            if (livres > 0) avisos.add(\"Há vaga disponível\");\n        }\n        int avisos() {\n            return avisos.size();\n        }\n    }\n    static final class Turma {\n        private final int capacidade;\n        private int inscritos;\n        private final Painel painel;\n        private final ListaDeEspera espera;\n        Turma(int capacidade, Painel painel, ListaDeEspera espera) {\n            if (capacidade < 1) throw new IllegalArgumentException();\n            this.capacidade = capacidade;\n            this.painel = painel;\n            this.espera = espera;\n            painel.mostrar(capacidade);\n        }\n        void matricular() {\n            if (inscritos == capacidade) throw new IllegalStateException(\"Sem vaga\");\n            inscritos++;\n            painel.mostrar(capacidade - inscritos);\n            espera.conferir(capacidade - inscritos);\n        }\n        void cancelar() {\n            if (inscritos == 0) throw new IllegalStateException(\"Turma vazia\");\n            inscritos--;\n            painel.mostrar(capacidade - inscritos);\n            espera.conferir(capacidade - inscritos);\n        }\n    }\n    public static void main(String[] args) {\n        Painel painel = new Painel();\n        ListaDeEspera espera = new ListaDeEspera();\n        Turma turma = new Turma(1, painel, espera);\n        turma.matricular();\n        turma.cancelar();\n        System.out.println(\"Vagas: \" + painel.livres());\n        System.out.println(\"Avisos: \" + espera.avisos());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "67c0efb3742f01f055eb9272c56a9933a185782ae53efea07b8d6484598b3ab2",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:45:03.993054+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:45:03.993315+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-ce3d3b4d-a05d-474c-92f6-1095c4edc97c\",\"object\":\"chat.completion\",\"created\":1796409906,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** sim  \\n- **Padrão recomendado:** Observer  \\n- **Local:**  \\n  - `Turma.matricular()` e `Turma.cancelar()` (onde o estado da turma é alterado e os objetos `Painel` e `ListaDeEspera` são atualizados)  \\n  - Classes `Painel` e `ListaDeEspera` (seriam observadores)  \\n- **Justificativa:**  \\n  O código atual acopla diretamente a classe `Turma` aos objetos `Painel` e `ListaDeEspera`. Cada vez que a turma é matriculada ou cancelada, `Turma` chama explicitamente `painel.mostrar(...)` e `espera.conferir(...)`. Se futuramente precisarmos adicionar mais tipos de observadores (por exemplo, um e‑mail de notificação, um log de auditoria, etc.), teremos que modificar a classe `Turma` para chamar cada novo objeto, violando o princípio de responsabilidade única e tornando o código mais difícil de manter.  \\n\\n  O padrão **Observer** permite que `Turma` notifique um conjunto de observadores de forma desacoplada: a turma apenas dispara um evento (por exemplo, `vagasAlteradas`) e os observadores registrados recebem a notificação e atualizam seu estado. Isso reduz o acoplamento, facilita a extensão e mantém a classe `Turma` focada apenas na lógica de matrícula/cancelamento.  \\n\\n  Portanto, há uma oportunidade justificável de aplicar o padrão Observer neste cenário.\",\"reasoning\":\"We need to analyze if there's a GoF pattern opportunity. The code has Painel, ListaDeEspera, Turma. Painel shows available spots. ListaDeEspera tracks notifications. Turma updates both. This is a classic Observer pattern: when Turma changes, it notifies observers (Painel, ListaDeEspera). Currently Turma directly calls methods on them. Could refactor to Observer. So opportunity: yes. Pattern recommended: Observer. Local: Turma.matricular, Turma.cancelar, Painel, ListaDeEspera. Justification: tight coupling, need to notify multiple observers. So answer.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.20883246,\"prompt_tokens\":654,\"prompt_time\":0.052374076,\"completion_tokens\":461,\"completion_time\":0.500442777,\"total_tokens\":1115,\"total_time\":0.552816853,\"completion_tokens_details\":{\"reasoning_tokens\":131}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_f102a3179c\",\"x_groq\":{\"id\":\"req_01m915zm98eb481b18s1d0fr0g\",\"seed\":2094436009},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:45:05.050158+00:00",
+      "elapsed_seconds": 1.05,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** sim  \n- **Padrão recomendado:** Observer  \n- **Local:**  \n  - `Turma.matricular()` e `Turma.cancelar()` (onde o estado da turma é alterado e os objetos `Painel` e `ListaDeEspera` são atualizados)  \n  - Classes `Painel` e `ListaDeEspera` (seriam observadores)  \n- **Justificativa:**  \n  O código atual acopla diretamente a classe `Turma` aos objetos `Painel` e `ListaDeEspera`. Cada vez que a turma é matriculada ou cancelada, `Turma` chama explicitamente `painel.mostrar(...)` e `espera.conferir(...)`. Se futuramente precisarmos adicionar mais tipos de observadores (por exemplo, um e‑mail de notificação, um log de auditoria, etc.), teremos que modificar a classe `Turma` para chamar cada novo objeto, violando o princípio de responsabilidade única e tornando o código mais difícil de manter.  \n\n  O padrão **Observer** permite que `Turma` notifique um conjunto de observadores de forma desacoplada: a turma apenas dispara um evento (por exemplo, `vagasAlteradas`) e os observadores registrados recebem a notificação e atualizam seu estado. Isso reduz o acoplamento, facilita a extensão e mantém a classe `Turma` focada apenas na lógica de matrícula/cancelamento.  \n\n  Portanto, há uma oportunidade justificável de aplicar o padrão Observer neste cenário.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:45:05.050205+00:00"
+}

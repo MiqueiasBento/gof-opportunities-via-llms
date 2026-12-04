@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C05",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "4d2b6a9f05773d2cf11facde56f6c632f1072d0b03d320f479a48d5dfde8dedd",
+  "prompt_sha256": "87c2c027442b522c28f675c0d07bb8b25d094f77d242552798fa47553764e1f7",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;\n\npublic class C05 {\n    static final class Candidato {\n        final String nome;\n        final int nota;\n        final int renda;\n        Candidato(String nome, int nota, int renda) {\n            if (nota < 0 || renda < 0) throw new IllegalArgumentException();\n            this.nome = nome;\n            this.nota = nota;\n            this.renda = renda;\n        }\n        public String toString() {\n            return nome;\n        }\n    }\n\n    static final class Selecao {\n        List<Candidato> selecionar(List<Candidato> inscritos, String edital, int vagas) {\n            if (vagas < 1) throw new IllegalArgumentException(\"Vagas inválidas\");\n            List<Candidato> classificados = new ArrayList<>(inscritos);\n            if (edital.equals(\"MERITO\")) {\n                classificados.sort(Comparator.comparingInt((Candidato c) -> c.nota)\n                        .reversed().thenComparing(c -> c.nome));\n            } else if (edital.equals(\"SOCIAL\")) {\n                classificados.removeIf(c -> c.renda > 2000);\n                classificados.sort(Comparator.comparingInt((Candidato c) -> c.renda)\n                        .thenComparing(Comparator.comparingInt((Candidato c) -> c.nota).reversed())\n                        .thenComparing(c -> c.nome));\n            } else if (edital.equals(\"MISTO\")) {\n                classificados.removeIf(c -> c.nota < 60);\n                classificados.sort(Comparator.comparingInt((Candidato c) ->\n                        c.nota * 100 - c.renda / 10).reversed().thenComparing(c -> c.nome));\n            } else {\n                throw new IllegalArgumentException(\"Edital desconhecido\");\n            }\n            return List.copyOf(classificados.subList(0, Math.min(vagas, classificados.size())));\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Candidato> inscritos = List.of(new Candidato(\"Ana\", 90, 3500),\n                new Candidato(\"Bia\", 80, 900), new Candidato(\"Caio\", 70, 500));\n        Selecao selecao = new Selecao();\n        for (String edital : List.of(\"MERITO\", \"SOCIAL\", \"MISTO\")) {\n            System.out.println(edital + \": \" + selecao.selecionar(inscritos, edital, 2));\n        }\n        System.out.println(\"Inscritos preservados: \" + inscritos.size());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;\n\npublic class C05 {\n    static final class Candidato {\n        final String nome;\n        final int nota;\n        final int renda;\n        Candidato(String nome, int nota, int renda) {\n            if (nota < 0 || renda < 0) throw new IllegalArgumentException();\n            this.nome = nome;\n            this.nota = nota;\n            this.renda = renda;\n        }\n        public String toString() {\n            return nome;\n        }\n    }\n\n    static final class Selecao {\n        List<Candidato> selecionar(List<Candidato> inscritos, String edital, int vagas) {\n            if (vagas < 1) throw new IllegalArgumentException(\"Vagas inválidas\");\n            List<Candidato> classificados = new ArrayList<>(inscritos);\n            if (edital.equals(\"MERITO\")) {\n                classificados.sort(Comparator.comparingInt((Candidato c) -> c.nota)\n                        .reversed().thenComparing(c -> c.nome));\n            } else if (edital.equals(\"SOCIAL\")) {\n                classificados.removeIf(c -> c.renda > 2000);\n                classificados.sort(Comparator.comparingInt((Candidato c) -> c.renda)\n                        .thenComparing(Comparator.comparingInt((Candidato c) -> c.nota).reversed())\n                        .thenComparing(c -> c.nome));\n            } else if (edital.equals(\"MISTO\")) {\n                classificados.removeIf(c -> c.nota < 60);\n                classificados.sort(Comparator.comparingInt((Candidato c) ->\n                        c.nota * 100 - c.renda / 10).reversed().thenComparing(c -> c.nome));\n            } else {\n                throw new IllegalArgumentException(\"Edital desconhecido\");\n            }\n            return List.copyOf(classificados.subList(0, Math.min(vagas, classificados.size())));\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Candidato> inscritos = List.of(new Candidato(\"Ana\", 90, 3500),\n                new Candidato(\"Bia\", 80, 900), new Candidato(\"Caio\", 70, 500));\n        Selecao selecao = new Selecao();\n        for (String edital : List.of(\"MERITO\", \"SOCIAL\", \"MISTO\")) {\n            System.out.println(edital + \": \" + selecao.selecionar(inscritos, edital, 2));\n        }\n        System.out.println(\"Inscritos preservados: \" + inscritos.size());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "b2ec687d77546c88561dba4c14f8bbce9f69ccfd85e6426b52fd5e747c996f8a",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:57:13.400404+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:57:13.400634+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-501a0894-e260-4db2-ad36-93509eacf904\",\"object\":\"chat.completion\",\"created\":1796407034,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** método `selecionar` da classe `Selecao` (e a verificação de `edital` dentro dele)  \\n- **Justificativa:**  \\n  O método `selecionar` contém apenas três variantes de ordenação e filtragem de candidatos, cada uma ligada a um valor literal de `edital`. Embora a estrutura de `if‑else` possa ser substituída por um padrão *Strategy*, a lógica é simples, de curta duração e não há evidências de que o código precisará ser estendido, alterado ou reutilizado em outros contextos. A introdução de um padrão de projeto adicionaria complexidade desnecessária (interfaces, classes concretas, fábrica de estratégias) sem melhorar a clareza, a manutenibilidade ou a extensibilidade do código atual. Portanto, não há justificativa suficiente para aplicar um novo padrão GoF neste trecho.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. Code has selection logic with different strategies based on edital string. Could use Strategy pattern. But is it justified? The code uses if-else chain; could be refactored. But is it necessary? It's a single method with simple logic. Might be overkill. So inconclusivo? Probably no pattern needed. Provide recommendation none.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.241802809,\"prompt_tokens\":786,\"prompt_time\":0.048888492,\"completion_tokens\":292,\"completion_time\":0.3179953,\"total_tokens\":1078,\"total_time\":0.366883792,\"completion_tokens_details\":{\"reasoning_tokens\":82}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_ef00694abe\",\"x_groq\":{\"id\":\"req_01m9137zy9e4rav0x40e424cw2\",\"seed\":1491996607},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T17:57:14.412979+00:00",
+      "elapsed_seconds": 1.009,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** método `selecionar` da classe `Selecao` (e a verificação de `edital` dentro dele)  \n- **Justificativa:**  \n  O método `selecionar` contém apenas três variantes de ordenação e filtragem de candidatos, cada uma ligada a um valor literal de `edital`. Embora a estrutura de `if‑else` possa ser substituída por um padrão *Strategy*, a lógica é simples, de curta duração e não há evidências de que o código precisará ser estendido, alterado ou reutilizado em outros contextos. A introdução de um padrão de projeto adicionaria complexidade desnecessária (interfaces, classes concretas, fábrica de estratégias) sem melhorar a clareza, a manutenibilidade ou a extensibilidade do código atual. Portanto, não há justificativa suficiente para aplicar um novo padrão GoF neste trecho.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:57:14.413007+00:00"
+}

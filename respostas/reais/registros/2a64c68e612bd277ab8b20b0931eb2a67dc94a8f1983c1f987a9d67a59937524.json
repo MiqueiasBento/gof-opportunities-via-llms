@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C24",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P2",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "be761d02467dc5d98256fea0df09a844e74bb4b4c0d0c15c1098b41332a5d3c7",
+  "prompt_sha256": "5cce931d1cf408acbdaf92eaf7a378ce4e869090de71aec28a91d51d270d6f27",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa corrige uma sequência de alternativas para uma prova objetiva. Cada questão informa a alternativa esperada e seu peso; a saída lista pontuação e posições dos erros.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C24 {\n    static final class Questao {\n        final char resposta;\n        final int peso;\n        Questao(char resposta, int peso) {\n            if (resposta < 'A' || resposta > 'E' || peso < 1) throw new IllegalArgumentException();\n            this.resposta = resposta;\n            this.peso = peso;\n        }\n    }\n    static final class Correcao {\n        final int pontos;\n        final int maximo;\n        final List<Integer> erros;\n        Correcao(int pontos, int maximo, List<Integer> erros) {\n            this.pontos = pontos;\n            this.maximo = maximo;\n            this.erros = List.copyOf(erros);\n        }\n    }\n    static Correcao corrigir(List<Questao> prova, String respostas) {\n        if (prova.size() != respostas.length()) throw new IllegalArgumentException(\"Tamanho\");\n        int pontos = 0;\n        int maximo = 0;\n        List<Integer> erros = new ArrayList<>();\n        for (int i = 0; i < prova.size(); i++) {\n            Questao questao = prova.get(i);\n            maximo += questao.peso;\n            if (Character.toUpperCase(respostas.charAt(i)) == questao.resposta)\n                pontos += questao.peso;\n            else erros.add(i + 1);\n        }\n        return new Correcao(pontos, maximo, erros);\n    }\n    public static void main(String[] args) {\n        List<Questao> prova = List.of(new Questao('A', 2), new Questao('B', 3),\n                new Questao('C', 5));\n        Correcao resultado = corrigir(prova, \"adc\");\n        System.out.println(resultado.pontos + \"/\" + resultado.maximo);\n        System.out.println(resultado.erros);\n    }\n}\n```\n",
+  "context": "O programa corrige uma sequência de alternativas para uma prova objetiva. Cada questão informa a alternativa esperada e seu peso; a saída lista pontuação e posições dos erros.",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa corrige uma sequência de alternativas para uma prova objetiva. Cada questão informa a alternativa esperada e seu peso; a saída lista pontuação e posições dos erros.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C24 {\n    static final class Questao {\n        final char resposta;\n        final int peso;\n        Questao(char resposta, int peso) {\n            if (resposta < 'A' || resposta > 'E' || peso < 1) throw new IllegalArgumentException();\n            this.resposta = resposta;\n            this.peso = peso;\n        }\n    }\n    static final class Correcao {\n        final int pontos;\n        final int maximo;\n        final List<Integer> erros;\n        Correcao(int pontos, int maximo, List<Integer> erros) {\n            this.pontos = pontos;\n            this.maximo = maximo;\n            this.erros = List.copyOf(erros);\n        }\n    }\n    static Correcao corrigir(List<Questao> prova, String respostas) {\n        if (prova.size() != respostas.length()) throw new IllegalArgumentException(\"Tamanho\");\n        int pontos = 0;\n        int maximo = 0;\n        List<Integer> erros = new ArrayList<>();\n        for (int i = 0; i < prova.size(); i++) {\n            Questao questao = prova.get(i);\n            maximo += questao.peso;\n            if (Character.toUpperCase(respostas.charAt(i)) == questao.resposta)\n                pontos += questao.peso;\n            else erros.add(i + 1);\n        }\n        return new Correcao(pontos, maximo, erros);\n    }\n    public static void main(String[] args) {\n        List<Questao> prova = List.of(new Questao('A', 2), new Questao('B', 3),\n                new Questao('C', 5));\n        Correcao resultado = corrigir(prova, \"adc\");\n        System.out.println(resultado.pontos + \"/\" + resultado.maximo);\n        System.out.println(resultado.erros);\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "2a64c68e612bd277ab8b20b0931eb2a67dc94a8f1983c1f987a9d67a59937524",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:03:34.734456+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:03:34.734721+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-8816eea0-5ad4-4617-846d-8acc4e1254af\",\"object\":\"chat.completion\",\"created\":1796407415,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** todo o código  \\n- **Justificativa:**  \\n  O trecho analisado implementa apenas a lógica de correção de uma prova: valida entrada, percorre a lista de questões, acumula pontos e registra erros. O código é curto, direto e não apresenta acoplamento entre componentes que justifique a introdução de um padrão de projeto. Não há necessidade de abstrair a criação de objetos (Factory), de encapsular comportamentos que mudam (Strategy), de estruturar objetos em hierarquias (Composite), nem de gerenciar dependências (Dependency Injection). Todas as responsabilidades estão concentradas em métodos estáticos simples e em classes de dados imutáveis (`Questao`, `Correcao`). Portanto, nenhuma das 23 classes de padrões GoF se aplica de forma justificável ao contexto atual.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. Code is simple. Maybe Builder? No. Strategy? No. Template Method? No. Decorator? No. Observer? No. Factory? No. Singleton? No. Command? No. Iterator? Already using List. Maybe use Iterator pattern? Not needed. Maybe use Composite? No. So likely no pattern needed. Provide recommendation: none.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.205411485,\"prompt_tokens\":686,\"prompt_time\":0.035868746,\"completion_tokens\":279,\"completion_time\":0.301541727,\"total_tokens\":965,\"total_time\":0.337410473,\"completion_tokens_details\":{\"reasoning_tokens\":84}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_816fc87d18\",\"x_groq\":{\"id\":\"req_01m913kmadeg7b6j3s44rwb2eh\",\"seed\":1516627392},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:03:35.627922+00:00",
+      "elapsed_seconds": 0.882,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** todo o código  \n- **Justificativa:**  \n  O trecho analisado implementa apenas a lógica de correção de uma prova: valida entrada, percorre a lista de questões, acumula pontos e registra erros. O código é curto, direto e não apresenta acoplamento entre componentes que justifique a introdução de um padrão de projeto. Não há necessidade de abstrair a criação de objetos (Factory), de encapsular comportamentos que mudam (Strategy), de estruturar objetos em hierarquias (Composite), nem de gerenciar dependências (Dependency Injection). Todas as responsabilidades estão concentradas em métodos estáticos simples e em classes de dados imutáveis (`Questao`, `Correcao`). Portanto, nenhuma das 23 classes de padrões GoF se aplica de forma justificável ao contexto atual.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:03:35.627948+00:00"
+}

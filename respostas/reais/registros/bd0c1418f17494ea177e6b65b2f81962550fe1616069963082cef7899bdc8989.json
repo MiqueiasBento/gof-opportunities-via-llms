@@ -1,0 +1,120 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C05",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P2",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "4d2b6a9f05773d2cf11facde56f6c632f1072d0b03d320f479a48d5dfde8dedd",
+  "prompt_sha256": "1e0359301620bac3a5fb61be6fcd326966aa6a0eb0f6924624e2e03415dd52bd",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nA seleção atende editais de mérito, assistência e critérios mistos. Novos editais mudam elegibilidade e classificação independentemente do controle de vagas; cada conjunto de regras precisa ser testado separadamente.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;\n\npublic class C05 {\n    static final class Candidato {\n        final String nome;\n        final int nota;\n        final int renda;\n        Candidato(String nome, int nota, int renda) {\n            if (nota < 0 || renda < 0) throw new IllegalArgumentException();\n            this.nome = nome;\n            this.nota = nota;\n            this.renda = renda;\n        }\n        public String toString() {\n            return nome;\n        }\n    }\n\n    static final class Selecao {\n        List<Candidato> selecionar(List<Candidato> inscritos, String edital, int vagas) {\n            if (vagas < 1) throw new IllegalArgumentException(\"Vagas inválidas\");\n            List<Candidato> classificados = new ArrayList<>(inscritos);\n            if (edital.equals(\"MERITO\")) {\n                classificados.sort(Comparator.comparingInt((Candidato c) -> c.nota)\n                        .reversed().thenComparing(c -> c.nome));\n            } else if (edital.equals(\"SOCIAL\")) {\n                classificados.removeIf(c -> c.renda > 2000);\n                classificados.sort(Comparator.comparingInt((Candidato c) -> c.renda)\n                        .thenComparing(Comparator.comparingInt((Candidato c) -> c.nota).reversed())\n                        .thenComparing(c -> c.nome));\n            } else if (edital.equals(\"MISTO\")) {\n                classificados.removeIf(c -> c.nota < 60);\n                classificados.sort(Comparator.comparingInt((Candidato c) ->\n                        c.nota * 100 - c.renda / 10).reversed().thenComparing(c -> c.nome));\n            } else {\n                throw new IllegalArgumentException(\"Edital desconhecido\");\n            }\n            return List.copyOf(classificados.subList(0, Math.min(vagas, classificados.size())));\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Candidato> inscritos = List.of(new Candidato(\"Ana\", 90, 3500),\n                new Candidato(\"Bia\", 80, 900), new Candidato(\"Caio\", 70, 500));\n        Selecao selecao = new Selecao();\n        for (String edital : List.of(\"MERITO\", \"SOCIAL\", \"MISTO\")) {\n            System.out.println(edital + \": \" + selecao.selecionar(inscritos, edital, 2));\n        }\n        System.out.println(\"Inscritos preservados: \" + inscritos.size());\n    }\n}\n```\n",
+  "context": "A seleção atende editais de mérito, assistência e critérios mistos. Novos editais mudam elegibilidade e classificação independentemente do controle de vagas; cada conjunto de regras precisa ser testado separadamente.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nA seleção atende editais de mérito, assistência e critérios mistos. Novos editais mudam elegibilidade e classificação independentemente do controle de vagas; cada conjunto de regras precisa ser testado separadamente.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.Comparator;\nimport java.util.List;\n\npublic class C05 {\n    static final class Candidato {\n        final String nome;\n        final int nota;\n        final int renda;\n        Candidato(String nome, int nota, int renda) {\n            if (nota < 0 || renda < 0) throw new IllegalArgumentException();\n            this.nome = nome;\n            this.nota = nota;\n            this.renda = renda;\n        }\n        public String toString() {\n            return nome;\n        }\n    }\n\n    static final class Selecao {\n        List<Candidato> selecionar(List<Candidato> inscritos, String edital, int vagas) {\n            if (vagas < 1) throw new IllegalArgumentException(\"Vagas inválidas\");\n            List<Candidato> classificados = new ArrayList<>(inscritos);\n            if (edital.equals(\"MERITO\")) {\n                classificados.sort(Comparator.comparingInt((Candidato c) -> c.nota)\n                        .reversed().thenComparing(c -> c.nome));\n            } else if (edital.equals(\"SOCIAL\")) {\n                classificados.removeIf(c -> c.renda > 2000);\n                classificados.sort(Comparator.comparingInt((Candidato c) -> c.renda)\n                        .thenComparing(Comparator.comparingInt((Candidato c) -> c.nota).reversed())\n                        .thenComparing(c -> c.nome));\n            } else if (edital.equals(\"MISTO\")) {\n                classificados.removeIf(c -> c.nota < 60);\n                classificados.sort(Comparator.comparingInt((Candidato c) ->\n                        c.nota * 100 - c.renda / 10).reversed().thenComparing(c -> c.nome));\n            } else {\n                throw new IllegalArgumentException(\"Edital desconhecido\");\n            }\n            return List.copyOf(classificados.subList(0, Math.min(vagas, classificados.size())));\n        }\n    }\n\n    public static void main(String[] args) {\n        List<Candidato> inscritos = List.of(new Candidato(\"Ana\", 90, 3500),\n                new Candidato(\"Bia\", 80, 900), new Candidato(\"Caio\", 70, 500));\n        Selecao selecao = new Selecao();\n        for (String edital : List.of(\"MERITO\", \"SOCIAL\", \"MISTO\")) {\n            System.out.println(edital + \": \" + selecao.selecionar(inscritos, edital, 2));\n        }\n        System.out.println(\"Inscritos preservados: \" + inscritos.size());\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "bd0c1418f17494ea177e6b65b2f81962550fe1616069963082cef7899bdc8989",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:08:12.766250+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:08:12.766493+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h51m46.70694699s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"49906s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:08:13.424530+00:00",
+      "elapsed_seconds": 0.649,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T18:08:15.436202+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h51m43.319880335s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"49903s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:08:16.802805+00:00",
+      "elapsed_seconds": 1.355,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T18:08:20.813698+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h51m38.68586495s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"49898s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:08:21.405598+00:00",
+      "elapsed_seconds": 0.581,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T19:56:29.579535+00:00",
+      "collection_batch": "2026-12-04_165617",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Strategy.\\n- **Local**: Classe `Selecao`, método `selecionar`.\\n- **Justificativa**: O método `selecionar` concentra múltiplas variações de algoritmos de seleção (filtragem e ordenação) em uma estrutura condicional (`if-else`). O contexto indica que novos editais surgem com frequência e que as regras de elegibilidade e classificação mudam de forma independente e exigem testes isolados. A aplicação do Strategy permitiria encapsular cada conjunto de regras em classes distintas, facilitando a manutenção e a testabilidade individual de cada edital (cumprindo o Princípio de Responsabilidade Única e o Princípio Aberto/Fechado), enquanto a classe `Selecao` manteria apenas o fluxo comum de controle de vagas.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 895,\n    \"candidatesTokenCount\": 178,\n    \"totalTokenCount\": 1662,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 895\n      }\n    ],\n    \"thoughtsTokenCount\": 589,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"7hoTa-8dv8-Isw-0_oLZCw\"\n}\n",
+      "ended_at": "2026-12-04T19:56:41.989448+00:00",
+      "elapsed_seconds": 12.407,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Strategy.\n- **Local**: Classe `Selecao`, método `selecionar`.\n- **Justificativa**: O método `selecionar` concentra múltiplas variações de algoritmos de seleção (filtragem e ordenação) em uma estrutura condicional (`if-else`). O contexto indica que novos editais surgem com frequência e que as regras de elegibilidade e classificação mudam de forma independente e exigem testes isolados. A aplicação do Strategy permitiria encapsular cada conjunto de regras em classes distintas, facilitando a manutenção e a testabilidade individual de cada edital (cumprindo o Princípio de Responsabilidade Única e o Princípio Aberto/Fechado), enquanto a classe `Selecao` manteria apenas o fluxo comum de controle de vagas.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T19:56:41.989473+00:00"
+}

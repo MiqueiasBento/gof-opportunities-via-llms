@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C19",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P2",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "e9d4325ef967c97071b4a0dc781686e19f8977751e46f7c09f3932019a64d264",
+  "prompt_sha256": "0a9b8c5b6adf180e4081bd1d59f9406c83a06c36f0c792746f2a5823a867af88",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa consulta reservas de um quarto, calcula noites e valor e verifica se intervalos se sobrepõem. A saída é textual; saída e entrada no mesmo dia não ocupam a mesma noite.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C19 {\n    static final class Hospedagem {\n        final String hospede;\n        final LocalDate entrada;\n        final LocalDate saida;\n        final int diaria;\n        Hospedagem(String hospede, LocalDate entrada, LocalDate saida, int diaria) {\n            if (!saida.isAfter(entrada) || diaria <= 0) throw new IllegalArgumentException();\n            this.hospede = hospede;\n            this.entrada = entrada;\n            this.saida = saida;\n            this.diaria = diaria;\n        }\n        long noites() {\n            return ChronoUnit.DAYS.between(entrada, saida);\n        }\n        long valor() {\n            return noites() * diaria;\n        }\n        boolean sobrepoe(Hospedagem outra) {\n            return entrada.isBefore(outra.saida) && outra.entrada.isBefore(saida);\n        }\n    }\n    static boolean disponivel(List<Hospedagem> agenda, Hospedagem pedido) {\n        for (Hospedagem reserva : agenda) {\n            if (reserva.sobrepoe(pedido)) return false;\n        }\n        return true;\n    }\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 6, 1);\n        Hospedagem ana = new Hospedagem(\"Ana\", inicio, inicio.plusDays(2), 15000);\n        Hospedagem bia = new Hospedagem(\"Bia\", inicio.plusDays(2), inicio.plusDays(4), 15000);\n        Hospedagem caio = new Hospedagem(\"Caio\", inicio.plusDays(1), inicio.plusDays(3), 15000);\n        List<Hospedagem> agenda = List.of(ana);\n        System.out.println(\"Noites: \" + ana.noites());\n        System.out.println(\"Centavos: \" + ana.valor());\n        System.out.println(\"Bia: \" + disponivel(agenda, bia));\n        System.out.println(\"Caio: \" + disponivel(agenda, caio));\n    }\n}\n```\n",
+  "context": "O programa consulta reservas de um quarto, calcula noites e valor e verifica se intervalos se sobrepõem. A saída é textual; saída e entrada no mesmo dia não ocupam a mesma noite.",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa consulta reservas de um quarto, calcula noites e valor e verifica se intervalos se sobrepõem. A saída é textual; saída e entrada no mesmo dia não ocupam a mesma noite.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C19 {\n    static final class Hospedagem {\n        final String hospede;\n        final LocalDate entrada;\n        final LocalDate saida;\n        final int diaria;\n        Hospedagem(String hospede, LocalDate entrada, LocalDate saida, int diaria) {\n            if (!saida.isAfter(entrada) || diaria <= 0) throw new IllegalArgumentException();\n            this.hospede = hospede;\n            this.entrada = entrada;\n            this.saida = saida;\n            this.diaria = diaria;\n        }\n        long noites() {\n            return ChronoUnit.DAYS.between(entrada, saida);\n        }\n        long valor() {\n            return noites() * diaria;\n        }\n        boolean sobrepoe(Hospedagem outra) {\n            return entrada.isBefore(outra.saida) && outra.entrada.isBefore(saida);\n        }\n    }\n    static boolean disponivel(List<Hospedagem> agenda, Hospedagem pedido) {\n        for (Hospedagem reserva : agenda) {\n            if (reserva.sobrepoe(pedido)) return false;\n        }\n        return true;\n    }\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 6, 1);\n        Hospedagem ana = new Hospedagem(\"Ana\", inicio, inicio.plusDays(2), 15000);\n        Hospedagem bia = new Hospedagem(\"Bia\", inicio.plusDays(2), inicio.plusDays(4), 15000);\n        Hospedagem caio = new Hospedagem(\"Caio\", inicio.plusDays(1), inicio.plusDays(3), 15000);\n        List<Hospedagem> agenda = List.of(ana);\n        System.out.println(\"Noites: \" + ana.noites());\n        System.out.println(\"Centavos: \" + ana.valor());\n        System.out.println(\"Bia: \" + disponivel(agenda, bia));\n        System.out.println(\"Caio: \" + disponivel(agenda, caio));\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "382d347f4b41851553174e2881aabecba554c86484f3f57058ffe935db5c0163",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:46:21.861121+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:46:21.861366+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-8a8e9db7-dcfc-4819-8679-7d9a9e56547f\",\"object\":\"chat.completion\",\"created\":1796406383,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade**: não  \\n- **Padrão recomendado**: nenhum  \\n- **Local**: não se aplica  \\n- **Justificativa**:  \\n  O código implementa apenas uma entidade `Hospedagem` com métodos simples de cálculo de noites, valor e verificação de sobreposição, além de uma função utilitária `disponivel` que percorre uma lista de reservas.  \\n  Não há evidências de complexidade que justifiquem a introdução de um padrão GoF:  \\n  - Não há necessidade de criar objetos de forma flexível (Factory, Builder).  \\n  - Não há comportamento que precise ser alterado em tempo de execução (Strategy, State).  \\n  - Não há hierarquia de objetos que se beneficiaria de composição (Composite).  \\n  - Não há necessidade de separar a lógica de cálculo de valor de outras responsabilidades (Decorator, Template Method).  \\n  - O código já utiliza a API de coleções padrão (`List`) e não requer um iterador customizado.  \\n  Portanto, o código atual é suficientemente simples e direto; introduzir um padrão GoF seria excessivo e não traria benefícios claros de manutenção ou extensibilidade.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code is simple. Maybe Strategy for calculation? But not needed. Maybe Observer? No. Maybe Decorator? No. Maybe Template Method? No. Maybe Factory? No. Maybe Builder? No. Maybe Command? No. Maybe State? No. Maybe Iterator? Already using List. Maybe Composite? No. So likely no pattern needed. Provide recommendation: none.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.2079715,\"prompt_tokens\":741,\"prompt_time\":0.040003481,\"completion_tokens\":341,\"completion_time\":0.372144132,\"total_tokens\":1082,\"total_time\":0.412147613,\"completion_tokens_details\":{\"reasoning_tokens\":88}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_1d46a73b8b\",\"x_groq\":{\"id\":\"req_01m912m3tqe7zv9v5eq1n9xf5b\",\"seed\":316264979},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T17:46:23.090771+00:00",
+      "elapsed_seconds": 1.22,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: não  \n- **Padrão recomendado**: nenhum  \n- **Local**: não se aplica  \n- **Justificativa**:  \n  O código implementa apenas uma entidade `Hospedagem` com métodos simples de cálculo de noites, valor e verificação de sobreposição, além de uma função utilitária `disponivel` que percorre uma lista de reservas.  \n  Não há evidências de complexidade que justifiquem a introdução de um padrão GoF:  \n  - Não há necessidade de criar objetos de forma flexível (Factory, Builder).  \n  - Não há comportamento que precise ser alterado em tempo de execução (Strategy, State).  \n  - Não há hierarquia de objetos que se beneficiaria de composição (Composite).  \n  - Não há necessidade de separar a lógica de cálculo de valor de outras responsabilidades (Decorator, Template Method).  \n  - O código já utiliza a API de coleções padrão (`List`) e não requer um iterador customizado.  \n  Portanto, o código atual é suficientemente simples e direto; introduzir um padrão GoF seria excessivo e não traria benefícios claros de manutenção ou extensibilidade.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:46:23.090798+00:00"
+}

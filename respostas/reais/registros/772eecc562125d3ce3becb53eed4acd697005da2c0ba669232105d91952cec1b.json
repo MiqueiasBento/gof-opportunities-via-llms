@@ -1,0 +1,120 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C04",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P2",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "94abefde9d993522bc923185b61e8062a3c6c597128a6bf531e862cfe56af019",
+  "prompt_sha256": "9101262447a4c1925a8401a4b07d69b4e8113e5128ef40c4a64086e18bba8710",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa recebe empréstimos já devolvidos, compara as datas previstas e efetivas e produz um resumo textual com a situação de cada devolução e o total de dias de atraso. Os exemplos de entrada estão no método main.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C04 {\n    static final class Emprestimo {\n        final String titulo;\n        final LocalDate retirada;\n        final LocalDate devolucaoPrevista;\n        final LocalDate devolucaoReal;\n\n        Emprestimo(String titulo, LocalDate retirada,\n                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {\n            if (titulo == null || titulo.isBlank() || retirada == null\n                    || devolucaoPrevista == null || devolucaoReal == null) {\n                throw new IllegalArgumentException(\"Dados ausentes\");\n            }\n            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {\n                throw new IllegalArgumentException(\"Datas invalidas\");\n            }\n            this.titulo = titulo;\n            this.retirada = retirada;\n            this.devolucaoPrevista = devolucaoPrevista;\n            this.devolucaoReal = devolucaoReal;\n        }\n\n        long diasDeAtraso() {\n            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));\n        }\n\n        String situacao() {\n            if (devolucaoReal.isBefore(devolucaoPrevista)) {\n                return \"Antecipada\";\n            }\n            if (devolucaoReal.equals(devolucaoPrevista)) {\n                return \"No prazo\";\n            }\n            return \"Atrasada\";\n        }\n    }\n\n    static String resumir(List<Emprestimo> emprestimos) {\n        StringBuilder texto = new StringBuilder();\n        long totalDias = 0;\n        for (Emprestimo emprestimo : emprestimos) {\n            totalDias += emprestimo.diasDeAtraso();\n            texto.append(emprestimo.titulo).append(\": \")\n                    .append(emprestimo.situacao()).append('\\n');\n        }\n        return texto.append(\"Dias de atraso: \").append(totalDias).toString();\n    }\n\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 3, 1);\n        LocalDate limite = inicio.plusDays(7);\n        List<Emprestimo> emprestimos = List.of(\n                new Emprestimo(\"Livro A\", inicio, limite, inicio.plusDays(5)),\n                new Emprestimo(\"Livro B\", inicio, limite, limite),\n                new Emprestimo(\"Livro C\", inicio, limite, inicio.plusDays(10)));\n        System.out.println(resumir(emprestimos));\n    }\n}\n```\n",
+  "context": "O programa recebe empréstimos já devolvidos, compara as datas previstas e efetivas e produz um resumo textual com a situação de cada devolução e o total de dias de atraso. Os exemplos de entrada estão no método main.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa recebe empréstimos já devolvidos, compara as datas previstas e efetivas e produz um resumo textual com a situação de cada devolução e o total de dias de atraso. Os exemplos de entrada estão no método main.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C04 {\n    static final class Emprestimo {\n        final String titulo;\n        final LocalDate retirada;\n        final LocalDate devolucaoPrevista;\n        final LocalDate devolucaoReal;\n\n        Emprestimo(String titulo, LocalDate retirada,\n                   LocalDate devolucaoPrevista, LocalDate devolucaoReal) {\n            if (titulo == null || titulo.isBlank() || retirada == null\n                    || devolucaoPrevista == null || devolucaoReal == null) {\n                throw new IllegalArgumentException(\"Dados ausentes\");\n            }\n            if (devolucaoPrevista.isBefore(retirada) || devolucaoReal.isBefore(retirada)) {\n                throw new IllegalArgumentException(\"Datas invalidas\");\n            }\n            this.titulo = titulo;\n            this.retirada = retirada;\n            this.devolucaoPrevista = devolucaoPrevista;\n            this.devolucaoReal = devolucaoReal;\n        }\n\n        long diasDeAtraso() {\n            return Math.max(0, ChronoUnit.DAYS.between(devolucaoPrevista, devolucaoReal));\n        }\n\n        String situacao() {\n            if (devolucaoReal.isBefore(devolucaoPrevista)) {\n                return \"Antecipada\";\n            }\n            if (devolucaoReal.equals(devolucaoPrevista)) {\n                return \"No prazo\";\n            }\n            return \"Atrasada\";\n        }\n    }\n\n    static String resumir(List<Emprestimo> emprestimos) {\n        StringBuilder texto = new StringBuilder();\n        long totalDias = 0;\n        for (Emprestimo emprestimo : emprestimos) {\n            totalDias += emprestimo.diasDeAtraso();\n            texto.append(emprestimo.titulo).append(\": \")\n                    .append(emprestimo.situacao()).append('\\n');\n        }\n        return texto.append(\"Dias de atraso: \").append(totalDias).toString();\n    }\n\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 3, 1);\n        LocalDate limite = inicio.plusDays(7);\n        List<Emprestimo> emprestimos = List.of(\n                new Emprestimo(\"Livro A\", inicio, limite, inicio.plusDays(5)),\n                new Emprestimo(\"Livro B\", inicio, limite, limite),\n                new Emprestimo(\"Livro C\", inicio, limite, inicio.plusDays(10)));\n        System.out.println(resumir(emprestimos));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "772eecc562125d3ce3becb53eed4acd697005da2c0ba669232105d91952cec1b",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:49:05.804184+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:49:05.804358+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h10m53.609925839s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"51053s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:49:06.635182+00:00",
+      "elapsed_seconds": 0.819,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T17:49:08.644417+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h10m50.952018923s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"51050s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:49:09.182782+00:00",
+      "elapsed_seconds": 0.533,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T17:49:13.190436+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h10m46.209590809s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"51046s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:49:13.995375+00:00",
+      "elapsed_seconds": 0.796,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T20:28:42.854654+00:00",
+      "collection_batch": "2026-12-04_172622_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: não.\\n- **Padrão recomendado**: nenhum.\\n- **Local**: não se aplica.\\n- **Justificativa**: O código apresenta uma lógica simples, coesa e bem definida. A classe `Emprestimo` encapsula corretamente seus dados e comportamentos (cálculo de atraso e status), e o método `resumir` realiza uma iteração linear sem complexidade algorítmica ou condicional que exija polimorfismo. Não há evidências de necessidade de suporte a múltiplas variações de algoritmos (Strategy), estados complexos (State) ou criação sofisticada de objetos (Factory/Builder) que justifiquem a sobrecarga de um padrão de projeto GoF. O uso de padrões neste cenário violaria o princípio YAGNI (*You Ain't Gonna Need It*).\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 883,\n    \"candidatesTokenCount\": 179,\n    \"totalTokenCount\": 1780,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 883\n      }\n    ],\n    \"thoughtsTokenCount\": 718,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"eyITa-zoDr2juMYPwrD1kAs\"\n}\n",
+      "ended_at": "2026-12-04T20:28:49.094502+00:00",
+      "elapsed_seconds": 6.236,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: não.\n- **Padrão recomendado**: nenhum.\n- **Local**: não se aplica.\n- **Justificativa**: O código apresenta uma lógica simples, coesa e bem definida. A classe `Emprestimo` encapsula corretamente seus dados e comportamentos (cálculo de atraso e status), e o método `resumir` realiza uma iteração linear sem complexidade algorítmica ou condicional que exija polimorfismo. Não há evidências de necessidade de suporte a múltiplas variações de algoritmos (Strategy), estados complexos (State) ou criação sofisticada de objetos (Factory/Builder) que justifiquem a sobrecarga de um padrão de projeto GoF. O uso de padrões neste cenário violaria o princípio YAGNI (*You Ain't Gonna Need It*).",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T20:28:49.094523+00:00"
+}

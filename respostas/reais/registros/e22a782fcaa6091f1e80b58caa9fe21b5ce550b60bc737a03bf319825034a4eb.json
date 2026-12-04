@@ -1,0 +1,120 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C16",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "8e776de27506b834251432b6fd6f2bb1f5f2a96bf11ef8b8d624dae07dd0dd80",
+  "prompt_sha256": "3fd5f02a81f29da659e0b2535dbc231d86fd36b02ce932902b60ba61603836d2",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C16 {\n    interface Repositorio {\n        String buscar(String chave);\n    }\n    static final class Memoria implements Repositorio {\n        private int leituras;\n        public String buscar(String chave) {\n            leituras++;\n            return \"registro:\" + chave;\n        }\n        int leituras() {\n            return leituras;\n        }\n    }\n    static final class Consulta {\n        private final Repositorio dados;\n        private final boolean cacheAtivo;\n        private final boolean auditoriaAtiva;\n        private final Map<String, String> cache = new HashMap<>();\n        private final List<String> eventos = new ArrayList<>();\n        Consulta(Repositorio dados, boolean cacheAtivo, boolean auditoriaAtiva) {\n            this.dados = dados;\n            this.cacheAtivo = cacheAtivo;\n            this.auditoriaAtiva = auditoriaAtiva;\n        }\n        String buscar(String chave) {\n            if (chave.isBlank()) throw new IllegalArgumentException();\n            if (auditoriaAtiva) eventos.add(\"Consulta: \" + chave);\n            if (cacheAtivo && cache.containsKey(chave)) return cache.get(chave);\n            String valor = dados.buscar(chave);\n            if (cacheAtivo) cache.put(chave, valor);\n            return valor;\n        }\n        int eventos() {\n            return eventos.size();\n        }\n    }\n    public static void main(String[] args) {\n        Memoria memoria = new Memoria();\n        Consulta consulta = new Consulta(memoria, true, true);\n        System.out.println(consulta.buscar(\"A\"));\n        System.out.println(consulta.buscar(\"A\"));\n        System.out.println(\"Leituras: \" + memoria.leituras());\n        System.out.println(\"Eventos: \" + consulta.eventos());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C16 {\n    interface Repositorio {\n        String buscar(String chave);\n    }\n    static final class Memoria implements Repositorio {\n        private int leituras;\n        public String buscar(String chave) {\n            leituras++;\n            return \"registro:\" + chave;\n        }\n        int leituras() {\n            return leituras;\n        }\n    }\n    static final class Consulta {\n        private final Repositorio dados;\n        private final boolean cacheAtivo;\n        private final boolean auditoriaAtiva;\n        private final Map<String, String> cache = new HashMap<>();\n        private final List<String> eventos = new ArrayList<>();\n        Consulta(Repositorio dados, boolean cacheAtivo, boolean auditoriaAtiva) {\n            this.dados = dados;\n            this.cacheAtivo = cacheAtivo;\n            this.auditoriaAtiva = auditoriaAtiva;\n        }\n        String buscar(String chave) {\n            if (chave.isBlank()) throw new IllegalArgumentException();\n            if (auditoriaAtiva) eventos.add(\"Consulta: \" + chave);\n            if (cacheAtivo && cache.containsKey(chave)) return cache.get(chave);\n            String valor = dados.buscar(chave);\n            if (cacheAtivo) cache.put(chave, valor);\n            return valor;\n        }\n        int eventos() {\n            return eventos.size();\n        }\n    }\n    public static void main(String[] args) {\n        Memoria memoria = new Memoria();\n        Consulta consulta = new Consulta(memoria, true, true);\n        System.out.println(consulta.buscar(\"A\"));\n        System.out.println(consulta.buscar(\"A\"));\n        System.out.println(\"Leituras: \" + memoria.leituras());\n        System.out.println(\"Eventos: \" + consulta.eventos());\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "e22a782fcaa6091f1e80b58caa9fe21b5ce550b60bc737a03bf319825034a4eb",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:03:14.157594+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:03:14.157834+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h56m45.349484446s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50205s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:03:14.734470+00:00",
+      "elapsed_seconds": 0.568,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T18:03:16.744800+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h56m42.601733649s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50202s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:03:17.499315+00:00",
+      "elapsed_seconds": 0.742,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T18:03:21.508452+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h56m37.986718669s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"50197s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:03:22.107044+00:00",
+      "elapsed_seconds": 0.585,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T19:59:55.135654+00:00",
+      "collection_batch": "2026-12-04_165617",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Proxy.\\n- **Local**: Classe `Consulta` e seu método `buscar`.\\n- **Justificativa**: A classe `Consulta` funciona como um intermediário para o `Repositorio`, mas acumula múltiplas responsabilidades acessórias (validação, auditoria e cache) coordenadas por sinalizadores booleanos (`cacheAtivo`, `auditoriaAtiva`) dentro de um único método. O padrão Proxy é ideal para este cenário, pois permite que funcionalidades como controle de acesso, cache (Caching Proxy) e registro de logs/eventos (Logging Proxy) sejam implementadas de forma transparente, separando essas preocupações da lógica de acesso aos dados e eliminando a necessidade de condicionais complexas para alternar comportamentos.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 648,\n    \"candidatesTokenCount\": 166,\n    \"totalTokenCount\": 1977,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 648\n      }\n    ],\n    \"thoughtsTokenCount\": 1163,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"uxsTa__JKNWh5NoP99Ww2Q4\"\n}\n",
+      "ended_at": "2026-12-04T20:00:04.140744+00:00",
+      "elapsed_seconds": 8.996,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Proxy.\n- **Local**: Classe `Consulta` e seu método `buscar`.\n- **Justificativa**: A classe `Consulta` funciona como um intermediário para o `Repositorio`, mas acumula múltiplas responsabilidades acessórias (validação, auditoria e cache) coordenadas por sinalizadores booleanos (`cacheAtivo`, `auditoriaAtiva`) dentro de um único método. O padrão Proxy é ideal para este cenário, pois permite que funcionalidades como controle de acesso, cache (Caching Proxy) e registro de logs/eventos (Logging Proxy) sejam implementadas de forma transparente, separando essas preocupações da lógica de acesso aos dados e eliminando a necessidade de condicionais complexas para alternar comportamentos.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T20:00:04.140762+00:00"
+}

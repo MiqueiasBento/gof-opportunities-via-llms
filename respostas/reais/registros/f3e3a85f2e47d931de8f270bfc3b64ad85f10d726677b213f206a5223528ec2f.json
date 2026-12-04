@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C20",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P2",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "701bcdaa5a866a320f968cd086ac3625869f615a27a91e93c17f514f144b471d",
+  "prompt_sha256": "d7c16a0daa93ed4e51f8f072df90b63acd2e43886d351233abecbc44940fc8a3",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO utilitário recebe linhas de contagens inteiras não negativas. Linhas vazias são ignoradas; valores inválidos são relatados com a posição original.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C20 {\n    static final class Resultado {\n        final List<Integer> valores;\n        final List<Integer> linhasInvalidas;\n        Resultado(List<Integer> valores, List<Integer> linhasInvalidas) {\n            this.valores = List.copyOf(valores);\n            this.linhasInvalidas = List.copyOf(linhasInvalidas);\n        }\n        long soma() {\n            long total = 0;\n            for (int valor : valores) total += valor;\n            return total;\n        }\n    }\n    static Resultado importar(List<String> linhas) {\n        List<Integer> valores = new ArrayList<>();\n        List<Integer> invalidas = new ArrayList<>();\n        for (int i = 0; i < linhas.size(); i++) {\n            String linha = linhas.get(i).trim();\n            if (linha.isEmpty()) continue;\n            try {\n                int valor = Integer.parseInt(linha);\n                if (valor < 0) invalidas.add(i + 1);\n                else valores.add(valor);\n            } catch (NumberFormatException erro) {\n                invalidas.add(i + 1);\n            }\n        }\n        return new Resultado(valores, invalidas);\n    }\n    public static void main(String[] args) {\n        Resultado resultado = importar(List.of(\"12\", \"\", \"abc\", \"-4\", \" 8 \"));\n        System.out.println(resultado.valores);\n        System.out.println(resultado.linhasInvalidas);\n        System.out.println(resultado.soma());\n    }\n}\n```\n",
+  "context": "O utilitário recebe linhas de contagens inteiras não negativas. Linhas vazias são ignoradas; valores inválidos são relatados com a posição original.",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO utilitário recebe linhas de contagens inteiras não negativas. Linhas vazias são ignoradas; valores inválidos são relatados com a posição original.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C20 {\n    static final class Resultado {\n        final List<Integer> valores;\n        final List<Integer> linhasInvalidas;\n        Resultado(List<Integer> valores, List<Integer> linhasInvalidas) {\n            this.valores = List.copyOf(valores);\n            this.linhasInvalidas = List.copyOf(linhasInvalidas);\n        }\n        long soma() {\n            long total = 0;\n            for (int valor : valores) total += valor;\n            return total;\n        }\n    }\n    static Resultado importar(List<String> linhas) {\n        List<Integer> valores = new ArrayList<>();\n        List<Integer> invalidas = new ArrayList<>();\n        for (int i = 0; i < linhas.size(); i++) {\n            String linha = linhas.get(i).trim();\n            if (linha.isEmpty()) continue;\n            try {\n                int valor = Integer.parseInt(linha);\n                if (valor < 0) invalidas.add(i + 1);\n                else valores.add(valor);\n            } catch (NumberFormatException erro) {\n                invalidas.add(i + 1);\n            }\n        }\n        return new Resultado(valores, invalidas);\n    }\n    public static void main(String[] args) {\n        Resultado resultado = importar(List.of(\"12\", \"\", \"abc\", \"-4\", \" 8 \"));\n        System.out.println(resultado.valores);\n        System.out.println(resultado.linhasInvalidas);\n        System.out.println(resultado.soma());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "f3e3a85f2e47d931de8f270bfc3b64ad85f10d726677b213f206a5223528ec2f",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:45:27.036869+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:45:27.037173+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-8878bf4f-4d60-479f-80e4-c3a347841448\",\"object\":\"chat.completion\",\"created\":1796409929,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** não se aplica  \\n- **Justificativa:**  \\n  O trecho de código apresentado tem uma responsabilidade bem delimitada: ler uma lista de strings, separar valores inteiros válidos de linhas inválidas e calcular a soma dos valores válidos.  \\n  Não há duplicação de lógica, não há necessidade de criar objetos de diferentes tipos que compartilhem uma interface comum, nem há necessidade de alterar dinamicamente o comportamento de objetos em tempo de execução.  \\n  Os métodos são pequenos, a estrutura de dados usada (listas) já atende ao requisito e a classe `Resultado` encapsula apenas dados imutáveis.  \\n  Portanto, nenhuma das situações típicas que justificam a aplicação de um padrão GoF (Strategy, Builder, Factory, Observer, etc.) está presente. O código já está simples, legível e não requer abstrações adicionais.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code is simple: parsing lines, collecting valid ints and invalid line numbers. Maybe Strategy? No. Maybe Builder? No. Maybe Iterator? No. Maybe Template Method? No. Maybe Decorator? No. Maybe Factory? No. Maybe Observer? No. Maybe Command? No. Maybe State? No. Maybe Adapter? No. Maybe Proxy? No. Maybe Singleton? No. Maybe Flyweight? No. Maybe Visitor? No. Maybe Chain of Responsibility? Not.\\n\\nThus likely no pattern needed. So answer: Oportunidade: não. Padrão recomendado: nenhum. Local: não se aplica. Justificativa: código simples, não tem duplicação, não complexidade, etc.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.210962145,\"prompt_tokens\":593,\"prompt_time\":0.068037513,\"completion_tokens\":358,\"completion_time\":0.393565473,\"total_tokens\":951,\"total_time\":0.461602986,\"completion_tokens_details\":{\"reasoning_tokens\":156}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_1d46a73b8b\",\"x_groq\":{\"id\":\"req_01m9160ap1en6t6zrh51m6tm85\",\"seed\":2007519492},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:45:27.889032+00:00",
+      "elapsed_seconds": 0.849,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** não se aplica  \n- **Justificativa:**  \n  O trecho de código apresentado tem uma responsabilidade bem delimitada: ler uma lista de strings, separar valores inteiros válidos de linhas inválidas e calcular a soma dos valores válidos.  \n  Não há duplicação de lógica, não há necessidade de criar objetos de diferentes tipos que compartilhem uma interface comum, nem há necessidade de alterar dinamicamente o comportamento de objetos em tempo de execução.  \n  Os métodos são pequenos, a estrutura de dados usada (listas) já atende ao requisito e a classe `Resultado` encapsula apenas dados imutáveis.  \n  Portanto, nenhuma das situações típicas que justificam a aplicação de um padrão GoF (Strategy, Builder, Factory, Observer, etc.) está presente. O código já está simples, legível e não requer abstrações adicionais.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:45:27.889060+00:00"
+}

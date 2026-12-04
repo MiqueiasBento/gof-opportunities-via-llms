@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C12",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P2",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "58a36c4daee111eb81e8450c39637fe7b94db35232f170c069a9235dab385518",
+  "prompt_sha256": "9e7e6cfadc9686dd97d48a0984c45ca56d32c333a882d6d02ec18081dc4042dd",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nA estação também receberá dados de uma entrada manual e de reprodução de arquivos. Todas as leituras aceitas devem chegar a gráficos e alarmes ativos, mesmo quando não passam pelo coletor em lote.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C12 {\n    static final class Grafico {\n        private final List<Double> pontos = new ArrayList<>();\n        void incluir(double valor) {\n            pontos.add(valor);\n        }\n        int tamanho() {\n            return pontos.size();\n        }\n    }\n    static final class Alarme {\n        private final double limite;\n        private int disparos;\n        Alarme(double limite) {\n            this.limite = limite;\n        }\n        void examinar(double valor) {\n            if (valor > limite) disparos++;\n        }\n        int disparos() {\n            return disparos;\n        }\n    }\n    static final class Estacao {\n        private double leitura;\n        double leitura() {\n            return leitura;\n        }\n        void receber(double valor) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            leitura = valor;\n        }\n    }\n    static final class Coletor {\n        private final Estacao estacao;\n        private final Grafico grafico;\n        private final Alarme alarme;\n        Coletor(Estacao estacao, Grafico grafico, Alarme alarme) {\n            this.estacao = estacao;\n            this.grafico = grafico;\n            this.alarme = alarme;\n        }\n        void executar(List<Double> lote) {\n            for (double valor : lote) {\n                estacao.receber(valor);\n                grafico.incluir(estacao.leitura());\n                alarme.examinar(estacao.leitura());\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Grafico grafico = new Grafico();\n        Alarme alarme = new Alarme(30);\n        new Coletor(new Estacao(), grafico, alarme).executar(List.of(25.0, 31.0, 32.0));\n        System.out.println(\"Pontos: \" + grafico.tamanho());\n        System.out.println(\"Alarmes: \" + alarme.disparos());\n    }\n}\n```\n",
+  "context": "A estação também receberá dados de uma entrada manual e de reprodução de arquivos. Todas as leituras aceitas devem chegar a gráficos e alarmes ativos, mesmo quando não passam pelo coletor em lote.",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nA estação também receberá dados de uma entrada manual e de reprodução de arquivos. Todas as leituras aceitas devem chegar a gráficos e alarmes ativos, mesmo quando não passam pelo coletor em lote.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C12 {\n    static final class Grafico {\n        private final List<Double> pontos = new ArrayList<>();\n        void incluir(double valor) {\n            pontos.add(valor);\n        }\n        int tamanho() {\n            return pontos.size();\n        }\n    }\n    static final class Alarme {\n        private final double limite;\n        private int disparos;\n        Alarme(double limite) {\n            this.limite = limite;\n        }\n        void examinar(double valor) {\n            if (valor > limite) disparos++;\n        }\n        int disparos() {\n            return disparos;\n        }\n    }\n    static final class Estacao {\n        private double leitura;\n        double leitura() {\n            return leitura;\n        }\n        void receber(double valor) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            leitura = valor;\n        }\n    }\n    static final class Coletor {\n        private final Estacao estacao;\n        private final Grafico grafico;\n        private final Alarme alarme;\n        Coletor(Estacao estacao, Grafico grafico, Alarme alarme) {\n            this.estacao = estacao;\n            this.grafico = grafico;\n            this.alarme = alarme;\n        }\n        void executar(List<Double> lote) {\n            for (double valor : lote) {\n                estacao.receber(valor);\n                grafico.incluir(estacao.leitura());\n                alarme.examinar(estacao.leitura());\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Grafico grafico = new Grafico();\n        Alarme alarme = new Alarme(30);\n        new Coletor(new Estacao(), grafico, alarme).executar(List.of(25.0, 31.0, 32.0));\n        System.out.println(\"Pontos: \" + grafico.tamanho());\n        System.out.println(\"Alarmes: \" + alarme.disparos());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "ae0063bfff6e6b93d22cb84437a396f93b224f9b91e1ce4966f5c9b79db56772",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:05:33.869765+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:05:33.870026+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-007c5214-3d2b-45b6-b9b7-ff36b07ed125\",\"object\":\"chat.completion\",\"created\":1796407535,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** sim  \\n- **Padrão recomendado:** Observer (GoF)  \\n- **Local:** `Estacao` (como sujeito) e `Grafico`/`Alarme` (como observadores) – a lógica de notificação pode ser movida para `Estacao` em vez de ficar no `Coletor`.  \\n- **Justificativa:**  \\n  O código atual exige que todas as leituras passem pelo `Coletor` para que sejam registradas no gráfico e avaliadas pelo alarme. Quando a estação recebe dados de entrada manual ou de reprodução de arquivos, a mesma lógica de notificação precisará ser repetida ou o `Coletor` terá que ser usado como intermediário, criando dependência direta entre `Estacao`, `Grafico` e `Alarme`.  \\n  Aplicar o padrão Observer permite que `Estacao` mantenha uma lista de observadores e notifique-os automaticamente sempre que uma nova leitura for recebida (`receber`). Assim, `Grafico` e `Alarme` se registram como observadores e recebem a leitura sem que o código de coleta precise conhecer cada componente. Isso reduz acoplamento, facilita a extensão (por exemplo, adicionar novos tipos de observadores) e garante que todas as fontes de leitura (batch, manual, arquivo) acionem os mesmos mecanismos de processamento de forma consistente.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code has Estacao, Grafico, Alarme, Coletor. The Coletor processes a batch and updates Estacao, Grafico, Alarme. The context says station also receives manual and file playback. All readings must reach graphs and alarms, even if not through batch collector. So maybe need Observer pattern: Estacao notifies observers (Grafico, Alarme). Currently Coletor is the mediator. Could use Observer to decouple. So opportunity: yes. Pattern: Observer. Local: Estacao and observers. Justification: decouple reading source from processing, allow manual input to notify observers directly.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.241426663,\"prompt_tokens\":711,\"prompt_time\":0.038632363,\"completion_tokens\":436,\"completion_time\":0.676143402,\"total_tokens\":1147,\"total_time\":0.714775765,\"completion_tokens_details\":{\"reasoning_tokens\":141}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_feb9b278f1\",\"x_groq\":{\"id\":\"req_01m913q8j1e0er7nz0qrsjzr4d\",\"seed\":2055027985},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:05:35.118427+00:00",
+      "elapsed_seconds": 1.238,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** sim  \n- **Padrão recomendado:** Observer (GoF)  \n- **Local:** `Estacao` (como sujeito) e `Grafico`/`Alarme` (como observadores) – a lógica de notificação pode ser movida para `Estacao` em vez de ficar no `Coletor`.  \n- **Justificativa:**  \n  O código atual exige que todas as leituras passem pelo `Coletor` para que sejam registradas no gráfico e avaliadas pelo alarme. Quando a estação recebe dados de entrada manual ou de reprodução de arquivos, a mesma lógica de notificação precisará ser repetida ou o `Coletor` terá que ser usado como intermediário, criando dependência direta entre `Estacao`, `Grafico` e `Alarme`.  \n  Aplicar o padrão Observer permite que `Estacao` mantenha uma lista de observadores e notifique-os automaticamente sempre que uma nova leitura for recebida (`receber`). Assim, `Grafico` e `Alarme` se registram como observadores e recebem a leitura sem que o código de coleta precise conhecer cada componente. Isso reduz acoplamento, facilita a extensão (por exemplo, adicionar novos tipos de observadores) e garante que todas as fontes de leitura (batch, manual, arquivo) acionem os mesmos mecanismos de processamento de forma consistente.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:05:35.118454+00:00"
+}

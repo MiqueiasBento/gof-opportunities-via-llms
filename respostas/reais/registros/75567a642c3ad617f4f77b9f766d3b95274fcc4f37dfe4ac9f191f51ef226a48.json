@@ -1,0 +1,84 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C12",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P1",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "58a36c4daee111eb81e8450c39637fe7b94db35232f170c069a9235dab385518",
+  "prompt_sha256": "6f63b9894a56bd75575970569224711ebf655adcfd6060732e351d886509ca29",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C12 {\n    static final class Grafico {\n        private final List<Double> pontos = new ArrayList<>();\n        void incluir(double valor) {\n            pontos.add(valor);\n        }\n        int tamanho() {\n            return pontos.size();\n        }\n    }\n    static final class Alarme {\n        private final double limite;\n        private int disparos;\n        Alarme(double limite) {\n            this.limite = limite;\n        }\n        void examinar(double valor) {\n            if (valor > limite) disparos++;\n        }\n        int disparos() {\n            return disparos;\n        }\n    }\n    static final class Estacao {\n        private double leitura;\n        double leitura() {\n            return leitura;\n        }\n        void receber(double valor) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            leitura = valor;\n        }\n    }\n    static final class Coletor {\n        private final Estacao estacao;\n        private final Grafico grafico;\n        private final Alarme alarme;\n        Coletor(Estacao estacao, Grafico grafico, Alarme alarme) {\n            this.estacao = estacao;\n            this.grafico = grafico;\n            this.alarme = alarme;\n        }\n        void executar(List<Double> lote) {\n            for (double valor : lote) {\n                estacao.receber(valor);\n                grafico.incluir(estacao.leitura());\n                alarme.examinar(estacao.leitura());\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Grafico grafico = new Grafico();\n        Alarme alarme = new Alarme(30);\n        new Coletor(new Estacao(), grafico, alarme).executar(List.of(25.0, 31.0, 32.0));\n        System.out.println(\"Pontos: \" + grafico.tamanho());\n        System.out.println(\"Alarmes: \" + alarme.disparos());\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class C12 {\n    static final class Grafico {\n        private final List<Double> pontos = new ArrayList<>();\n        void incluir(double valor) {\n            pontos.add(valor);\n        }\n        int tamanho() {\n            return pontos.size();\n        }\n    }\n    static final class Alarme {\n        private final double limite;\n        private int disparos;\n        Alarme(double limite) {\n            this.limite = limite;\n        }\n        void examinar(double valor) {\n            if (valor > limite) disparos++;\n        }\n        int disparos() {\n            return disparos;\n        }\n    }\n    static final class Estacao {\n        private double leitura;\n        double leitura() {\n            return leitura;\n        }\n        void receber(double valor) {\n            if (!Double.isFinite(valor)) throw new IllegalArgumentException();\n            leitura = valor;\n        }\n    }\n    static final class Coletor {\n        private final Estacao estacao;\n        private final Grafico grafico;\n        private final Alarme alarme;\n        Coletor(Estacao estacao, Grafico grafico, Alarme alarme) {\n            this.estacao = estacao;\n            this.grafico = grafico;\n            this.alarme = alarme;\n        }\n        void executar(List<Double> lote) {\n            for (double valor : lote) {\n                estacao.receber(valor);\n                grafico.incluir(estacao.leitura());\n                alarme.examinar(estacao.leitura());\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Grafico grafico = new Grafico();\n        Alarme alarme = new Alarme(30);\n        new Coletor(new Estacao(), grafico, alarme).executar(List.of(25.0, 31.0, 32.0));\n        System.out.println(\"Pontos: \" + grafico.tamanho());\n        System.out.println(\"Alarmes: \" + alarme.disparos());\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "75567a642c3ad617f4f77b9f766d3b95274fcc4f37dfe4ac9f191f51ef226a48",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:45:36.634817+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:45:36.635061+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 14h14m23.00640185s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"51263s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T17:45:37.109255+00:00",
+      "elapsed_seconds": 0.471,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T17:45:39.114345+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- **Oportunidade**: sim.\\n- **Padrão recomendado**: Observer.\\n- **Local**: Classe `Coletor` (método `executar`) e classes dependentes `Grafico` e `Alarme`.\\n- **Justificativa**: A classe `Coletor` está fortemente acoplada a implementações concretas e gerencia manualmente a distribuição de dados para múltiplos objetos. Sempre que um novo valor é processado, o `Coletor` precisa invocar explicitamente métodos específicos de `Grafico` e `Alarme`. O padrão Observer permitiria que esses objetos (e futuros novos componentes) se registrassem como interessados nos dados, desacoplando a lógica de execução da lógica de notificação e permitindo a extensão do sistema sem modificar a classe `Coletor`.\",\n            \"thoughtSignature\": \"EpAYCo0YAVjVB3uZQCoTnMnOsz+g1Lohuqg4ZAlj1cTpAJO4dDq9he6cCcER/F3K5GtpplTKN54PqYqWExUNMvOfjy5lbQIMpnssbtS6CfYCB9/ODHNG/KoVjsRv44YUmncBqCpbB4dlDzAv0MSSqnIfnnEb1mPREz3eaU+vM4ONTQbOPCphGc1YtmIH0qdzYc0N4CM9RZuawrjq+VbKEzm+GdV19eeegpsQG+GGNpZuro6BzqKENAg5j+CgePhvsrp/XldYJYs/qSaIjrjeT1lQeMzgvOm5jl8kuj6gpgZSZyOzgzWxJ1HTyZ027bDCu8d2iZutb+pgu2HTBzUMkkR2MJj8N93qn4yMNjQiOK3skHVkAnuIxoFAMj4YJZtGn3X92y0aFlke3ovjVOcd+klcYtvCe/tApjcWU6AoSEBRT8tklTECtkQKIQ0DMafrts09t33Go2VPFLClwQErb0n2rcV1auXEzxTgSHeAxMnQYuhQ6r08Z6/qhO8Y16dCRS+uaO7IE1isKSK5PxPcjjlwtFbHGpvxVXZHSFuoyMFyoIFbH8Xlb8DzqvrgPlNHEJqaWC2h2mGO14Q+uQEFrz6Zj8Q3nKFCAWIK0M6pw1nbd9gkiCGCNqwZJhtw/kI24kxWtmTiKDhPhxEHQiXvGHOYA7E1xknifxZdbtRJJNn5Y/EtPD+kvCk3TbXwzu4TCWaJIiFuBukZZmM6E38MHYEnfNCGIHKPdhz+dR3hqoEXEy/jpPDbdM/RXKB96tbUBnNAFZKTvqqHgBeAPq01D5VLZYsssGGSSM4V/38t1YIuGATzPG9DuLZ1xHmrwN/KidVtS0klheAcIgcp2xczNkr6rL3/G3vYNAa8Tr5CwURBJLF0k+R0JAvSHktuyzvnGGILInKEe7PUx5mNfwr0jHo3tPmLfNXH1cJHsJ5ko9V3F8mXpp/P1ENkr6h+0guZqxkEY/ZKKUwQFRRK9VzArhzkBvQTAn/nli2rb2wsrzTZPbLrSwpryUWkLh0OfstbrYendeJlT6f0oe433FKR+26RJy6uzRGPVfz1zL9EIH5XOfr+1HINHv8AHzhJ6h88A9uCnuM/4eh8DEREr4pIT8R58/uy2a9tKYQUNRiemTuyAQieR0i4raitxTd88aOkXI0NTqZaGZVnO2GyQcvLWR9apFz5l5QrLr7Zb5BwpmuKI82pF5bUxVbyA2YC+7c2gu98OBJgs7WZH6Ykc6lRHF/BivERiNDdDHfvgGO/tq9zEAqMUxh9lA6RLHsldiZzAtSgfA2zp6GSnx30hK+kvfD/i9lURMacFBpc+VK+EBUQgwuYoUVd9ayCzro5A6fmN3fXctIeDP25CcnjXXlB7R9VHKql0X7tFJpCJC9yJCp/4vZmv3v7Smsc6ZRxkjl6kpTVvDJlBToNaKVO9cD+blrb26D3CJE808cx9FbFXfVsmWIZzdDuAkx48+fRC6F3RelluSGoURIxrEjbLvG0p37ygh9KAGl2s88hOq9rdu/gIbMBZRuQrOSwvcHm2Z6KY2JG+BsHG7ddpfTxiRdyTXUeloPYsV7xlXoFVMWo4MDED713m+UQgN5g0e74SwnQBmKG+JTI9YFdw0cXGhWFdEvLF9yF91w7T1ruJYiIIMwr0NagBEoL05yQsHgeVqGwiFRCeGHjQV02ZFc5FfDfbOkIsC/bNX5OSOo8Uc3uOeDI7U8gb+jklvWISk5ShpFPQsFwF5EtuRtFA8mnYtyaCFkabPv/BUY0XBz1olra58m0QJQGZOUpezrz9o4AQ4u51/HnFtZFDpXGB9FmDRXWTV0HaDLjP8lwalc6aexv4U6QcUA/06jd9h5AEocQZ74wFVve/lHysg7Z5P9ZQf8AW0qhUR0hH5cvY6Ccny8Lh2VkG/eVmKyL52ELg8QtwMOwGRDvNfYoC6uu9Bbms74eWj6B39EgExz9NXHa8d7F8CNywLFlKtRMxfeJo2pi5JDu3Idw0dR5Ll4p8d/I8mim+TTyA9Pw2TxXjfDzJwqMkL8KEVjvkETdF6l/+5J7pPIQYs49OvBF3DKND0bbtfDGORn2FBztN2is8HgMiKQev/JoQcSbVAGqZAJCiYDLgznUKa44RllCN6GU6Uzr4BypVctsHraAjOUKLpBQCtaRfiI3SFzPpuFz6xTpe/yd2/5bpuTjKOkU0XH1Rofa5R6t92ZE5Z14YYbLU7hlPxxUcNY31N31cC2dFIpmydALVfRDW69eO+0EXucs3NbazHJyEO+ez5w4DizKFXTMrNrINTacdmbPmrYEh20PqUQrvtgM6tAjpXLA0mY4Et3yI43HSvOlgFbwcuVTEKyez9Q8rOrXr8p5j9SWZ9NZrMtU1BhHaro4JoAfVLkbSac4sjidG3OU6q8Rpeyna5f9rxWEll+nQxlljsTC+hSKJtMpm2TC2GF6qXaBGtjCkbKKTYInvVUI66Pihinc8kyIc3FGuYBxtuvdhIriYem+djodt5BZPYsbWey9lfWqgutGRfUss3cCBcq4ijN3pEb+SwHZtTVuXm1aAusa48VnnPKGFFHuTR8OKuTU1FaK48M0SpbiRfNkuEb9YIRf1YGk6qRQ388LoYR+Knleuos4DYUjo5Jz3h9CdOQHdJaBx/6C9fWCbW9stDdjQ4vQTutD+HN+Ai3Q5KsSrqpP636hwTntKqOl2XUaO6IPbvgbfGrVUnDnbJuVLrpBjeYXC+Xvi0shVtAPIVAGkz+DNuZWxdueQSLh5omlIHScs0+29y7IWELoOhhXUQvDQta3ysaKq9wAVrytOKK4pbvW7JQ6MqrmmXftQKcC7sxB2J9Y54Akn+dr/gydDqUSfPgtMGI+8yySKgMY8Fu8OjBNKO1nKCH/grPKDFQR+SxJAyQvvo/JQk/0zZnPL0xAPpxDaAD0tK+4HeeTG4JrKB4thHJkgK6Uc4BPv9IRTq7qcyd52ri9glHX3KIZecHpNzw/HC9tycdJ4m9Q9oRHfM6MkmkhUWEGEkaV/f9IXxIZ1Wk0fcSzpyJezzJ69IK3DSeyJqCr1T4eu5pXrAw7GtPMcJpmFU/MBvQaEZDvyPO7etYe6Ivcv2hUWb7NstA5Eyz6Xzj/ZRjVaqruGVG3kFn0HSaHgbzLjsg9Jz1olmFqL1UV5Nh6vW/m1wyVmoLeErAGWYsqzLtice2OkcsR4FJATXGogJqgL8mvvkSzpoQ7E0z1g5+gTJTqKbaZXD1ekECLYu6fMjEs5Zs0HtYpU7rqE4Ip8gkpgQ0bgit93hhXFQbMTIoPpGon8f3R25K3gQD7M+GD75a23I6dslVR+Ot6JmKFv2+/V6suotl82yomDlNWIOm4mxoJhelPS6d64M31ElBw2tEfomyrD2Sjl8LBDFvx5/2wPKre8tPT8vIMA+AqqE2avn/oBORK+wf6K4cmgX1M938aLpzSGflV/HAb8coLvEV2aH5l8PPuLsACkuCi/XKUGyo8uV++zs9K/GSgaowH3MkTfShYq2jWHSPaGN7+viIEKPvGYrGhb/Cc4SqJjUygryp6I916ecBTpvMVMO01Scn4KF97SIzgm5XP/sf5Lb8ajTwMMk5DF0uAXSNCKf2PFvO16NQxj9YxDJyI/qegIC22EdKak3XRQXBSvNS19iArcnrSPhwVAC6TcEJB3Yy1JeWbIEzcFnro13dFuHyc3vgmgD/N3KX86z3DPQ55UkHmd8LV8NQ2CdOoFG/qqhw0H+oIskSruD6gKaA2F/pyUZNLo0MEfs+40y1TFWRWdTaFQU0LF6B7UmDzaq+7TkhaxL7DP9bXHkIxF4lkTp0QQqxcXb2OS3zibedQgyEqfW3NZKGfB6q5e3OKRvDPCmGVrbYgTvVmWN5csufYCvpffoJkLmQX7rAjRz99gbYUzDNbrxT1fwxwhB7Kec4JyiUMrTsR29pLaZRmjt5MOxQBvedzKylwQL2P/3LG9NgMs4s2Kq3NDM+QQOHfnPDVlnrOpY+KO/oafa0tefKJiujRr7E2rGSL1y5DgqnSnTf3S87C7BgUoNqB2k0uRi3k/GwvRf+i7TaSADQJ5rZ5mu8KuV/guFFtNCuFqp3XRuM98FCtwkTUHioOJ4/c7/80hg3zLeQqhCzGEw==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 695,\n    \"candidatesTokenCount\": 170,\n    \"totalTokenCount\": 1648,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 695\n      }\n    ],\n    \"thoughtsTokenCount\": 783,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"Q_wSa8npH6fCytMP5Oaa8Ac\"\n}\n",
+      "ended_at": "2026-12-04T17:46:03.328514+00:00",
+      "elapsed_seconds": 24.2,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade**: sim.\n- **Padrão recomendado**: Observer.\n- **Local**: Classe `Coletor` (método `executar`) e classes dependentes `Grafico` e `Alarme`.\n- **Justificativa**: A classe `Coletor` está fortemente acoplada a implementações concretas e gerencia manualmente a distribuição de dados para múltiplos objetos. Sempre que um novo valor é processado, o `Coletor` precisa invocar explicitamente métodos específicos de `Grafico` e `Alarme`. O padrão Observer permitiria que esses objetos (e futuros novos componentes) se registrassem como interessados nos dados, desacoplando a lógica de execução da lógica de notificação e permitindo a extensão do sistema sem modificar a classe `Coletor`.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:46:03.328540+00:00"
+}

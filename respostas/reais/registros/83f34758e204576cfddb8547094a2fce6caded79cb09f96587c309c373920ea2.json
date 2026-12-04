@@ -1,0 +1,120 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C19",
+  "provider": "gemini",
+  "model": "gemini-3-flash-preview",
+  "prompt": "P2",
+  "repetition": 3,
+  "parameters": {
+    "temperature": 0.2,
+    "maxOutputTokens": 4096,
+    "thinkingConfig": {
+      "thinkingLevel": "low"
+    }
+  },
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent",
+  "code_sha256": "e9d4325ef967c97071b4a0dc781686e19f8977751e46f7c09f3932019a64d264",
+  "prompt_sha256": "0a9b8c5b6adf180e4081bd1d59f9406c83a06c36f0c792746f2a5823a867af88",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa consulta reservas de um quarto, calcula noites e valor e verifica se intervalos se sobrepõem. A saída é textual; saída e entrada no mesmo dia não ocupam a mesma noite.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C19 {\n    static final class Hospedagem {\n        final String hospede;\n        final LocalDate entrada;\n        final LocalDate saida;\n        final int diaria;\n        Hospedagem(String hospede, LocalDate entrada, LocalDate saida, int diaria) {\n            if (!saida.isAfter(entrada) || diaria <= 0) throw new IllegalArgumentException();\n            this.hospede = hospede;\n            this.entrada = entrada;\n            this.saida = saida;\n            this.diaria = diaria;\n        }\n        long noites() {\n            return ChronoUnit.DAYS.between(entrada, saida);\n        }\n        long valor() {\n            return noites() * diaria;\n        }\n        boolean sobrepoe(Hospedagem outra) {\n            return entrada.isBefore(outra.saida) && outra.entrada.isBefore(saida);\n        }\n    }\n    static boolean disponivel(List<Hospedagem> agenda, Hospedagem pedido) {\n        for (Hospedagem reserva : agenda) {\n            if (reserva.sobrepoe(pedido)) return false;\n        }\n        return true;\n    }\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 6, 1);\n        Hospedagem ana = new Hospedagem(\"Ana\", inicio, inicio.plusDays(2), 15000);\n        Hospedagem bia = new Hospedagem(\"Bia\", inicio.plusDays(2), inicio.plusDays(4), 15000);\n        Hospedagem caio = new Hospedagem(\"Caio\", inicio.plusDays(1), inicio.plusDays(3), 15000);\n        List<Hospedagem> agenda = List.of(ana);\n        System.out.println(\"Noites: \" + ana.noites());\n        System.out.println(\"Centavos: \" + ana.valor());\n        System.out.println(\"Bia: \" + disponivel(agenda, bia));\n        System.out.println(\"Caio: \" + disponivel(agenda, caio));\n    }\n}\n```\n",
+  "context": "O programa consulta reservas de um quarto, calcula noites e valor e verifica se intervalos se sobrepõem. A saída é textual; saída e entrada no mesmo dia não ocupam a mesma noite.",
+  "request_body": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nO programa consulta reservas de um quarto, calcula noites e valor e verifica se intervalos se sobrepõem. A saída é textual; saída e entrada no mesmo dia não ocupam a mesma noite.\n\nCódigo:\n```java\nimport java.time.LocalDate;\nimport java.time.temporal.ChronoUnit;\nimport java.util.List;\n\npublic class C19 {\n    static final class Hospedagem {\n        final String hospede;\n        final LocalDate entrada;\n        final LocalDate saida;\n        final int diaria;\n        Hospedagem(String hospede, LocalDate entrada, LocalDate saida, int diaria) {\n            if (!saida.isAfter(entrada) || diaria <= 0) throw new IllegalArgumentException();\n            this.hospede = hospede;\n            this.entrada = entrada;\n            this.saida = saida;\n            this.diaria = diaria;\n        }\n        long noites() {\n            return ChronoUnit.DAYS.between(entrada, saida);\n        }\n        long valor() {\n            return noites() * diaria;\n        }\n        boolean sobrepoe(Hospedagem outra) {\n            return entrada.isBefore(outra.saida) && outra.entrada.isBefore(saida);\n        }\n    }\n    static boolean disponivel(List<Hospedagem> agenda, Hospedagem pedido) {\n        for (Hospedagem reserva : agenda) {\n            if (reserva.sobrepoe(pedido)) return false;\n        }\n        return true;\n    }\n    public static void main(String[] args) {\n        LocalDate inicio = LocalDate.of(2026, 6, 1);\n        Hospedagem ana = new Hospedagem(\"Ana\", inicio, inicio.plusDays(2), 15000);\n        Hospedagem bia = new Hospedagem(\"Bia\", inicio.plusDays(2), inicio.plusDays(4), 15000);\n        Hospedagem caio = new Hospedagem(\"Caio\", inicio.plusDays(1), inicio.plusDays(3), 15000);\n        List<Hospedagem> agenda = List.of(ana);\n        System.out.println(\"Noites: \" + ana.noites());\n        System.out.println(\"Centavos: \" + ana.valor());\n        System.out.println(\"Bia: \" + disponivel(agenda, bia));\n        System.out.println(\"Caio: \" + disponivel(agenda, caio));\n    }\n}\n```\n"
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "temperature": 0.2,
+      "maxOutputTokens": 4096,
+      "thinkingConfig": {
+        "thinkingLevel": "low"
+      }
+    }
+  },
+  "id": "83f34758e204576cfddb8547094a2fce6caded79cb09f96587c309c373920ea2",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:08:53.260201+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:08:53.260559+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 6.205661294s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"5\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"6s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:08:53.870900+00:00",
+      "elapsed_seconds": 0.6,
+      "retry_wait_seconds": 2
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-04T18:08:55.874894+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h51m3.427880157s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3-flash\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"49863s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:08:56.637177+00:00",
+      "elapsed_seconds": 0.758,
+      "retry_wait_seconds": 4
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-04T18:09:00.642294+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "error",
+      "error": {
+        "type": "http_error",
+        "status": 429
+      },
+      "http_status": 429,
+      "raw_http_body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 13h50m58.719757548s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-3-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"49858s\"\n      }\n    ]\n  }\n}\n",
+      "ended_at": "2026-12-04T18:09:01.380618+00:00",
+      "elapsed_seconds": 0.726,
+      "retry_wait_seconds": null
+    },
+    {
+      "number": 4,
+      "started_at": "2026-12-04T20:30:13.363769+00:00",
+      "collection_batch": "2026-12-04_172622_projeto2",
+      "collector_sha256": "18530d734d33202c217e733e44fdd808960f2c2e247755ecd5ecca1ea4e81b9a",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"- Oportunidade: não.\\n- Padrão recomendado: nenhum.\\n- Local: não se aplica.\\n- Justificativa: O código é conciso, coeso e resolve o problema proposto de forma direta. A classe `Hospedagem` funciona como um objeto de valor bem definido, e a lógica de verificação de disponibilidade é uma iteração simples. Não há evidências de múltiplos algoritmos de cálculo (Strategy), necessidade de criação complexa de objetos (Factory), estados variados (State) ou hierarquias que justifiquem a introdução de um padrão GoF. A aplicação de qualquer padrão neste cenário resultaria em complexidade acidental sem benefícios de manutenção ou extensibilidade comprovados pelos requisitos atuais.\",\n            \"thoughtSignature\": \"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\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 776,\n    \"candidatesTokenCount\": 153,\n    \"totalTokenCount\": 1488,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 776\n      }\n    ],\n    \"thoughtsTokenCount\": 559,\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3-flash-preview\",\n  \"responseId\": \"1SITa-SjMYbLodAP7oaf2A4\"\n}\n",
+      "ended_at": "2026-12-04T20:30:18.589144+00:00",
+      "elapsed_seconds": 5.22,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- Oportunidade: não.\n- Padrão recomendado: nenhum.\n- Local: não se aplica.\n- Justificativa: O código é conciso, coeso e resolve o problema proposto de forma direta. A classe `Hospedagem` funciona como um objeto de valor bem definido, e a lógica de verificação de disponibilidade é uma iteração simples. Não há evidências de múltiplos algoritmos de cálculo (Strategy), necessidade de criação complexa de objetos (Factory), estados variados (State) ou hierarquias que justifiquem a introdução de um padrão GoF. A aplicação de qualquer padrão neste cenário resultaria em complexidade acidental sem benefícios de manutenção ou extensibilidade comprovados pelos requisitos atuais.",
+  "returned_model": "gemini-3-flash-preview",
+  "finish_reason": "STOP",
+  "response_issue": null,
+  "updated_at": "2026-12-04T20:30:18.589165+00:00"
+}

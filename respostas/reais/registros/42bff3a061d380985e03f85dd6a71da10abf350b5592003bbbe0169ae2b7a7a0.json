@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C16",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P2",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "8e776de27506b834251432b6fd6f2bb1f5f2a96bf11ef8b8d624dae07dd0dd80",
+  "prompt_sha256": "482fbe88d7b209ce4bb0143afe37fb91ec23fcdd5eeff3d15587057f37d62b71",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nDiferentes consultas escolhem cache e auditoria independentemente. Em alguns usos só acessos reais devem ser auditados; em outros, também os acertos de cache. Novos comportamentos opcionais precisam combinar-se na ordem escolhida.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C16 {\n    interface Repositorio {\n        String buscar(String chave);\n    }\n    static final class Memoria implements Repositorio {\n        private int leituras;\n        public String buscar(String chave) {\n            leituras++;\n            return \"registro:\" + chave;\n        }\n        int leituras() {\n            return leituras;\n        }\n    }\n    static final class Consulta {\n        private final Repositorio dados;\n        private final boolean cacheAtivo;\n        private final boolean auditoriaAtiva;\n        private final Map<String, String> cache = new HashMap<>();\n        private final List<String> eventos = new ArrayList<>();\n        Consulta(Repositorio dados, boolean cacheAtivo, boolean auditoriaAtiva) {\n            this.dados = dados;\n            this.cacheAtivo = cacheAtivo;\n            this.auditoriaAtiva = auditoriaAtiva;\n        }\n        String buscar(String chave) {\n            if (chave.isBlank()) throw new IllegalArgumentException();\n            if (auditoriaAtiva) eventos.add(\"Consulta: \" + chave);\n            if (cacheAtivo && cache.containsKey(chave)) return cache.get(chave);\n            String valor = dados.buscar(chave);\n            if (cacheAtivo) cache.put(chave, valor);\n            return valor;\n        }\n        int eventos() {\n            return eventos.size();\n        }\n    }\n    public static void main(String[] args) {\n        Memoria memoria = new Memoria();\n        Consulta consulta = new Consulta(memoria, true, true);\n        System.out.println(consulta.buscar(\"A\"));\n        System.out.println(consulta.buscar(\"A\"));\n        System.out.println(\"Leituras: \" + memoria.leituras());\n        System.out.println(\"Eventos: \" + consulta.eventos());\n    }\n}\n```\n",
+  "context": "Diferentes consultas escolhem cache e auditoria independentemente. Em alguns usos só acessos reais devem ser auditados; em outros, também os acertos de cache. Novos comportamentos opcionais precisam combinar-se na ordem escolhida.",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nDiferentes consultas escolhem cache e auditoria independentemente. Em alguns usos só acessos reais devem ser auditados; em outros, também os acertos de cache. Novos comportamentos opcionais precisam combinar-se na ordem escolhida.\n\nCódigo:\n```java\nimport java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C16 {\n    interface Repositorio {\n        String buscar(String chave);\n    }\n    static final class Memoria implements Repositorio {\n        private int leituras;\n        public String buscar(String chave) {\n            leituras++;\n            return \"registro:\" + chave;\n        }\n        int leituras() {\n            return leituras;\n        }\n    }\n    static final class Consulta {\n        private final Repositorio dados;\n        private final boolean cacheAtivo;\n        private final boolean auditoriaAtiva;\n        private final Map<String, String> cache = new HashMap<>();\n        private final List<String> eventos = new ArrayList<>();\n        Consulta(Repositorio dados, boolean cacheAtivo, boolean auditoriaAtiva) {\n            this.dados = dados;\n            this.cacheAtivo = cacheAtivo;\n            this.auditoriaAtiva = auditoriaAtiva;\n        }\n        String buscar(String chave) {\n            if (chave.isBlank()) throw new IllegalArgumentException();\n            if (auditoriaAtiva) eventos.add(\"Consulta: \" + chave);\n            if (cacheAtivo && cache.containsKey(chave)) return cache.get(chave);\n            String valor = dados.buscar(chave);\n            if (cacheAtivo) cache.put(chave, valor);\n            return valor;\n        }\n        int eventos() {\n            return eventos.size();\n        }\n    }\n    public static void main(String[] args) {\n        Memoria memoria = new Memoria();\n        Consulta consulta = new Consulta(memoria, true, true);\n        System.out.println(consulta.buscar(\"A\"));\n        System.out.println(consulta.buscar(\"A\"));\n        System.out.println(\"Leituras: \" + memoria.leituras());\n        System.out.println(\"Eventos: \" + consulta.eventos());\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "42bff3a061d380985e03f85dd6a71da10abf350b5592003bbbe0169ae2b7a7a0",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:07:23.097797+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:07:23.098034+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-659348f6-3f67-4bfc-8369-433495ed66c5\",\"object\":\"chat.completion\",\"created\":1796407644,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** sim  \\n- **Padrão recomendado:** Decorator  \\n- **Local:** `Consulta` (método `buscar`)  \\n- **Justificativa:**  \\n  O código atual combina cache e auditoria por meio de dois booleanos (`cacheAtivo`, `auditoriaAtiva`). Isso acoplou as responsabilidades de cache e auditoria dentro de uma única classe, tornando difícil adicionar novos comportamentos opcionais ou alterar a ordem em que eles são aplicados. O padrão Decorator permite encapsular cada comportamento em um objeto separado (por exemplo, `CacheDecorator`, `AuditDecorator`) que implementa a mesma interface (`Repositorio`) e pode ser encadeado em qualquer ordem. Assim, a lógica de composição fica fora da classe `Consulta`, reduzindo a complexidade e aumentando a flexibilidade para futuras extensões.\",\"reasoning\":\"We need to analyze if there's opportunity for GoF pattern. The code has a Consulta class that composes cache and audit flags. This is similar to decorator pattern: adding behavior. But current implementation uses flags; could use decorator to combine behaviors. So opportunity: yes. Recommend Decorator. Local: Consulta class, buscar method. Justification: flags coupling, need to combine optional behaviors. So answer.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.306834762,\"prompt_tokens\":686,\"prompt_time\":0.036335651,\"completion_tokens\":265,\"completion_time\":0.285798217,\"total_tokens\":951,\"total_time\":0.322133868,\"completion_tokens_details\":{\"reasoning_tokens\":82}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_e23fc997ca\",\"x_groq\":{\"id\":\"req_01m913tkate7n8n93kxa0yhxpv\",\"seed\":996108043},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:07:24.172959+00:00",
+      "elapsed_seconds": 1.066,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** sim  \n- **Padrão recomendado:** Decorator  \n- **Local:** `Consulta` (método `buscar`)  \n- **Justificativa:**  \n  O código atual combina cache e auditoria por meio de dois booleanos (`cacheAtivo`, `auditoriaAtiva`). Isso acoplou as responsabilidades de cache e auditoria dentro de uma única classe, tornando difícil adicionar novos comportamentos opcionais ou alterar a ordem em que eles são aplicados. O padrão Decorator permite encapsular cada comportamento em um objeto separado (por exemplo, `CacheDecorator`, `AuditDecorator`) que implementa a mesma interface (`Repositorio`) e pode ser encadeado em qualquer ordem. Assim, a lógica de composição fica fora da classe `Consulta`, reduzindo a complexidade e aumentando a flexibilidade para futuras extensões.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:07:24.172986+00:00"
+}

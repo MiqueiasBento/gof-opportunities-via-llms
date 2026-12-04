@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C21",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P1",
+  "repetition": 1,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "be86342929830f8bc5772e91475a40665e4d0d475faea7d9560bf3934a797996",
+  "prompt_sha256": "f78e051583573d220ebf6e925c28c2dfb52908167b96ab1af3a541c7b15de3ae",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C21 {\n    static final class Produto {\n        final String codigo;\n        final int minimo;\n        Produto(String codigo, int minimo) {\n            if (codigo.isBlank() || minimo < 0) throw new IllegalArgumentException();\n            this.codigo = codigo;\n            this.minimo = minimo;\n        }\n    }\n    static final class Estoque {\n        private final Map<String, Integer> saldos = new LinkedHashMap<>();\n        void entrada(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            saldos.merge(codigo, quantidade, Math::addExact);\n        }\n        boolean retirar(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            int saldo = saldos.getOrDefault(codigo, 0);\n            if (saldo < quantidade) return false;\n            saldos.put(codigo, saldo - quantidade);\n            return true;\n        }\n        int saldo(String codigo) {\n            return saldos.getOrDefault(codigo, 0);\n        }\n        void imprimirBaixos(List<Produto> produtos) {\n            for (Produto produto : produtos) {\n                if (saldo(produto.codigo) < produto.minimo)\n                    System.out.println(produto.codigo + \": \" + saldo(produto.codigo));\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Estoque estoque = new Estoque();\n        estoque.entrada(\"P1\", 5);\n        System.out.println(estoque.retirar(\"P1\", 3));\n        System.out.println(estoque.retirar(\"P1\", 4));\n        estoque.imprimirBaixos(List.of(new Produto(\"P1\", 3), new Produto(\"P2\", 1)));\n    }\n}\n```\n",
+  "context": "",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nCódigo:\n```java\nimport java.util.LinkedHashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class C21 {\n    static final class Produto {\n        final String codigo;\n        final int minimo;\n        Produto(String codigo, int minimo) {\n            if (codigo.isBlank() || minimo < 0) throw new IllegalArgumentException();\n            this.codigo = codigo;\n            this.minimo = minimo;\n        }\n    }\n    static final class Estoque {\n        private final Map<String, Integer> saldos = new LinkedHashMap<>();\n        void entrada(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            saldos.merge(codigo, quantidade, Math::addExact);\n        }\n        boolean retirar(String codigo, int quantidade) {\n            if (quantidade <= 0) throw new IllegalArgumentException();\n            int saldo = saldos.getOrDefault(codigo, 0);\n            if (saldo < quantidade) return false;\n            saldos.put(codigo, saldo - quantidade);\n            return true;\n        }\n        int saldo(String codigo) {\n            return saldos.getOrDefault(codigo, 0);\n        }\n        void imprimirBaixos(List<Produto> produtos) {\n            for (Produto produto : produtos) {\n                if (saldo(produto.codigo) < produto.minimo)\n                    System.out.println(produto.codigo + \": \" + saldo(produto.codigo));\n            }\n        }\n    }\n    public static void main(String[] args) {\n        Estoque estoque = new Estoque();\n        estoque.entrada(\"P1\", 5);\n        System.out.println(estoque.retirar(\"P1\", 3));\n        System.out.println(estoque.retirar(\"P1\", 4));\n        estoque.imprimirBaixos(List.of(new Produto(\"P1\", 3), new Produto(\"P2\", 1)));\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "a82755a05f44e909173e481eddda1252ca636250903b2cd6e9ddec8f1d294bc6",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T18:00:18.565360+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T18:00:18.565584+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-cdea1a89-7704-4b6d-bf65-1453b79afb6d\",\"object\":\"chat.completion\",\"created\":1796407219,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** não  \\n- **Padrão recomendado:** nenhum  \\n- **Local:** não se aplica  \\n- **Justificativa:**  \\n  O código implementa apenas um pequeno repositório de estoque com operações básicas de entrada, retirada e consulta de saldo, além de um método simples de impressão de itens abaixo do mínimo. Todas as responsabilidades estão concentradas em uma única classe (`Estoque`) e os métodos são pequenos, claros e não apresentam duplicação ou complexidade que justifique a introdução de um padrão de projeto.  \\n\\n  Não há evidências de:\\n  - **Polimorfismo ou substituição de comportamento** que exigiriam o padrão Strategy ou Template Method.  \\n  - **Criação de objetos complexos** que precisariam de um Factory ou Builder.  \\n  - **Comunicação entre objetos** que necessitariam de Observer, Mediator ou Command.  \\n  - **Encapsulamento de operações** que justificariam Command ou Iterator.  \\n  - **Reuso de estrutura de dados** que exigiria Decorator ou Composite.  \\n\\n  Portanto, o código atual está suficientemente simples e não apresenta problemas de manutenção, extensibilidade ou reutilização que justifiquem a aplicação de um novo padrão GoF.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code is simple. Maybe Observer? No. Strategy? No. Decorator? No. Template Method? No. Singleton? No. Factory? No. Command? No. Iterator? Already using List. Maybe Iterator pattern not needed. Maybe we could use Iterator for saldos map but not necessary. No obvious need. So answer: no opportunity.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.252544583,\"prompt_tokens\":629,\"prompt_time\":0.047774824,\"completion_tokens\":349,\"completion_time\":0.393287208,\"total_tokens\":978,\"total_time\":0.441062032,\"completion_tokens_details\":{\"reasoning_tokens\":85}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_565badff47\",\"x_groq\":{\"id\":\"req_01m913dmqaenf954najj2zcmgs\",\"seed\":1594742424},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T18:00:19.633744+00:00",
+      "elapsed_seconds": 1.064,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** não  \n- **Padrão recomendado:** nenhum  \n- **Local:** não se aplica  \n- **Justificativa:**  \n  O código implementa apenas um pequeno repositório de estoque com operações básicas de entrada, retirada e consulta de saldo, além de um método simples de impressão de itens abaixo do mínimo. Todas as responsabilidades estão concentradas em uma única classe (`Estoque`) e os métodos são pequenos, claros e não apresentam duplicação ou complexidade que justifique a introdução de um padrão de projeto.  \n\n  Não há evidências de:\n  - **Polimorfismo ou substituição de comportamento** que exigiriam o padrão Strategy ou Template Method.  \n  - **Criação de objetos complexos** que precisariam de um Factory ou Builder.  \n  - **Comunicação entre objetos** que necessitariam de Observer, Mediator ou Command.  \n  - **Encapsulamento de operações** que justificariam Command ou Iterator.  \n  - **Reuso de estrutura de dados** que exigiria Decorator ou Composite.  \n\n  Portanto, o código atual está suficientemente simples e não apresenta problemas de manutenção, extensibilidade ou reutilização que justifiquem a aplicação de um novo padrão GoF.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T18:00:19.633768+00:00"
+}

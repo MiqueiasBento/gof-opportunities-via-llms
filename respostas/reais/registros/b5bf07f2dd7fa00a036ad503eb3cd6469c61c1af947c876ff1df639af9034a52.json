@@ -1,0 +1,58 @@
+{
+  "protocol": "piloto-1",
+  "mode": "real",
+  "scenario": "C17",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "prompt": "P2",
+  "repetition": 2,
+  "parameters": {
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "code_sha256": "1f70b5957c0e5f532668987acbac9ae5049445f2336c3900d056fbba5bbfa079",
+  "prompt_sha256": "81c946111aaa63e0effa0e5f705e5145594c1a217266d1f2ed69ef76c34b9ad7",
+  "prompt_text": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nCada arquivo pode usar transformações de bytes combinadas. Outras marcações e codificações reversíveis serão acrescentadas; a leitura deve desfazer as etapas na ordem inversa, preservando a interface do canal. A inversão de bits é apenas uma transformação de demonstração.\n\nCódigo:\n```java\nimport java.util.Arrays;\n\npublic class C17 {\n    interface Canal {\n        void gravar(byte[] dados);\n        byte[] ler();\n    }\n    static final class Memoria implements Canal {\n        private byte[] dados = new byte[0];\n        public void gravar(byte[] dados) {\n            this.dados = dados.clone();\n        }\n        public byte[] ler() {\n            return dados.clone();\n        }\n    }\n    static final class Arquivo {\n        private final Canal canal;\n        private final boolean inverter;\n        private final boolean marcar;\n        Arquivo(Canal canal, boolean inverter, boolean marcar) {\n            this.canal = canal;\n            this.inverter = inverter;\n            this.marcar = marcar;\n        }\n        void salvar(byte[] original) {\n            byte[] dados = original.clone();\n            if (inverter) {\n                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];\n            }\n            if (marcar) {\n                dados = Arrays.copyOf(dados, dados.length + 1);\n                dados[dados.length - 1] = 42;\n            }\n            canal.gravar(dados);\n        }\n        byte[] abrir() {\n            byte[] dados = canal.ler();\n            if (marcar) {\n                if (dados.length == 0 || dados[dados.length - 1] != 42)\n                    throw new IllegalStateException(\"Marca inválida\");\n                dados = Arrays.copyOf(dados, dados.length - 1);\n            }\n            if (inverter) {\n                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];\n            }\n            return dados;\n        }\n    }\n    public static void main(String[] args) {\n        Canal canal = new Memoria();\n        Arquivo arquivo = new Arquivo(canal, true, true);\n        arquivo.salvar(new byte[] {10, 20, 30});\n        System.out.println(Arrays.toString(canal.ler()));\n        System.out.println(Arrays.toString(arquivo.abrir()));\n    }\n}\n```\n",
+  "context": "Cada arquivo pode usar transformações de bytes combinadas. Outras marcações e codificações reversíveis serão acrescentadas; a leitura deve desfazer as etapas na ordem inversa, preservando a interface do canal. A inversão de bits é apenas uma transformação de demonstração.",
+  "request_body": {
+    "model": "openai/gpt-oss-20b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analise o código Java abaixo e avalie se há uma oportunidade justificável de aplicar um novo padrão de projeto GoF.\nConsidere apenas as evidências disponíveis. É permitido concluir que nenhum padrão é necessário. Não presuma que todo código precisa de um padrão e não suponha requisitos futuros não informados.\nIndique no máximo uma recomendação principal. Não implemente nem apresente código refatorado.\nResponda em português com os campos:\n- Oportunidade: sim, não ou inconclusivo.\n- Padrão recomendado: nome do padrão GoF, nenhum ou inconclusivo.\n- Local: classes e métodos pertinentes, ou não se aplica.\n- Justificativa: problema observado e relação com a aplicabilidade do padrão; se nenhum, explique por que o código não justifica um novo padrão.\n\nContexto de uso e manutenção:\nCada arquivo pode usar transformações de bytes combinadas. Outras marcações e codificações reversíveis serão acrescentadas; a leitura deve desfazer as etapas na ordem inversa, preservando a interface do canal. A inversão de bits é apenas uma transformação de demonstração.\n\nCódigo:\n```java\nimport java.util.Arrays;\n\npublic class C17 {\n    interface Canal {\n        void gravar(byte[] dados);\n        byte[] ler();\n    }\n    static final class Memoria implements Canal {\n        private byte[] dados = new byte[0];\n        public void gravar(byte[] dados) {\n            this.dados = dados.clone();\n        }\n        public byte[] ler() {\n            return dados.clone();\n        }\n    }\n    static final class Arquivo {\n        private final Canal canal;\n        private final boolean inverter;\n        private final boolean marcar;\n        Arquivo(Canal canal, boolean inverter, boolean marcar) {\n            this.canal = canal;\n            this.inverter = inverter;\n            this.marcar = marcar;\n        }\n        void salvar(byte[] original) {\n            byte[] dados = original.clone();\n            if (inverter) {\n                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];\n            }\n            if (marcar) {\n                dados = Arrays.copyOf(dados, dados.length + 1);\n                dados[dados.length - 1] = 42;\n            }\n            canal.gravar(dados);\n        }\n        byte[] abrir() {\n            byte[] dados = canal.ler();\n            if (marcar) {\n                if (dados.length == 0 || dados[dados.length - 1] != 42)\n                    throw new IllegalStateException(\"Marca inválida\");\n                dados = Arrays.copyOf(dados, dados.length - 1);\n            }\n            if (inverter) {\n                for (int i = 0; i < dados.length; i++) dados[i] = (byte) ~dados[i];\n            }\n            return dados;\n        }\n    }\n    public static void main(String[] args) {\n        Canal canal = new Memoria();\n        Arquivo arquivo = new Arquivo(canal, true, true);\n        arquivo.salvar(new byte[] {10, 20, 30});\n        System.out.println(Arrays.toString(canal.ler()));\n        System.out.println(Arrays.toString(arquivo.abrir()));\n    }\n}\n```\n"
+      }
+    ],
+    "temperature": 0.2,
+    "max_completion_tokens": 4096,
+    "reasoning_effort": "low"
+  },
+  "id": "b5bf07f2dd7fa00a036ad503eb3cd6469c61c1af947c876ff1df639af9034a52",
+  "execution_order_seed": 20261124,
+  "created_at": "2026-12-04T17:52:49.355818+00:00",
+  "attempts": [
+    {
+      "number": 1,
+      "started_at": "2026-12-04T17:52:49.356097+00:00",
+      "timeout_seconds": 120,
+      "max_attempts_this_run": 3,
+      "backoff_seconds": 2,
+      "status": "success",
+      "error": null,
+      "http_status": 200,
+      "raw_http_body": "{\"id\":\"chatcmpl-fe2e4867-4ca2-4a13-8bb9-6e33b47c5af9\",\"object\":\"chat.completion\",\"created\":1796406770,\"model\":\"openai/gpt-oss-20b\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"- **Oportunidade:** sim  \\n- **Padrão recomendado:** Decorator (GoF)  \\n- **Local:** classe `Arquivo` – nos métodos `salvar` e `abrir` onde as transformações (inversão de bits e marcação) são aplicadas de forma sequencial.  \\n- **Justificativa:**  \\n  O código atual fixa duas transformações (inverter e marcar) dentro da classe `Arquivo`. Quando novas transformações reversíveis forem adicionadas, a classe precisará ser modificada, violando o princípio de abertura/fechamento. O padrão Decorator permite encapsular cada transformação em um objeto separado que implementa a mesma interface (`Canal`) e pode ser encadeado dinamicamente. Assim, cada etapa de transformação pode ser adicionada ou removida sem alterar a classe base, mantendo a interface do canal e a ordem inversa de leitura. No estado atual, a estrutura já sugere composição de comportamentos, o que justifica a aplicação do Decorator.\",\"reasoning\":\"We need to analyze if there's opportunity for a GoF pattern. The code has Arquivo that applies transformations (invert bits, mark). This is like decorator or strategy. But it's hardcoded. Could use Decorator to add transformations. So opportunity: yes, recommend Decorator. Local: Arquivo class, methods salvar/abrir. Justification: multiple transformations, need to compose.\"},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"queue_time\":0.155786429,\"prompt_tokens\":745,\"prompt_time\":0.044212048,\"completion_tokens\":297,\"completion_time\":0.334108961,\"total_tokens\":1042,\"total_time\":0.378321009,\"completion_tokens_details\":{\"reasoning_tokens\":79}},\"usage_breakdown\":null,\"system_fingerprint\":\"fp_92d51d08e5\",\"x_groq\":{\"id\":\"req_01m912zxxqe7gvvz4c435xy7d6\",\"seed\":591624234},\"service_tier\":\"on_demand\"}\n",
+      "ended_at": "2026-12-04T17:52:50.265413+00:00",
+      "elapsed_seconds": 0.902,
+      "retry_wait_seconds": null
+    }
+  ],
+  "status": "success",
+  "collector_sha256": "6745089b313f222f1a93220d1fecad9fab12f9f52507c52414ac8a4c64521942",
+  "python_version": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "raw_response": "- **Oportunidade:** sim  \n- **Padrão recomendado:** Decorator (GoF)  \n- **Local:** classe `Arquivo` – nos métodos `salvar` e `abrir` onde as transformações (inversão de bits e marcação) são aplicadas de forma sequencial.  \n- **Justificativa:**  \n  O código atual fixa duas transformações (inverter e marcar) dentro da classe `Arquivo`. Quando novas transformações reversíveis forem adicionadas, a classe precisará ser modificada, violando o princípio de abertura/fechamento. O padrão Decorator permite encapsular cada transformação em um objeto separado que implementa a mesma interface (`Canal`) e pode ser encadeado dinamicamente. Assim, cada etapa de transformação pode ser adicionada ou removida sem alterar a classe base, mantendo a interface do canal e a ordem inversa de leitura. No estado atual, a estrutura já sugere composição de comportamentos, o que justifica a aplicação do Decorator.",
+  "returned_model": "openai/gpt-oss-20b",
+  "finish_reason": "stop",
+  "response_issue": null,
+  "updated_at": "2026-12-04T17:52:50.265440+00:00"
+}

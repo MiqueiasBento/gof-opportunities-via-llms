@@ -1,0 +1,121 @@
+INICIANDO PROJETO 1: 2026-12-04_172622_projeto1
+INICIANDO gemini
+Modo: real; 144 células; saída: /home/miqueias/Documentos/UFC/8o semestre/Reuso de Software/LLMs e aplicação de padrões (TF)/repositorio/respostas/reais
+C18 gemini P1 r1: skipped
+C05 gemini P2 r1: skipped
+C06 gemini P1 r1: skipped
+C07 gemini P1 r2: skipped
+C20 gemini P1 r1: skipped
+C05 gemini P2 r2: skipped
+C23 gemini P2 r1: skipped
+C16 gemini P1 r3: skipped
+C17 gemini P1 r2: skipped
+C02 gemini P1 r2: skipped
+C24 gemini P2 r1: skipped
+C04 gemini P1 r1: skipped
+C17 gemini P2 r2: skipped
+C11 gemini P1 r1: skipped
+C16 gemini P1 r2: skipped
+C03 gemini P1 r1: skipped
+C22 gemini P1 r3: skipped
+C08 gemini P2 r3: skipped
+C07 gemini P2 r1: skipped
+C12 gemini P1 r3: skipped
+C09 gemini P2 r2: skipped
+C15 gemini P1 r2: skipped
+C22 gemini P2 r3: skipped
+C01 gemini P1 r2: skipped
+C10 gemini P1 r3: skipped
+C21 gemini P1 r2: skipped
+C10 gemini P2 r2: skipped
+C19 gemini P1 r2: skipped
+C12 gemini P2 r3: skipped
+C14 gemini P1 r3: success
+C19 gemini P1 r3: skipped
+C15 gemini P1 r1: skipped
+C17 gemini P1 r3: daily_quota_exhausted
+Cota diária de gemini esgotada: chamadas restantes deste provedor suspensas nesta execução.
+Execução encerrada. Há pendências; consulte os registros.
+Consolidado em /home/miqueias/Documentos/UFC/8o semestre/Reuso de Software/LLMs e aplicação de padrões (TF)/repositorio/analise/reais/gemini: {"pendente": 67, "revisar_falha_de_coleta": 85}
+ETAPA gemini ENCERRADA: {'success': 67, 'error': 70, 'uncertain': 7}
+296 registros examinados; conferir manualmente /home/miqueias/Documentos/UFC/8o semestre/Reuso de Software/LLMs e aplicação de padrões (TF)/repositorio/analise/reais/extracao.csv
+RETOMADA FINALIZADA: encerrada_com_pendencias
+PROJETO 1 ENCERRADO: {'success': 67, 'error': 70, 'uncertain': 7}
+INICIANDO PROJETO 2: 2026-12-04_172622_projeto2
+INICIANDO gemini
+Modo: real; 144 células; saída: /home/miqueias/Documentos/UFC/8o semestre/Reuso de Software/LLMs e aplicação de padrões (TF)/repositorio/respostas/reais
+C18 gemini P1 r1: skipped
+C05 gemini P2 r1: skipped
+C06 gemini P1 r1: skipped
+C07 gemini P1 r2: skipped
+C20 gemini P1 r1: skipped
+C05 gemini P2 r2: skipped
+C23 gemini P2 r1: skipped
+C16 gemini P1 r3: skipped
+C17 gemini P1 r2: skipped
+C02 gemini P1 r2: skipped
+C24 gemini P2 r1: skipped
+C04 gemini P1 r1: skipped
+C17 gemini P2 r2: skipped
+C11 gemini P1 r1: skipped
+C16 gemini P1 r2: skipped
+C03 gemini P1 r1: skipped
+C22 gemini P1 r3: skipped
+C08 gemini P2 r3: skipped
+C07 gemini P2 r1: skipped
+C12 gemini P1 r3: skipped
+C09 gemini P2 r2: skipped
+C15 gemini P1 r2: skipped
+C22 gemini P2 r3: skipped
+C01 gemini P1 r2: skipped
+C10 gemini P1 r3: skipped
+C21 gemini P1 r2: skipped
+C10 gemini P2 r2: skipped
+C19 gemini P1 r2: skipped
+C12 gemini P2 r3: skipped
+C14 gemini P1 r3: skipped
+C19 gemini P1 r3: skipped
+C15 gemini P1 r1: skipped
+C17 gemini P1 r3: success
+C02 gemini P1 r3: success
+C23 gemini P1 r3: skipped
+C23 gemini P1 r1: success
+C16 gemini P2 r1: skipped
+C24 gemini P2 r3: success
+C22 gemini P2 r1: success
+C04 gemini P2 r2: success
+C17 gemini P2 r1: skipped
+C13 gemini P2 r2: skipped
+C03 gemini P2 r2: skipped
+C19 gemini P2 r1: success
+C23 gemini P2 r2: skipped
+C08 gemini P1 r2: skipped
+C18 gemini P2 r3: success
+C13 gemini P1 r1: skipped
+C22 gemini P1 r1: success
+C02 gemini P2 r2: success
+C19 gemini P2 r3: success
+C14 gemini P1 r1: success
+C24 gemini P1 r3: success
+C15 gemini P2 r3: skipped
+C06 gemini P1 r2: success
+C01 gemini P1 r3: success
+C22 gemini P1 r2: success
+C21 gemini P2 r1: skipped
+C21 gemini P1 r3: success
+C21 gemini P2 r2: success
+C14 gemini P2 r1: success
+C14 gemini P2 r3: success
+C09 gemini P1 r1: skipped
+C18 gemini P1 r2: success
+C01 gemini P2 r2: success
+C15 gemini P2 r2: skipped
+C03 gemini P1 r2: daily_quota_exhausted
+Cota diária de gemini esgotada: chamadas restantes deste provedor suspensas nesta execução.
+Execução encerrada. Há pendências; consulte os registros.
+Consolidado em /home/miqueias/Documentos/UFC/8o semestre/Reuso de Software/LLMs e aplicação de padrões (TF)/repositorio/analise/reais/gemini: {"pendente": 89, "revisar_falha_de_coleta": 63}
+ETAPA gemini ENCERRADA: {'success': 89, 'error': 49, 'uncertain': 6}
+296 registros examinados; conferir manualmente /home/miqueias/Documentos/UFC/8o semestre/Reuso de Software/LLMs e aplicação de padrões (TF)/repositorio/analise/reais/extracao.csv
+RETOMADA FINALIZADA: encerrada_com_pendencias
+PROJETO 2 ENCERRADO: {'success': 89, 'error': 49, 'uncertain': 6}
+LOTES DE PROJETOS FINALIZADOS: encerrada_com_pendencias
