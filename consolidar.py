@@ -60,7 +60,7 @@ def validate_evaluation(row):
     return "avaliado"
 
 
-def consolidate(source, output, gold_path, evaluations_path=None):
+def consolidate(source, output, gold_path, evaluations_path=None, provider=None):
     if source.resolve() == output.resolve():
         raise ValueError("A análise deve ser gravada fora da pasta de coleta.")
     manifest = source / "manifesto.json"
@@ -82,6 +82,8 @@ def consolidate(source, output, gold_path, evaluations_path=None):
         gold["cenarios"].update(extension["cenarios"])
         gold_text += extension_path.read_text(encoding="utf-8")
     records = read_records(source)
+    if provider:
+        records = [record for record in records if record.get("provider") == provider]
     if any(record["mode"] != mode for record in records):
         raise ValueError("Mistura de modos detectada nos registros.")
     evaluations = read_evaluations(evaluations_path)
@@ -143,11 +145,14 @@ def main(argv=None):
     parser.add_argument("--saida", type=Path)
     parser.add_argument("--gabarito", type=Path, default=ROOT / "gabarito/preliminar.json")
     parser.add_argument("--avaliacoes", type=Path)
+    parser.add_argument("--modelo", choices=["gemini", "groq"])
     args = parser.parse_args(argv)
     try:
         manifest = json.loads((args.entrada / "manifesto.json").read_text(encoding="utf-8"))
         output = args.saida or ROOT / "analise" / ("testes" if manifest["mode"] == "test_infrastructure" else "reais")
-        counts = consolidate(args.entrada, output, args.gabarito, args.avaliacoes)
+        if args.modelo and not args.saida:
+            output = output / args.modelo
+        counts = consolidate(args.entrada, output, args.gabarito, args.avaliacoes, args.modelo)
     except (ValueError, OSError, KeyError) as error:
         parser.error(str(error))
     print(f"Consolidado em {output}: {json.dumps(counts, ensure_ascii=False)}")

@@ -238,3 +238,24 @@ Leia [o inventário e o procedimento de conclusão](analise/INVENTARIO_2026-12-0
 ## Cenários preparados para revisão humana
 
 A extensão C05–C24 foi reescrita para variar os problemas de design. Consulte [REVISAO_CENARIOS.md](REVISAO_CENARIOS.md) antes da rodada de revisão. Os 24 cenários compilaram e executaram localmente e 23 testes passaram. Os novos gabaritos permanecem `PENDENTE_VALIDACAO_HUMANA`; os controles C19–C24 têm 40–48 linhas, exceção justificada no relatório. Não iniciar coleta antes da revisão e do congelamento.
+
+## Retomada após limites de API (04/12/2026)
+
+O coletor passou a respeitar `google.rpc.RetryInfo.retryDelay` no corpo JSON,
+interromper chamadas de um provedor após cota diária esgotada e espaçar chamadas
+Gemini em pelo menos 13 segundos (`--intervalo-gemini`). Essas mudanças são
+operacionais; os prompts, cenários, modelos e parâmetros de geração congelados
+permanecem os mesmos. `--lote-coleta` registra a rodada em cada nova tentativa.
+
+Para retomar células incertas, `--retry-uncertain` implica nova chamada mesmo
+quando não se sabe se a anterior foi processada remotamente; o histórico é
+preservado. Chaves são lidas do ambiente; após mudar o `.env`, exporte novamente
+os valores para substituir os antigos.
+
+`python3 retomar_coleta.py --lote IDENTIFICADOR_UNICO` executa primeiro Groq e
+consolida em `analise/reais/groq/`, depois Gemini e consolida em
+`analise/reais/gemini/`. O progresso e a situação final ficam em
+`analise/RETOMADA_IDENTIFICADOR_UNICO.json`. O término é anunciado no log com
+`RETOMADA FINALIZADA: concluida` ou `encerrada_com_pendencias`. Esgotar a nova
+cota diária encerra a etapa Gemini com pendências, sem tentar as demais células.
+A extração e a consolidação não substituem a avaliação humana das respostas.

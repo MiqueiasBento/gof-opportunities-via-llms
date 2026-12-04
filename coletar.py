@@ -157,23 +157,46 @@ def parse_response(provider, raw):
             choice.get("finish_reason"))
 
 
-def retry_delay(headers, attempt, base):
+def quota_details(raw):
+    """Lê instruções de espera do Gemini sem depender da redação da mensagem."""
+    daily, delay = False, None
+    try:
+        error = json.loads(raw).get("error", {})
+        for detail in error.get("details", []):
+            for violation in detail.get("violations", []):
+                identifier = violation.get("quotaId", "").lower()
+                daily |= "perday" in identifier or "per_day" in identifier
+            value = detail.get("retryDelay", "")
+            if isinstance(value, str) and value.endswith("s"):
+                seconds = float(value[:-1])
+                if math.isfinite(seconds) and seconds >= 0:
+                    delay = max(delay or 0, seconds)
+        message = error.get("message", "").lower()
+        daily |= "per day limit" in message or "requests per day" in message
+    except (ValueError, TypeError, AttributeError):
+        pass
+    return daily, delay
+
+
+def retry_delay(headers, attempt, base, raw=""):
+    _, body_delay = quota_details(raw)
     value = next((v for k, v in headers.items() if k.lower() == "retry-after"), None)
     if value is not None:
         try:
             seconds = float(value)
             if math.isfinite(seconds):
-                return max(0, seconds)
+                return max(0, seconds, body_delay or 0)
         except ValueError:
             try:
-                return max(0, parsedate_to_datetime(value).timestamp() - time.time())
+                return max(0, parsedate_to_datetime(value).timestamp() - time.time(), body_delay or 0)
             except (ValueError, TypeError, OverflowError):
                 pass
-    return min(60, base * 2 ** (attempt - 1))
+    return max(min(60, base * 2 ** (attempt - 1)), body_delay or 0)
 
 
 def collect_cell(spec, output, *, key="", transport=post, sleep=time.sleep,
-                 max_attempts=3, timeout=120, backoff=2, retry_uncertain=False):
+                 max_attempts=3, timeout=120, backoff=2, retry_uncertain=False,
+                 collection_batch=None):
     path = Path(output) / "registros" / f"{spec['id']}.json"
     record = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
         **spec, "created_at": now(), "attempts": [], "status": "new",
@@ -187,6 +210,8 @@ def collect_cell(spec, output, *, key="", transport=post, sleep=time.sleep,
         return "uncertain_skipped"
     for index in range(1, max_attempts + 1):
         event = {"number": len(record["attempts"]) + 1, "started_at": now(),
+                 "collection_batch": collection_batch,
+                 "collector_sha256": digest(Path(__file__).read_text(encoding="utf-8")),
                  "timeout_seconds": timeout, "max_attempts_this_run": max_attempts,
                  "backoff_seconds": backoff, "status": "running", "error": None}
         record["attempts"].append(event)
@@ -214,8 +239,12 @@ def collect_cell(spec, output, *, key="", transport=post, sleep=time.sleep,
             else:
                 event["error"] = {"type": "http_error", "status": status}
                 record["status"] = "error"
-                if status in {408, 429, 500, 502, 503, 504} and index < max_attempts:
-                    delay = retry_delay(headers, index, backoff)
+                daily, body_delay = quota_details(raw)
+                if status == 429 and daily:
+                    event["daily_quota_exhausted"] = True
+                    event["suggested_retry_seconds"] = body_delay
+                elif status in {408, 429, 500, 502, 503, 504} and index < max_attempts:
+                    delay = retry_delay(headers, index, backoff, raw)
         except (URLError, TimeoutError, OSError) as error:
             # The server may have processed the request: do not silently resample.
             record["status"] = "uncertain"
@@ -229,7 +258,7 @@ def collect_cell(spec, output, *, key="", transport=post, sleep=time.sleep,
             break
         print(f"  HTTP temporário; nova tentativa em {delay:.1f}s", flush=True)
         sleep(delay)
-    return record["status"]
+    return "daily_quota_exhausted" if event.get("daily_quota_exhausted") else record["status"]
 
 
 def positive_int(value):
@@ -258,6 +287,9 @@ def main(argv=None):
     parser.add_argument("--tentativas", type=positive_int, default=3)
     parser.add_argument("--timeout", type=positive_int, default=120)
     parser.add_argument("--intervalo", type=float, default=2)
+    parser.add_argument("--intervalo-gemini", type=float, default=13,
+                        help="intervalo mínimo para o Gemini; padrão 13s para até 5 chamadas/minuto")
+    parser.add_argument("--lote-coleta", help="identificador operacional da rodada; não altera o ID experimental")
     parser.add_argument("--ordem-seed", type=int, default=20261124)
     parser.add_argument("--retry-uncertain", action="store_true",
                         help="repetir requisições interrompidas; pode haver cobrança remota anterior")
@@ -266,6 +298,8 @@ def main(argv=None):
         parser.error("--temperatura deve estar entre 0 e 2")
     if not math.isfinite(args.intervalo) or args.intervalo < 0:
         parser.error("--intervalo deve ser não negativo")
+    if not math.isfinite(args.intervalo_gemini) or args.intervalo_gemini < 0:
+        parser.error("--intervalo-gemini deve ser não negativo")
     repetitions = [args.repeticao] if args.repeticao else range(1, args.repeticoes + 1)
     specs = [make_spec(s, m, p, r, simulate=args.simular, temperature=args.temperatura,
                        max_tokens=args.max_tokens, thinking_level=args.thinking_level,
@@ -298,22 +332,32 @@ def main(argv=None):
             save_json(manifest_path, {"mode": mode, "protocol": PROTOCOL, "created_at": now()})
         print(f"Modo: {mode}; {len(specs)} células; saída: {output}", flush=True)
         bad = False
+        blocked_providers = set()
         try:
             for spec in specs:
+                if spec["provider"] in blocked_providers:
+                    continue
                 spec["execution_order_seed"] = args.ordem_seed
                 result = collect_cell(spec, output,
                                       key="" if args.simular else os.environ[MODELS[spec["provider"]][1]],
                                       transport=simulated_post if args.simular else post,
                                       max_attempts=args.tentativas, timeout=args.timeout,
-                                      retry_uncertain=args.retry_uncertain)
+                                      retry_uncertain=args.retry_uncertain,
+                                      collection_batch=args.lote_coleta)
                 print(f"{spec['scenario']} {spec['provider']} {spec['prompt']} r{spec['repetition']}: {result}", flush=True)
                 bad |= result not in {"success", "skipped"}
+                if result == "daily_quota_exhausted":
+                    blocked_providers.add(spec["provider"])
+                    print(f"Cota diária de {spec['provider']} esgotada: chamadas restantes deste provedor suspensas nesta execução.", flush=True)
                 if result not in {"skipped", "uncertain_skipped"}:
                     export_results(output)
                     if not args.simular:
-                        time.sleep(args.intervalo)
+                        time.sleep(max(args.intervalo, args.intervalo_gemini)
+                                   if spec["provider"] == "gemini" else args.intervalo)
         finally:
             export_results(output)
+    print("Execução encerrada. " + ("Há pendências; consulte os registros." if bad else
+                                   "Seleção percorrida; confira os estados e eventuais respostas inválidas anteriores."), flush=True)
     return 1 if bad else 0
 
 
