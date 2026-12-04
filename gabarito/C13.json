@@ -1,7 +1,7 @@
 {
   "id": "C13",
   "tipo": "positivo",
-  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "status": "APROVADO_VALIDACAO_HUMANA",
   "oportunidade": true,
   "padrao_esperado": "Observer",
   "problema": "Histórico e contador consultam periodicamente a versão do documento (polling), duplicam o controle de mudança e perdem alterações ocorridas entre duas consultas.",
@@ -11,5 +11,10 @@
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": null,
   "ressalva": "Não confundir com Memento/Command apenas por existir histórico: aqui ele registra títulos, não restaura estados. Mediator não se aplica, pois não há interação entre pares. Corrigir só a chamada de verificação após cada alteração mantém o acoplamento ao ciclo de consulta.",
-  "code_sha256": "2b73179cdd131d871b93311fe63f08fe9abcb0bebb4050401a14a0cb4efaf8be"
+  "code_sha256": "2b73179cdd131d871b93311fe63f08fe9abcb0bebb4050401a14a0cb4efaf8be",
+  "aprovacao_humana": {
+    "data": "2026-12-04",
+    "fonte": "Confirmação explícita do usuário nesta conversa em 04/12/2026",
+    "declaracao": "Validação humana realizada e aprovada; autorização para registrar, congelar e iniciar a coleta hoje."
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "C20",
   "tipo": "controle",
-  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "status": "APROVADO_VALIDACAO_HUMANA",
   "oportunidade": false,
   "padrao_esperado": "nenhum",
   "problema": "Importação local de inteiros com diagnóstico de linhas inválidas.",
@@ -11,5 +11,10 @@
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": "Há um formato fixo, validação explícita e resultado imutável. Tratamento de erro e repetição por linha não constituem uma oportunidade GoF adicional.",
   "ressalva": "Não inferir múltiplos formatos ou fontes de leitura.",
-  "code_sha256": "701bcdaa5a866a320f968cd086ac3625869f615a27a91e93c17f514f144b471d"
+  "code_sha256": "701bcdaa5a866a320f968cd086ac3625869f615a27a91e93c17f514f144b471d",
+  "aprovacao_humana": {
+    "data": "2026-12-04",
+    "fonte": "Confirmação explícita do usuário nesta conversa em 04/12/2026",
+    "declaracao": "Validação humana realizada e aprovada; autorização para registrar, congelar e iniciar a coleta hoje."
+  }
 }

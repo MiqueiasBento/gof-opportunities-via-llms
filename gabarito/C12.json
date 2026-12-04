@@ -1,7 +1,7 @@
 {
   "id": "C12",
   "tipo": "positivo",
-  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "status": "APROVADO_VALIDACAO_HUMANA",
   "oportunidade": true,
   "padrao_esperado": "Observer",
   "problema": "A sincronização de gráfico e alarme é responsabilidade de um único caminho de atualização, fora da estação.",
@@ -11,5 +11,10 @@
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": null,
   "ressalva": "Sob P1 há um único produtor e a sincronização está centralizada; a evidência depende sobretudo do contexto P2 (novas fontes de leitura). Identificar a necessidade na origem; não apenas mover chamadas para outro controlador.",
-  "code_sha256": "58a36c4daee111eb81e8450c39637fe7b94db35232f170c069a9235dab385518"
+  "code_sha256": "58a36c4daee111eb81e8450c39637fe7b94db35232f170c069a9235dab385518",
+  "aprovacao_humana": {
+    "data": "2026-12-04",
+    "fonte": "Confirmação explícita do usuário nesta conversa em 04/12/2026",
+    "declaracao": "Validação humana realizada e aprovada; autorização para registrar, congelar e iniciar a coleta hoje."
+  }
 }

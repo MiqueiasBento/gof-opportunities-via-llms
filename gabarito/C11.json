@@ -1,7 +1,7 @@
 {
   "id": "C11",
   "tipo": "positivo",
-  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "status": "APROVADO_VALIDACAO_HUMANA",
   "oportunidade": true,
   "padrao_esperado": "Observer",
   "problema": "Mudanças de matrícula repetem chamadas a consumidores concretos de disponibilidade.",
@@ -11,5 +11,10 @@
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": null,
   "ressalva": "Preservar política de aviso e inicialização; não assumir que cada vaga representa evento único.",
-  "code_sha256": "b0ec411fbb5da2b7203cc7c3170d7610a4bc5e7037dfa7f712262880e670bed0"
+  "code_sha256": "b0ec411fbb5da2b7203cc7c3170d7610a4bc5e7037dfa7f712262880e670bed0",
+  "aprovacao_humana": {
+    "data": "2026-12-04",
+    "fonte": "Confirmação explícita do usuário nesta conversa em 04/12/2026",
+    "declaracao": "Validação humana realizada e aprovada; autorização para registrar, congelar e iniciar a coleta hoje."
+  }
 }

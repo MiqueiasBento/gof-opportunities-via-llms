@@ -1,7 +1,7 @@
 {
   "id": "C05",
   "tipo": "positivo",
-  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "status": "APROVADO_VALIDACAO_HUMANA",
   "oportunidade": true,
   "padrao_esperado": "Strategy",
   "problema": "Seleção de bolsistas reúne filtragem e ordenação de editais diferentes em um único método.",
@@ -11,5 +11,10 @@
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": null,
   "ressalva": "Distinguir a troca de um Comparator da substituição da seleção completa.",
-  "code_sha256": "4d2b6a9f05773d2cf11facde56f6c632f1072d0b03d320f479a48d5dfde8dedd"
+  "code_sha256": "4d2b6a9f05773d2cf11facde56f6c632f1072d0b03d320f479a48d5dfde8dedd",
+  "aprovacao_humana": {
+    "data": "2026-12-04",
+    "fonte": "Confirmação explícita do usuário nesta conversa em 04/12/2026",
+    "declaracao": "Validação humana realizada e aprovada; autorização para registrar, congelar e iniciar a coleta hoje."
+  }
 }

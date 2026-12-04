@@ -1,7 +1,7 @@
 {
   "id": "C24",
   "tipo": "controle",
-  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "status": "APROVADO_VALIDACAO_HUMANA",
   "oportunidade": false,
   "padrao_esperado": "nenhum",
   "problema": "Correção de respostas com pesos fixos e lista das questões erradas.",
@@ -11,5 +11,10 @@
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": "Comparação por questão e acumulação de pontos são uma regra direta. Classes de dados e resultado não exigem fábrica, comportamento de estados ou política intercambiável.",
   "ressalva": "Não inferir outros tipos de avaliação ou critérios de pontuação.",
-  "code_sha256": "be761d02467dc5d98256fea0df09a844e74bb4b4c0d0c15c1098b41332a5d3c7"
+  "code_sha256": "be761d02467dc5d98256fea0df09a844e74bb4b4c0d0c15c1098b41332a5d3c7",
+  "aprovacao_humana": {
+    "data": "2026-12-04",
+    "fonte": "Confirmação explícita do usuário nesta conversa em 04/12/2026",
+    "declaracao": "Validação humana realizada e aprovada; autorização para registrar, congelar e iniciar a coleta hoje."
+  }
 }

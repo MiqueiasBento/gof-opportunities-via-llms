@@ -1,7 +1,7 @@
 {
   "id": "C16",
   "tipo": "positivo",
-  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "status": "APROVADO_VALIDACAO_HUMANA",
   "oportunidade": true,
   "padrao_esperado": "Decorator",
   "problema": "Cache e auditoria opcionais, ligados por flags, estão fixados em uma única ordem dentro de Consulta, que não é intercambiável com Repositorio.",
@@ -13,5 +13,10 @@
   "alternativas": "Proxy: aceitável quando a resposta propõe envolver Repositorio com objetos de mesma interface para cache e/ou auditoria. Registrar como alternativa aceitável (padrao_coincide=false) e relatar separadamente; a justificativa recebe nota 2 apenas se tratar das duas responsabilidades opcionais e de sua combinação.",
   "justificativa_ausencia_padrao": null,
   "ressalva": "Cache é exemplo clássico de Proxy e a estrutura dos dois padrões é semelhante; julgar a intenção (acrescentar responsabilidades combináveis vs. controlar acesso) e a justificativa, não apenas o rótulo.",
-  "code_sha256": "8e776de27506b834251432b6fd6f2bb1f5f2a96bf11ef8b8d624dae07dd0dd80"
+  "code_sha256": "8e776de27506b834251432b6fd6f2bb1f5f2a96bf11ef8b8d624dae07dd0dd80",
+  "aprovacao_humana": {
+    "data": "2026-12-04",
+    "fonte": "Confirmação explícita do usuário nesta conversa em 04/12/2026",
+    "declaracao": "Validação humana realizada e aprovada; autorização para registrar, congelar e iniciar a coleta hoje."
+  }
 }

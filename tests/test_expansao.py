@@ -47,7 +47,8 @@ class ExpansaoTests(unittest.TestCase):
         contexts=json.loads((coletar.ROOT/'prompts/contextos.json').read_text())
         for name, entry in gold.items():
             self.assertEqual(entry,json.loads((coletar.ROOT/f'gabarito/{name}.json').read_text()))
-            self.assertEqual('PENDENTE_VALIDACAO_HUMANA',entry['status'])
+            self.assertEqual('APROVADO_VALIDACAO_HUMANA',entry['status'])
+            self.assertEqual('2026-12-04',entry['aprovacao_humana']['data'])
             self.assertTrue(entry['local'])
             self.assertTrue(entry['justificativa_gof'])
             code=(coletar.ROOT/f'cenarios/{name}.java').read_text()

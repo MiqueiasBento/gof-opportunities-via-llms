@@ -1,25 +1,25 @@
-cenario,padrao_esperado,autor,revisor,status_validacao,status_coleta,parecer_llm
-C01,Strategy,Miqueias,Julian,VALIDALADO_COMO_ADEQUADO,4/12 respostas válidas dos modelos do protocolo,
-C02,Factory Method,Miqueias,Julian,VALIDALADO_COMO_ADEQUADO,4/12 respostas válidas dos modelos do protocolo,
-C03,nenhum,Miqueias,Julian,VALIDALADO_COMO_ADEQUADO,4/12 respostas válidas dos modelos do protocolo,
-C04,nenhum,Miqueias,Julian,VALIDALADO_COMO_ADEQUADO,4/12 respostas válidas dos modelos do protocolo,
-C05,Strategy,Miqueias,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C06,Strategy,Miqueias,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C07,Strategy,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C08,Factory Method,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda; ressalva ampliada (Template Method)
-C09,Factory Method,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C10,Factory Method,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C11,Observer,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C12,Observer,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda; ressalva ampliada (evidência fraca em P1)
-C13,Observer,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,cenário reescrito (polling); confirmar
-C14,Observer,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C15,Decorator,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C16,Decorator,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda; gabarito ajustado (Proxy como alternativa aceitável)
-C17,Decorator,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C18,Decorator,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,cenário ampliado (terceiro adorno); confirmar
-C19,nenhum,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C20,nenhum,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C21,nenhum,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C22,nenhum,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C23,nenhum,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
-C24,nenhum,,,PENDENTE_VALIDACAO_HUMANA,0/12; não iniciada,concorda
+cenario,padrao_esperado,autor,revisor,status_validacao,status_coleta,parecer_llm,data_aprovacao,fonte_aprovacao
+C01,Strategy,Miqueias,Julian,APROVADO_VALIDACAO_HUMANA,4/12 respostas válidas dos modelos do protocolo,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C02,Factory Method,Miqueias,Julian,APROVADO_VALIDACAO_HUMANA,4/12 respostas válidas dos modelos do protocolo,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C03,nenhum,Miqueias,Julian,APROVADO_VALIDACAO_HUMANA,4/12 respostas válidas dos modelos do protocolo,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C04,nenhum,Miqueias,Julian,APROVADO_VALIDACAO_HUMANA,4/12 respostas válidas dos modelos do protocolo,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C05,Strategy,Miqueias,Julian,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C06,Strategy,Miqueias,Julian,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C07,Strategy,Miqueias,Julian,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C08,Factory Method,Julian,Daniel,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda; ressalva ampliada (Template Method),2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C09,Factory Method,Julian,Daniel,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C10,Factory Method,Julian,Daniel,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C11,Observer,Julian,Daniel,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C12,Observer,Julian,Daniel,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda; ressalva ampliada (evidência fraca em P1),2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C13,Observer,Julian,Daniel,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,cenário reescrito (polling); confirmar,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C14,Observer,Julian,Daniel,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C15,Decorator,Julian,Daniel,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C16,Decorator,Julian,Daniel,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda; gabarito ajustado (Proxy como alternativa aceitável),2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C17,Decorator,Daniel,Julian,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C18,Decorator,Daniel,Julian,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,cenário ampliado (terceiro adorno); confirmar,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C19,nenhum,Daniel,Julian,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C20,nenhum,Daniel,Julian,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C21,nenhum,Daniel,Julian,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C22,nenhum,Daniel,Julian,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C23,nenhum,Daniel,Julian,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026
+C24,nenhum,Daniel,Julian,APROVADO_VALIDACAO_HUMANA,0/12; não iniciada,concorda,2026-12-04,Confirmação explícita do usuário nesta conversa em 04/12/2026

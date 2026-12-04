@@ -1,3 +1,5 @@
+> **Atualização em 04/12/2026:** a equipe confirmou nesta conversa a aprovação humana de todos os cenários. Os estados anteriores abaixo são históricos. A versão aprovada e os parâmetros estão registrados em `analise/CONGELAMENTO_2026-12-04.json` (caminho a partir da raiz do repositório). O gabarito original do piloto foi preservado; sua aprovação está registrada no acompanhamento.
+
 # Piloto: identificação de oportunidades GoF por LLMs
 
 Artefato experimental para avaliar recomendações em Java, sem implementar refatorações.

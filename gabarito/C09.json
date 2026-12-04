@@ -1,7 +1,7 @@
 {
   "id": "C09",
   "tipo": "positivo",
-  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "status": "APROVADO_VALIDACAO_HUMANA",
   "oportunidade": true,
   "padrao_esperado": "Factory Method",
   "problema": "A rotina comum escolhe tipos concretos de sessão e acessa configuração da subclasse remota.",
@@ -11,5 +11,10 @@
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": null,
   "ressalva": "O canal remoto é simulado localmente; a oportunidade é criação de sessão, não transporte de rede.",
-  "code_sha256": "376f990578aef2f8757c88d0c4494e668e56c155772bb9dce3e3602e6de6b07e"
+  "code_sha256": "376f990578aef2f8757c88d0c4494e668e56c155772bb9dce3e3602e6de6b07e",
+  "aprovacao_humana": {
+    "data": "2026-12-04",
+    "fonte": "Confirmação explícita do usuário nesta conversa em 04/12/2026",
+    "declaracao": "Validação humana realizada e aprovada; autorização para registrar, congelar e iniciar a coleta hoje."
+  }
 }

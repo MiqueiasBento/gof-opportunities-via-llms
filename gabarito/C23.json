@@ -1,7 +1,7 @@
 {
   "id": "C23",
   "tipo": "controle",
-  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "status": "APROVADO_VALIDACAO_HUMANA",
   "oportunidade": false,
   "padrao_esperado": "nenhum",
   "problema": "Cálculo de comprimento de uma sequência de pontos e consulta em retângulo.",
@@ -11,5 +11,10 @@
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": "Uma lista plana e dois cálculos geométricos não formam árvore parte-todo nem família de comportamentos alternativos. Novos padrões não são necessários para percorrer a coleção.",
   "ressalva": "Não inferir rotas alternativas, renderização ou hierarquia de figuras.",
-  "code_sha256": "f0ac9023c16ca4992259889b49f944612376214a2ee6819a0d6cd9f9bfc4654b"
+  "code_sha256": "f0ac9023c16ca4992259889b49f944612376214a2ee6819a0d6cd9f9bfc4654b",
+  "aprovacao_humana": {
+    "data": "2026-12-04",
+    "fonte": "Confirmação explícita do usuário nesta conversa em 04/12/2026",
+    "declaracao": "Validação humana realizada e aprovada; autorização para registrar, congelar e iniciar a coleta hoje."
+  }
 }

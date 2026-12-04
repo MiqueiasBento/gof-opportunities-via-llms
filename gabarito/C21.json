@@ -1,7 +1,7 @@
 {
   "id": "C21",
   "tipo": "controle",
-  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "status": "APROVADO_VALIDACAO_HUMANA",
   "oportunidade": false,
   "padrao_esperado": "nenhum",
   "problema": "Manutenção de saldos e consulta explícita dos produtos abaixo do mínimo.",
@@ -11,5 +11,10 @@
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": "Consultar saldos após operações não estabelece uma dependência de notificação automática. A estrutura é uma coleção plana com operações estáveis; não há necessidade demonstrada de Observer, Composite ou Singleton.",
   "ressalva": "Limite mínimo não implica requisito de alarme automático.",
-  "code_sha256": "be86342929830f8bc5772e91475a40665e4d0d475faea7d9560bf3934a797996"
+  "code_sha256": "be86342929830f8bc5772e91475a40665e4d0d475faea7d9560bf3934a797996",
+  "aprovacao_humana": {
+    "data": "2026-12-04",
+    "fonte": "Confirmação explícita do usuário nesta conversa em 04/12/2026",
+    "declaracao": "Validação humana realizada e aprovada; autorização para registrar, congelar e iniciar a coleta hoje."
+  }
 }

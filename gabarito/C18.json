@@ -1,7 +1,7 @@
 {
   "id": "C18",
   "tipo": "positivo",
-  "status": "PENDENTE_VALIDACAO_HUMANA",
+  "status": "APROVADO_VALIDACAO_HUMANA",
   "oportunidade": true,
   "padrao_esperado": "Decorator",
   "problema": "Destaque, margem e borda são responsabilidades opcionais combinadas por flags em uma única classe, com ordem de aninhamento fixa, e precisam manter largura e desenho em acordo.",
@@ -11,5 +11,10 @@
   "alternativas": "Nenhuma alternativa GoF adicional proposta; recomendações diferentes precisam de adjudicação humana.",
   "justificativa_ausencia_padrao": null,
   "ressalva": "Com escopo fixo, uma única classe com parâmetros pode bastar; a oportunidade apoia-se na combinação de três adornos com ordem fixa e, em P2, na ordem configurável. Distinguir adornos externos de alteração da estrutura interna de um trecho.",
-  "code_sha256": "38959069f56ca175ba8cab3fb18fbcf41d44cda3148150626a73f86d2389d30b"
+  "code_sha256": "38959069f56ca175ba8cab3fb18fbcf41d44cda3148150626a73f86d2389d30b",
+  "aprovacao_humana": {
+    "data": "2026-12-04",
+    "fonte": "Confirmação explícita do usuário nesta conversa em 04/12/2026",
+    "declaracao": "Validação humana realizada e aprovada; autorização para registrar, congelar e iniciar a coleta hoje."
+  }
 }

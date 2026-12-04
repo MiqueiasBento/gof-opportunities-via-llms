@@ -1,3 +1,5 @@
+> **Atualização em 04/12/2026:** a equipe confirmou nesta conversa a aprovação humana de todos os cenários. Os estados anteriores abaixo são históricos. A versão aprovada e os parâmetros estão registrados em `analise/CONGELAMENTO_2026-12-04.json` (caminho a partir da raiz do repositório). O gabarito original do piloto foi preservado; sua aprovação está registrada no acompanhamento.
+
 # Revisão técnica dos cenários — 03/12/2026
 
 Os 20 casos de extensão foram reescritos após identificar semelhanças excessivas na versão anterior. Os quatro cenários do piloto, seu gabarito, P1/P2, os quatro contextos originais e todos os arquivos de respostas foram preservados. A conferência de hashes anteriores confirmou essa preservação. Não houve consulta às APIs nem coleta nesta tarefa.
