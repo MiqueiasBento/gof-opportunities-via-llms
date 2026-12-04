@@ -259,3 +259,11 @@ consolida em `analise/reais/groq/`, depois Gemini e consolida em
 `RETOMADA FINALIZADA: concluida` ou `encerrada_com_pendencias`. Esgotar a nova
 cota diária encerra a etapa Gemini com pendências, sem tentar as demais células.
 A extração e a consolidação não substituem a avaliação humana das respostas.
+
+Para projetos adicionais autorizados pela equipe, carregue as respectivas chaves
+em variáveis de ambiente distintas e execute, por exemplo:
+`python3 retomar_projetos.py --lote IDENTIFICADOR_UNICO --chaves-env GEMINI_PROJETO_1 GEMINI_PROJETO_2`.
+Os argumentos são nomes de variáveis, nunca as chaves. Cada projeto recebe um lote
+próprio e usa a retomada normal; cota diária esgotada suspende aquele lote. O
+andamento conjunto fica em `analise/PROJETOS_IDENTIFICADOR_UNICO.json`. O uso de
+projetos diferentes deve constar da descrição da coleta no artigo.

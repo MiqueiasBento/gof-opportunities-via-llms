@@ -29,6 +29,7 @@ def matrix():
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--lote',required=True)
+    parser.add_argument('--modelo', nargs='+', choices=['groq','gemini'], default=['groq','gemini'])
     args=parser.parse_args()
     path=c.ROOT/'analise'/f'RETOMADA_{args.lote}.json'
     if path.exists():
@@ -49,7 +50,7 @@ def main():
             'etapas':[]}
     c.save_json(path,record)
     try:
-        for provider in ['groq','gemini']:
+        for provider in dict.fromkeys(args.modelo):
             command=[sys.executable,'-u',str(c.ROOT/'coletar.py'),'--modelo',provider,
                      '--repeticoes','3','--retry-uncertain','--lote-coleta',args.lote]
             stage={'modelo':provider,'inicio_utc':c.now(),'comando':command[2:]}
