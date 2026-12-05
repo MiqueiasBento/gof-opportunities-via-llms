@@ -1,10 +1,56 @@
+> **Atualização da consolidação — 04/12/2026:** os três blocos foram preenchidos por Miqueias (C01–C08), Daniel (C09–C16) e Julian (C17–C24), e as 96 respostas da repetição 1 foram reunidas em [avaliacao_humana.csv](avaliacao_humana.csv). Consulte [consolidacao_humana.json](consolidacao_humana.json) e [resumo_avaliacao_humana.csv](resumo_avaliacao_humana.csv). Os 22 casos sinalizados das repetições 2/3 foram conferidos por Miqueias, com zero pendências e duas alternativas Proxy aceitas, conforme [revisao_repeticoes_2_3.csv](revisao_repeticoes_2_3.csv). A equipe informou que não realizará dupla avaliação independente e fará a validação final por fora. As instruções anteriores abaixo descrevem o fluxo de preparação e incluem situações históricas, como formulários vazios e a distribuição antiga. As pré-anotações foram informadas como humanas exploratórias de Miqueias e Daniel; apoio de IA não equivale a segundo avaliador humano.
+
 # Guia rápido da avaliação humana
 
 **Objetivo:** revisar as respostas dos modelos, confirmar a decisão e o padrão
 recomendado e julgar a localização e a justificativa. A aprovação dos cenários já
 ocorreu; a avaliação das respostas ainda precisa ser preenchida pela equipe.
 
-## 1. Dividir o trabalho
+## Comece aqui: aproveitar o commit do Daniel
+
+O commit `593be3f` adicionou **propostas**, não confirmações de leitura: todas as
+96 linhas estão com `avaliador = pre-anotacao`. Há 81 notas 2, 13 notas 1 e 2
+notas 0 sugeridas; esses números ainda não são resultados humanos finais.
+
+Para organizar a primeira conferência, a divisão sugerida é:
+
+| Responsável sugerido | Arquivo de partida | Respostas |
+| --- | --- | ---: |
+| Miqueias | [pré-anotação C01–C08](pre_anotacao_C01_C08.csv) | 32 |
+| Julian | [pré-anotação C09–C16](pre_anotacao_C09_C16.csv) | 32 |
+| Daniel | [pré-anotação C17–C24](pre_anotacao_C17_C24.csv) | 32 |
+
+Salvar uma cópia com o próprio nome e conferir cada linha. Ler
+`resposta_original`, comparar com código/gabarito, confirmar ou corrigir
+`oportunidade`, `padrao`, `local_correto` e `justificativa_nota`, registrar dúvidas
+em `observacoes` e substituir `pre-anotacao` pelo próprio nome **só após ler a
+linha**. Não é necessário refazer as sugestões que estiverem corretas.
+
+A nota depende da justificativa concreta: não confirmar uma nota apenas porque
+a resposta é negativa em P1 ou positiva em P2. As propostas são auxiliares. Os
+13 casos sinalizados da repetição 1 são prioritários, mas as outras linhas também
+precisam ser lidas. A seguir, estão a rubrica e os links para código e relatórios.
+
+**Diferença em relação ao protocolo original:** o documento de planejamento
+previa dois integrantes avaliando localização/justificativa na repetição 1, sem
+identificação do modelo. Uma primeira conferência de 32 linhas por integrante
+não satisfaz sozinha esse requisito. Para duas leituras, outra pessoa deve
+examinar cada bloco e registrar sua avaliação em arquivo separado, preservando
+os dois julgamentos; depois a equipe resolve divergências. A distribuição pode
+ser Miqueias/Julian em C01–C08, Julian/Daniel em C09–C16 e Daniel/Miqueias em
+C17–C24: cada integrante faz 32 primeiras leituras e 32 segundas leituras.
+
+Estas planilhas revelam o modelo e as pré-notas. Não descrever a conferência como
+cega ou independente das propostas. Se a equipe adotar esse fluxo assistido para
+fechar o estudo, precisa registrar a mudança em relação ao planejamento e sua
+limitação no método do artigo. Os arquivos aqui não formalizam essa decisão.
+
+Ao final, reunir uma versão adjudicada com 96 IDs únicos, sem apagar as avaliações
+individuais. Conferir também os casos sinalizados das repetições 2/3 para decisão
+e padrão. Só então consolidar os julgamentos humanos de localização/justificativa
+e atualizar o artigo: os relatórios automáticos já existentes não fazem essa etapa.
+
+## 1. Formulários originais em branco
 
 Cada integrante fica com um bloco de **32 respostas da repetição 1**:
 

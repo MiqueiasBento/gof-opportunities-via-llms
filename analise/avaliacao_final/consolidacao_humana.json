@@ -1,0 +1,144 @@
+{
+  "natureza": "CONSOLIDACAO_DE_REGISTROS_HUMANOS_SEM_NOVA_ADJUDICACAO",
+  "data_utc": "2026-12-05T02:12:08.154035+00:00",
+  "respostas_repeticao_1": 96,
+  "cenarios_distintos": 24,
+  "avaliadores": {
+    "Miqueias": 32,
+    "Daniel": 32,
+    "Julian": 32
+  },
+  "arquivos_da_auditoria_com_hash_conferido": 327,
+  "casos_repeticoes_2_3_sem_registro_humano_no_formulario_gerado": 0,
+  "revisao_repeticoes_2_3": {
+    "total": 22,
+    "revisados": 22,
+    "pendentes": 0,
+    "alternativas_aceitas": 2,
+    "sha256": "5ea93cd06a6eff51e83d9422fd5c56b6cf2d0af937981874d1c44be884cf3159"
+  },
+  "divergencias_transcricao_auto": [],
+  "hashes_blocos_e_referencias": {
+    "analise/avaliacao_final/classificacoes_288.csv": "f7713cd7ab2e1aed32e15c5b9f131ba0df73224282d92e8faef835b5dc98bbd1",
+    "analise/avaliacao_final/casos_revisao.csv": "d719980830dd50b0a16dd51302d4e013916f325debb32827f202b9a49cf11253",
+    "analise/avaliacao_final/auditoria.json": "41b26d70dab8ea430e932dc2f0a84cc54574a18c07278e40d0190faff2f9833a",
+    "analise/avaliacao_final/avaliacao_humana_C01_C08.csv": "4129c38dd36aeb9f4406fc6a307ef994d25c84f61b1ec823d4fdbaffd3429b5f",
+    "analise/avaliacao_final/avaliacao_humana_C09_C16.csv": "bdf6dbef690a532d4b78e53f03e24d3b80321a0a621e7742ef570d18ef1e84bd",
+    "analise/avaliacao_final/avaliacao_humana_C17_C24.csv": "47e43a201dc0d9893b17f54f7d44a06cc4d81f88b26c125d026f48da0211203f",
+    "analise/avaliacao_final/revisao_repeticoes_2_3.csv": "5ea93cd06a6eff51e83d9422fd5c56b6cf2d0af937981874d1c44be884cf3159"
+  },
+  "resumo": [
+    {
+      "grupo": "total",
+      "n": 96,
+      "nota_0": 2,
+      "nota_1": 13,
+      "nota_2": 81,
+      "local_sim": 53,
+      "local_nao": 0,
+      "local_nao_se_aplica": 43,
+      "local_denominador_aplicavel": 53,
+      "local_proporcao_correta_aplicavel": 1.0,
+      "decisoes_inconclusivas": 2
+    },
+    {
+      "grupo": "avaliador:Daniel",
+      "n": 32,
+      "nota_0": 1,
+      "nota_1": 6,
+      "nota_2": 25,
+      "local_sim": 26,
+      "local_nao": 0,
+      "local_nao_se_aplica": 6,
+      "local_denominador_aplicavel": 26,
+      "local_proporcao_correta_aplicavel": 1.0,
+      "decisoes_inconclusivas": 2
+    },
+    {
+      "grupo": "avaliador:Julian",
+      "n": 32,
+      "nota_0": 1,
+      "nota_1": 3,
+      "nota_2": 28,
+      "local_sim": 6,
+      "local_nao": 0,
+      "local_nao_se_aplica": 26,
+      "local_denominador_aplicavel": 6,
+      "local_proporcao_correta_aplicavel": 1.0,
+      "decisoes_inconclusivas": 0
+    },
+    {
+      "grupo": "avaliador:Miqueias",
+      "n": 32,
+      "nota_0": 0,
+      "nota_1": 4,
+      "nota_2": 28,
+      "local_sim": 21,
+      "local_nao": 0,
+      "local_nao_se_aplica": 11,
+      "local_denominador_aplicavel": 21,
+      "local_proporcao_correta_aplicavel": 1.0,
+      "decisoes_inconclusivas": 0
+    },
+    {
+      "grupo": "gemini-3-flash-preview/P1",
+      "n": 24,
+      "nota_0": 0,
+      "nota_1": 2,
+      "nota_2": 22,
+      "local_sim": 14,
+      "local_nao": 0,
+      "local_nao_se_aplica": 10,
+      "local_denominador_aplicavel": 14,
+      "local_proporcao_correta_aplicavel": 1.0,
+      "decisoes_inconclusivas": 0
+    },
+    {
+      "grupo": "gemini-3-flash-preview/P2",
+      "n": 24,
+      "nota_0": 0,
+      "nota_1": 0,
+      "nota_2": 24,
+      "local_sim": 16,
+      "local_nao": 0,
+      "local_nao_se_aplica": 8,
+      "local_denominador_aplicavel": 16,
+      "local_proporcao_correta_aplicavel": 1.0,
+      "decisoes_inconclusivas": 0
+    },
+    {
+      "grupo": "openai/gpt-oss-20b/P1",
+      "n": 24,
+      "nota_0": 0,
+      "nota_1": 10,
+      "nota_2": 14,
+      "local_sim": 9,
+      "local_nao": 0,
+      "local_nao_se_aplica": 15,
+      "local_denominador_aplicavel": 9,
+      "local_proporcao_correta_aplicavel": 1.0,
+      "decisoes_inconclusivas": 2
+    },
+    {
+      "grupo": "openai/gpt-oss-20b/P2",
+      "n": 24,
+      "nota_0": 2,
+      "nota_1": 1,
+      "nota_2": 21,
+      "local_sim": 14,
+      "local_nao": 0,
+      "local_nao_se_aplica": 10,
+      "local_denominador_aplicavel": 14,
+      "local_proporcao_correta_aplicavel": 1.0,
+      "decisoes_inconclusivas": 0
+    }
+  ],
+  "limites": [
+    "Contagens descritivas da repetição 1; não são análise final do artigo.",
+    "Local correto usa denominador sim+nao; nao_se_aplica é separado.",
+    "Não comprova independência ou correção técnica dos julgamentos.",
+    "Aceitação de Proxy é decisão registrada em observações, sem renomear o padrão.",
+    "288 respostas representam 24 cenários, não 288 cenários independentes."
+  ],
+  "hash_central_sha256": "8978a13251112c7c6535a76d8b0aa1f7ecd6fd9d18bac4a890549c724238f88f"
+}

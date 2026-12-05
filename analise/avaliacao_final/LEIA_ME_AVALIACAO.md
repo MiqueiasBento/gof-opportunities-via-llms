@@ -1,3 +1,5 @@
+> **Atualização da consolidação — 04/12/2026:** os três blocos foram preenchidos por Miqueias (C01–C08), Daniel (C09–C16) e Julian (C17–C24), e as 96 respostas da repetição 1 foram reunidas em [avaliacao_humana.csv](avaliacao_humana.csv). Consulte [consolidacao_humana.json](consolidacao_humana.json) e [resumo_avaliacao_humana.csv](resumo_avaliacao_humana.csv). Os 22 casos sinalizados das repetições 2/3 foram conferidos por Miqueias, com zero pendências e duas alternativas Proxy aceitas, conforme [revisao_repeticoes_2_3.csv](revisao_repeticoes_2_3.csv). A equipe informou que não realizará dupla avaliação independente e fará a validação final por fora. As instruções anteriores abaixo descrevem o fluxo de preparação e incluem situações históricas, como formulários vazios e a distribuição antiga. As pré-anotações foram informadas como humanas exploratórias de Miqueias e Daniel; apoio de IA não equivale a segundo avaliador humano.
+
 # Como realizar a revisão humana
 
 A preparação terminou em 04/12/2026. O relatório é **preliminar e automático**;

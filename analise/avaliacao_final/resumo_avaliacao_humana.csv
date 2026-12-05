@@ -1,0 +1,9 @@
+grupo,n,nota_0,nota_1,nota_2,local_sim,local_nao,local_nao_se_aplica,local_denominador_aplicavel,local_proporcao_correta_aplicavel,decisoes_inconclusivas
+total,96,2,13,81,53,0,43,53,1.0,2
+avaliador:Daniel,32,1,6,25,26,0,6,26,1.0,2
+avaliador:Julian,32,1,3,28,6,0,26,6,1.0,0
+avaliador:Miqueias,32,0,4,28,21,0,11,21,1.0,0
+gemini-3-flash-preview/P1,24,0,2,22,14,0,10,14,1.0,0
+gemini-3-flash-preview/P2,24,0,0,24,16,0,8,16,1.0,0
+openai/gpt-oss-20b/P1,24,0,10,14,9,0,15,9,1.0,2
+openai/gpt-oss-20b/P2,24,2,1,21,14,0,10,14,1.0,0
