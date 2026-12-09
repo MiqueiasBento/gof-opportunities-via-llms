@@ -1,0 +1,569 @@
+{
+  "prechelt2001patterns": {
+    "DOI": "10.1109/32.988711",
+    "title": [
+      "A controlled experiment in maintenance: comparing design patterns to simpler solutions"
+    ],
+    "author": [
+      {
+        "given": "L.",
+        "family": "Prechelt",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "B.",
+        "family": "Unger",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "W.F.",
+        "family": "Tichy",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "P.",
+        "family": "Brossler",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "L.G.",
+        "family": "Votta",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Software Engineering"
+    ],
+    "volume": "27",
+    "issue": "12",
+    "page": "1134-1144",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1109/32.988711"
+  },
+  "ampatzoglou2012methodology": {
+    "DOI": "10.1016/j.infsof.2011.10.006",
+    "title": [
+      "A methodology to assess the impact of design patterns on software quality"
+    ],
+    "author": [
+      {
+        "given": "Apostolos",
+        "family": "Ampatzoglou",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Georgia",
+        "family": "Frantzeskou",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Ioannis",
+        "family": "Stamelos",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Information and Software Technology"
+    ],
+    "volume": "54",
+    "issue": "4",
+    "page": "331-346",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2012,
+          4
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2012,
+          4
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1016/j.infsof.2011.10.006"
+  },
+  "wedyan2020impact": {
+    "DOI": "10.1049/iet-sen.2018.5446",
+    "title": [
+      "Impact of design patterns on software quality: a systematic literature review"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-4464-8688",
+        "authenticated-orcid": false,
+        "given": "Fadi",
+        "family": "Wedyan",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Software Engineering The Hashemite University P.O. Box 330127 Zarqa 13133 Jordan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Somia",
+        "family": "Abufakher",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Software Engineering The Hashemite University P.O. Box 330127 Zarqa 13133 Jordan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IET Software"
+    ],
+    "volume": "14",
+    "issue": "1",
+    "page": "1-17",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          2
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          2
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1049/iet-sen.2018.5446"
+  },
+  "vokac2004defect": {
+    "DOI": "10.1109/tse.2004.99",
+    "title": [
+      "Defect frequency and design patterns: an empirical study of industrial code"
+    ],
+    "author": [
+      {
+        "given": "M.",
+        "family": "Vokac",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Software Engineering"
+    ],
+    "volume": "30",
+    "issue": "12",
+    "page": "904-917",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2004,
+          12
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2004,
+          12
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1109/tse.2004.99"
+  },
+  "pandey2025recognition": {
+    "DOI": "10.1007/s10664-025-10625-1",
+    "title": [
+      "Design pattern recognition: a study of large language models"
+    ],
+    "author": [
+      {
+        "given": "Sushant Kumar",
+        "family": "Pandey",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sivajeet",
+        "family": "Chand",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jennifer",
+        "family": "Horkoff",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Miroslaw",
+        "family": "Staron",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Miroslaw",
+        "family": "Ochodek",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Darko",
+        "family": "Durisic",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Empirical Software Engineering"
+    ],
+    "volume": "30",
+    "issue": "3",
+    "page": null,
+    "article-number": "69",
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          2,
+          18
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          5
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1007/s10664-025-10625-1"
+  },
+  "hou2024llm": {
+    "DOI": "10.1145/3695988",
+    "title": [
+      "Large Language Models for Software Engineering: A Systematic Literature Review"
+    ],
+    "author": [
+      {
+        "given": "Xinyi",
+        "family": "Hou",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Huazhong University of Science and Technology, Wuhan, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yanjie",
+        "family": "Zhao",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Huazhong University of Science and Technology, Wuhan, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yue",
+        "family": "Liu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Monash University, Melbourne, Australia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Zhou",
+        "family": "Yang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Singapore Management University, Singapore"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kailong",
+        "family": "Wang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Huazhong University of Science and Technology, Wuhan, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Li",
+        "family": "Li",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Beihang University, Beijing, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Xiapu",
+        "family": "Luo",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "The Hong Kong Polytechnic University, Hong Kong, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "David",
+        "family": "Lo",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Singapore Management University, Singapore"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "John",
+        "family": "Grundy",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Monash University, Melbourne, Australia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Haoyu",
+        "family": "Wang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Huazhong University of Science and Technology, Wuhan, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "ACM Transactions on Software Engineering and Methodology"
+    ],
+    "volume": "33",
+    "issue": "8",
+    "page": "1-79",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          11,
+          30
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2024,
+          11,
+          30
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1145/3695988"
+  }
+}

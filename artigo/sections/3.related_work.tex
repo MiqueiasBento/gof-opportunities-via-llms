@@ -16,6 +16,8 @@ Kjellberg, Fotrousi e Staron \cite{kjellberg} estudaram 13 LLMs em 164 tarefas J
 \subsection{Identificação automatizada para padrões}
 Christopoulou et al. \cite{christopoulou} desenvolveram um algoritmo para identificar condicionais candidatos a \textit{Strategy} e uma transformação integrada ao JDeodorant. A avaliação em projetos Java considera oportunidades identificadas e sua relevância segundo especialistas. A abordagem demonstra que a identificação pode ser operacionalizada por critérios específicos de análise de código; aqui, examinam-se quatro padrões e a capacidade de LLMs de recomendar ou rejeitar sua introdução.
 
+Pandey et al. \cite{pandey2025recognition} investigaram o reconhecimento de padrões existentes em código Java por meio de representações extraídas de modelos de linguagem e técnicas de classificação. Diferentemente desse enfoque, este estudo avalia a recomendação de introduzir ou não um padrão, em vez de reconhecer uma estrutura já implementada.
+
 \subsection{Posicionamento deste trabalho}
 A Tabela~\ref{tab:trabalhos-relacionados} separa identificação, seleção e transformação. A indicação ``NR'' significa que não foi identificado, nas fontes consultadas, um protocolo de controles negativos voltado à recusa de padrões; não afirma que esses estudos desconheçam casos em que refatorações são desnecessárias. Este trabalho combina uma referência explícita de oportunidades com controles e duas condições de contexto, sem avaliar a qualidade de implementações refatoradas.
 
@@ -34,6 +36,7 @@ Kim \cite{kim} & Não é o foco da avaliação & Padrões-alvo avaliados & Sim, 
 Zisa et al. \cite{zisa} & Não é o foco & Padrão informado & Sim, guiada por testes & NR \\
 Kjellberg et al. \cite{kjellberg} & Não é o foco & Singleton imposto & Geração de código, não refatoração & Padrão dispensável; recusa não avaliada \\
 Christopoulou et al. \cite{christopoulou} & Algoritmo para Strategy & Strategy predefinido & Sim & NR \\
+Pandey et al. \cite{pandey2025recognition} & Reconhecimento de padrões existentes em Java & Não avalia introdução de padrões & Não & NR para recusa de introdução \\
 Este trabalho & Diagnóstico pela LLM & Até uma recomendação principal & Não & Oito cenários sem novo padrão \\
 \bottomrule
 \end{tabularx}

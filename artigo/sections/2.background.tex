@@ -10,5 +10,9 @@ O catálogo GoF organiza 23 padrões em categorias criacionais, estruturais e co
 \subsection{Refatoração orientada a padrões}
 Refatoração modifica a estrutura interna do software sem alterar seu comportamento observável \cite{fowler,mens}. A refatoração orientada a padrões introduz abstrações como resposta a problemas identificados, em vez de impor antecipadamente uma estrutura de solução \cite{kerievsky}. O excesso de engenharia (\textit{overengineering}) ocorre quando o custo das abstrações não encontra necessidade correspondente. Por isso, identificar uma oportunidade, recomendar um padrão e executar a transformação são etapas distintas. O presente experimento avalia as duas primeiras, incluindo decisões de não aplicar padrão.
 
+Evidências experimentais mostram que padrões podem favorecer tarefas de manutenção, mas também apresentar desvantagens frente a soluções mais simples em algumas situações \cite{prechelt2001patterns}. A escolha exige ponderar benefícios esperados e custos estruturais, em vez de assumir que um padrão seja universalmente adequado \cite{ampatzoglou2012methodology}.
+
 \subsection{LLMs na análise de código-fonte}
 LLMs podem produzir descrições e recomendações a partir de código e de instruções em linguagem natural. Na análise de refatorações, o contexto fornecido influencia o que o modelo identifica como problema e quais alternativas considera \cite{liu}. A capacidade de gerar uma implementação aderente a um padrão solicitado \cite{kim,kjellberg} não equivale à capacidade de selecioná-lo espontaneamente. Também é necessário distinguir uma explicação plausível de uma justificativa tecnicamente vinculada ao código, o que motiva os critérios humanos adotados neste estudo.
+
+Uma revisão sistemática de aplicações de LLMs em Engenharia de Software descreve usos em desenvolvimento, análise e manutenção e desafios de avaliação e construção de conjuntos de dados \cite{hou2024llm}.

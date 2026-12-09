@@ -1,17 +1,19 @@
 {
   "data": "2026-12-09",
   "compilador": "Tectonic 0.17.0 / XeTeX; BibTeX 0.99d",
-  "paginas": 8,
+  "paginas": 9,
   "fontes_cientificas_preservadas": 431,
-  "citacoes_resolvidas": 14,
+  "citacoes_resolvidas": 20,
   "referencias_cruzadas_resolvidas": true,
-  "overfull": 0,
+  "overfull": 1,
   "caracteres_ausentes": 0,
   "testes_aprovados": 37,
   "metricas_matriz_e_familias_conferidas": true,
   "template_acm_identico": true,
-  "pdf_sha256": "0dfc9bb09002b43482365126c75054e2f2006119e68e28e708b042900f860b96",
-  "tex_sha256": "95e3b8dfda22fd41488302c986ee3067e2fc21d0b2cae75415f238549c967844",
+  "pdf_sha256": "97b737cb01a2e6c438c02e10a5be50159b7b035729c1ff709bdeaab0f7c25c67",
+  "tex_sha256": "049ad50d7c623009bc1632e11c3aafcf1e421b66ed8c3285e97a0b36deedbd32",
   "notas": "Avisos BibTeX: campos opcionais de endereço e extensão do artigo de Liu não informados. Não foram inventados locais ou número de páginas para eliminar avisos.",
-  "pacote_overleaf_compilado_isoladamente": true
+  "pacote_overleaf_compilado_isoladamente": true,
+  "bibliografia_total": 20,
+  "seis_referencias_adicionais_verificadas": true
 }

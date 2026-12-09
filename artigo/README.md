@@ -14,7 +14,7 @@ A compilação validada utilizou Tectonic 0.17.0 (motor XeTeX). Não são necess
 
 - `artigo.tex`: metadados, autores, resumo, palavras-chave e inclusão das seções.
 - `sections/`: introdução, quatro subseções de fundamentação, relacionados, método, execução, resultados por RQ, ameaças, conclusão e disponibilidade dos artefatos.
-- `bibtex.bib`: 14 referências; os 11 DOI foram conferidos no Crossref, incluindo Krueger (1992) e Frakes e Kang (2005).
+- `bibtex.bib`: 20 referências; os 17 DOI foram conferidos no Crossref, incluindo Krueger (1992) e Frakes e Kang (2005).
 - `figuras/precisao_recall_f1.pdf`: cópia idêntica do gráfico vetorial da análise. O fluxo metodológico é desenhado diretamente em LaTeX.
 - `documentacao/`: correções recebidas, atendimento, referências e verificação final.
 

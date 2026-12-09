@@ -34,3 +34,14 @@ Na tabela comparativa, NR significa que controles negativos voltados a recusar p
 ## Repositório
 
 O endereço https://github.com/MiqueiasBento/gof-opportunities-via-llms foi confirmado como público pelo conector GitHub. A presença de um commit local não publica os arquivos novos; o envio remoto continua separado do versionamento.
+
+## Ampliação para 20 referências
+
+Seis entradas adicionadas e conferidas em `referencias_adicionais_crossref.json`, com citações no texto; total de 20 referências citadas. Prechelt e Ampatzoglou (2012) fundamentam o compromisso entre padrões e soluções simples; Hou amplia a fundamentação de LLMs; Pandey distingue reconhecimento de padrões existentes de recomendação de introdução; Wedyan/Abufakher e Vokáč apoiam a discussão de efeitos sobre qualidade. As conclusões numéricas não foram alteradas. Hou possui 79 páginas conforme os metadados; esse dado foi acrescentado ao BibTeX.
+
+- `prechelt2001patterns`: [A controlled experiment in maintenance: comparing design patterns to simpler solutions](https://doi.org/10.1109/32.988711).
+- `ampatzoglou2012methodology`: [A methodology to assess the impact of design patterns on software quality](https://doi.org/10.1016/j.infsof.2011.10.006).
+- `wedyan2020impact`: [Impact of design patterns on software quality: a systematic literature review](https://doi.org/10.1049/iet-sen.2018.5446).
+- `vokac2004defect`: [Defect frequency and design patterns: an empirical study of industrial code](https://doi.org/10.1109/tse.2004.99).
+- `pandey2025recognition`: [Design pattern recognition: a study of large language models](https://doi.org/10.1007/s10664-025-10625-1).
+- `hou2024llm`: [Large Language Models for Software Engineering: A Systematic Literature Review](https://doi.org/10.1145/3695988).
