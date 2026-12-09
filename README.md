@@ -3,6 +3,7 @@
 O experimento completo contém **24 cenários Java e 288 respostas reais**. Os resultados de decisão/padrão abrangem as três repetições; localização e justificativa têm **96 avaliações humanas**, restritas à primeira repetição. Os 22 casos complementares foram conferidos, preservando as seis abstenções e a aceitação condicional de Proxy/C16.
 
 - [Artigo ACM revisado, PDF e compilação](artigo/README.md).
+- [Acompanhamento das correções do professor](artigo/documentacao/correcoes-finais-acompanhamento.md).
 - [Pacote de fontes para Overleaf](entrega/artigo_overleaf_2026-12-09.zip).
 - [Análise completa por RQ](analise/completa_288_2026-12-08/RELATORIO_288_RQs.md), com CSVs e figuras PDF/SVG/PNG.
 - [Avaliações humanas consolidadas](analise/avaliacao_final/avaliacao_humana.csv) e [conferência das repetições 2/3](analise/avaliacao_final/revisao_repeticoes_2_3.csv).
