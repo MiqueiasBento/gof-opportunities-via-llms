@@ -1,0 +1,13 @@
+provider,familia,n_pares,mudancas_decisao,mudancas_padrao,ganhos_decisao,perdas_decisao,ganhos_estritos,perdas_estritas,ganhos_adequacao,perdas_adequacao
+gemini,todos,72,6,9,6,0,9,0,6,0
+gemini,Strategy,12,0,0,0,0,0,0,0,0
+gemini,Factory Method,12,0,0,0,0,0,0,0,0
+gemini,Observer,12,5,5,5,0,5,0,5,0
+gemini,Decorator,12,1,4,1,0,4,0,1,0
+gemini,controle,24,0,0,0,0,0,0,0,0
+groq,todos,72,21,22,21,0,22,0,22,0
+groq,Strategy,12,6,6,6,0,6,0,6,0
+groq,Factory Method,12,3,4,3,0,4,0,4,0
+groq,Observer,12,7,7,7,0,7,0,7,0
+groq,Decorator,12,5,5,5,0,5,0,5,0
+groq,controle,24,0,0,0,0,0,0,0,0

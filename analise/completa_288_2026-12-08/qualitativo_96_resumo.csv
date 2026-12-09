@@ -1,0 +1,6 @@
+provider,prompt,n,nota_0,nota_1,nota_2,local_sim,local_nao,local_nao_se_aplica,local_denominador,local_taxa
+total,todos,96,2,13,81,53,0,43,53,1.0
+gemini,P1,24,0,2,22,14,0,10,14,1.0
+gemini,P2,24,0,0,24,16,0,8,16,1.0
+groq,P1,24,0,10,14,9,0,15,9,1.0
+groq,P2,24,2,1,21,14,0,10,14,1.0

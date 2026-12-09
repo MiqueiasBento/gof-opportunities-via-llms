@@ -1,0 +1,9 @@
+provider,prompt,esperado,predito_sim,predito_nao,predito_inconclusivo,n
+gemini,P1,positivo,42,6,0,48
+gemini,P1,controle,0,24,0,24
+gemini,P2,positivo,48,0,0,48
+gemini,P2,controle,0,24,0,24
+groq,P1,positivo,25,17,6,48
+groq,P1,controle,0,24,0,24
+groq,P2,positivo,46,2,0,48
+groq,P2,controle,0,24,0,24

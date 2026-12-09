@@ -1,0 +1,5 @@
+provider,prompt,n_trincas,decisao_estavel,padrao_estavel,media_concordancia_pares_decisao,media_concordancia_pares_padrao,decisao_correta_3_de_3,padrao_estrito_3_de_3,padrao_adequado_3_de_3
+gemini,P1,24,22,22,0.9444444444444445,0.9444444444444445,21,20,21
+gemini,P2,24,24,24,1.0,1.0,24,24,24
+groq,P1,24,16,15,0.7638888888888888,0.7361111111111112,14,13,13
+groq,P2,24,22,22,0.9444444444444445,0.9444444444444445,22,22,22

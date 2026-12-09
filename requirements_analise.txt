@@ -1,0 +1,4 @@
+# Dependências opcionais da análise completa e dos gráficos (Python 3.12 utilizado).
+# O coletor e as avaliações originais continuam sem dependências adicionais.
+matplotlib==3.11.2
+numpy==2.5.5
