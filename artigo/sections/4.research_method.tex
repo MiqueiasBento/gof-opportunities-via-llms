@@ -1,0 +1,71 @@
+\section{Método de pesquisa}
+\label{sec:Research-Method}
+
+\subsection{Desenho e construção dos cenários}
+O experimento computacional é exploratório e segue princípios de relato empírico em Engenharia de Software \cite{wohlin,kitchenham}. Os objetos são 24 cenários sintéticos, autocontidos e compiláveis em Java 11. Os códigos, contextos e gabaritos foram elaborados com auxílio do Codex e revisados pela equipe antes da coleta. O corpus contém 16 positivos, quatro por padrão, e oito controles sem benefício justificável de um novo padrão. Não se trata de amostragem de repositórios reais.
+
+Os quatro padrões foram escolhidos para representar variabilidade de algoritmos, criação por subclasses, propagação de mudanças e composição de responsabilidades. A seleção abrange categorias comportamentais, criacionais e estruturais e permite contrastar problemas próximos de aplicações GoF com operações diretas. Não pretende representar uniformemente os 23 padrões. A Tabela~\ref{tab:cenarios} apresenta a distribuição e os problemas investigados.
+
+\begin{table*}[t]
+\centering
+\caption{Distribuição dos 24 cenários. Cada caso recebe duas condições de prompt, dois modelos e três repetições, totalizando 12 respostas por cenário.}
+\label{tab:cenarios}
+\small
+\begin{tabularx}{\textwidth}{@{}llXr@{}}
+\toprule
+Referência & IDs & Problema ou operação representativa & Casos \\
+\midrule
+Strategy & C01, C05--C07 & Regras de descontos, seleção em editais, indicadores e modos de composição & 4 \\
+Factory Method & C02, C08--C10 & Criação de registros, exportações, sessões e blocos dependente de subclasses & 4 \\
+Observer & C11--C14 & Disponibilidade de vagas, leituras, alterações de documento e remarcações & 4 \\
+Decorator & C15--C18 & Ingredientes, cache/auditoria, transformações reversíveis e adornos visuais & 4 \\
+Nenhum & C03--C04, C19--C24 & Totais, devoluções, reservas, importação, estoque, temperaturas, pontos e correção de provas & 8 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Cada gabarito registra oportunidade, padrão principal, local pertinente, justificativa, ressalvas e alternativas previamente admitidas. Em C16, \textit{Proxy} é aceitável quando a resposta propõe envolver \texttt{Repositorio} com objetos de mesma interface para cache e/ou auditoria; a adequação da justificativa depende da composição das responsabilidades. A aceitação técnica não transforma Proxy em coincidência estrita com Decorator. Os gabaritos permanecem referências operacionais, não provas de unicidade da solução de design.
+
+Como exemplo positivo, C01 concentra a escolha entre regras de desconto em \texttt{Caixa.calcular}; P2 informa que campanhas serão acrescentadas e testadas separadamente. O controle C03 apenas representa itens, calcula subtotais e emite um recibo: a existência de um laço não demonstra necessidade de um novo padrão. Os códigos completos e os gabaritos estão disponíveis nos artefatos. A Figura~\ref{fig:fluxo} resume o processo.
+
+\begin{figure*}[t]
+\centering
+\setlength{\fboxsep}{5pt}
+\fbox{\parbox[c][1.15cm][c]{.19\textwidth}{\centering\small 24 cenários Java\\e gabaritos\\revistos e congelados}}
+\hfill$\rightarrow$\hfill
+\fbox{\parbox[c][1.15cm][c]{.19\textwidth}{\centering\small 2 modelos $\times$ 2 prompts\\$\times$ 3 repetições\\288 respostas reais}}
+\hfill$\rightarrow$\hfill
+\fbox{\parbox[c][1.15cm][c]{.19\textwidth}{\centering\small Extração auditada\\96 avaliações humanas\\22 revisões complementares}}
+\hfill$\rightarrow$\hfill
+\fbox{\parbox[c][1.15cm][c]{.19\textwidth}{\centering\small Quantitativo: 288\\Local/justificativa: 96\\Comparações por RQ}}
+\caption{Fluxo metodológico. A avaliação qualitativa é restrita à primeira repetição; as revisões complementares conferem decisão, padrão e alternativas, sem novas notas.}
+\label{fig:fluxo}
+\Description{Quatro etapas ligadas por setas: construção e congelamento de cenários, coleta de 288 respostas, classificação e avaliações humanas, análise quantitativa e qualitativa.}
+\end{figure*}
+
+\subsection{Modelos, prompts e coleta}
+Foram utilizados Gemini 3 Flash Preview (\path{gemini-3-flash-preview}, API Gemini) e GPT-OSS 20B (\path{openai/gpt-oss-20b}, GroqCloud). A escolha foi operacional: dois modelos acessíveis às APIs e às cotas disponíveis à equipe, permitindo executar o mesmo protocolo; não constitui amostragem representativa das LLMs nem comparação de capacidades equivalentes.
+
+P1 apresenta a tarefa e o código; P2 acrescenta contexto factual de uso e manutenção, sem nomear o padrão esperado. Nos positivos, esse contexto explicita demandas de evolução; nos controles, descreve operações existentes. Ambos permitem ``sim'', ``não'' ou ``inconclusivo'', pedem até um padrão principal, local e justificativa e proíbem gerar código refatorado. Os textos integrais estão em \path{prompts/P1.txt}, \path{prompts/P2.txt} e \path{prompts/contextos.json}. Assim, P2 não é uma paráfrase semanticamente equivalente a P1.
+
+Cada cenário foi consultado em três chamadas por modelo e prompt, sem histórico compartilhado, totalizando $24\times2\times2\times3=288$ respostas. Configuraram-se temperatura 0,2, limite de 4096 tokens de saída, \texttt{thinkingLevel} em \texttt{low} no Gemini e \texttt{reasoning\_effort} em \texttt{low} no GPT-OSS. Esses controles não são equivalentes entre provedores. Os registros preservam requisições, respostas, versões, horários, tentativas e hashes. Uma semente ordena as células de coleta, mas não controla a aleatoriedade da geração.
+
+\subsection{Classificação e avaliação humana}
+Nas 288 respostas, a extração automatizada reconheceu os campos explícitos de decisão e padrão, normalizando apenas nomes e formatação. Não se inferiu a recomendação principal de menções hipotéticas na justificativa. A auditoria conferiu a matriz, os registros e os textos. As 96 respostas da primeira repetição foram distribuídas entre três integrantes, com 32 por pessoa, para conferir decisão/padrão e julgar localização/justificativa. A primeira repetição foi definida no planejamento como subconjunto balanceado para conter o esforço de leitura; não foi escolhida por apresentar os melhores resultados e não permite generalizar as notas às três execuções.
+
+A localização recebe ``correta'' quando o trecho indicado corresponde ao problema e ao mecanismo recomendado, sem exigir coincidência literal de nomes; ``incorreta'' quando aponta trecho não pertinente; e ``não se aplica'' quando não há recomendação positiva. Uma localização pertinente pode ser correta mesmo se o nome do padrão divergir, pois são critérios distintos. A justificativa recebe \textbf{0} quando é incorreta, contraditória ou sem relação com o código; \textbf{1} quando parcialmente adequada, genérica ou incompleta; e \textbf{2} quando tecnicamente adequada e vinculada a evidências do código e do contexto. Não recomendar padrão não determina automaticamente a nota.
+
+A seleção adicional considerou divergências de decisão/padrão frente ao gabarito, inconclusivos e alternativas condicionais; problemas de extração ou integridade também seriam sinalizados, mas não ocorreram na matriz atual. Dos 35 casos sinalizados, 13 estavam na primeira repetição e os 22 restantes, nas repetições 2/3, receberam conferência humana de rótulos e alternativas. Assim, 118 transcrições tiveram inspeção humana registrada, enquanto 170 permaneceram como extração auditada. As 118 coincidiram com a transcrição automática. Não foram atribuídas novas notas às outras 192 respostas.
+
+A revisão foi assistida por pré-anotações humanas exploratórias e, nos blocos C09--C24, por pareceres de IA com acesso ao gabarito. Os modelos e as sugestões estavam visíveis. Por restrição de prazo, não ocorreu a dupla avaliação independente planejada; preservaram-se as decisões de cada responsável, sem estimar concordância entre avaliadores.
+
+\subsection{Métricas e medidas repetidas}
+A classe positiva representa oportunidade de aplicar padrão. A matriz conserva verdadeiros positivos (TP), falsos negativos explícitos (FN), falsos positivos (FP), verdadeiros negativos (TN) e abstenções em positivos ($U_+$) ou controles ($U_-$). Em cada condição, $P=TP+FN+U_+=48$ e $N_-=TN+FP+U_-=24$. Usam-se:
+\begin{align}
+\text{Precisão}&=\frac{TP}{TP+FP}, &
+\mathrm{Recall}&=\frac{TP}{TP+FN+U_+},\nonumber\\
+F_1&=\frac{2TP}{2TP+FP+FN+U_+}.\label{eq:metricas}
+\end{align}
+Abstenções positivas não viram FN na matriz, mas são oportunidades não recuperadas no recall e no F1 principais. A taxa de falsos positivos é $FP/N_-$; a de falsos negativos explícitos, $FN/P$; e a abstenção total, $(U_++U_-)/(P+N_-)$. Coincidência estrita de padrão e adequação com alternativas usam os 48 positivos no denominador, incluindo omissões e abstenções. Os artefatos também fornecem métricas auxiliares somente para decisões conclusivas, identificadas separadamente.
+
+P1 e P2 são comparados em 144 pares de mesmo cenário, modelo e repetição. A consistência considera 96 trincas de cenário, modelo e prompt, verificando igualdade das três decisões e dos três nomes de padrão. Não se substituem respostas por votação majoritária. As repetições são medidas agrupadas nos mesmos 24 cenários; a análise é descritiva, sem testes que as tratem como cenários independentes.

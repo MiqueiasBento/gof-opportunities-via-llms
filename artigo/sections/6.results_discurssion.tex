@@ -1,0 +1,149 @@
+\section{Resultados e discussão}
+\label{sec:results}
+
+\subsection{RQ1: identificação de oportunidades}
+A Tabela~\ref{tab:decisao} agrega as três repetições: 72 respostas por condição, sendo 48 relativas aos 16 cenários positivos e 24 aos oito controles. Houve 161 verdadeiros positivos, 25 falsos negativos e seis abstenções positivas, além de 96 verdadeiros negativos. Nenhum falso positivo ocorreu nas três repetições. O recall agregado foi 161/192 (83,85\%) e 257/288 decisões coincidiram com o gabarito (89,24\%), contando abstenções como não acertos, sem convertê-las em negativas.
+
+\begin{table*}[t]
+\centering
+\caption{Matriz de decisão e métricas nas três repetições. Por condição: 48 respostas positivas e 24 controles. $U_+$: abstenções positivas; $U_-=0$ em todas as condições. Recall e F1 incluem $U_+$ conforme a Equação~\ref{eq:metricas}.}
+\label{tab:decisao}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Modelo/prompt & TP & FN & $U_+$ & FP & TN & Precisão & Recall & F1 \\
+\midrule
+Gemini/P1 & 42 & 6 & 0 & 0 & 24 & 100\% & 87,50\% & 93,33\% \\
+Gemini/P2 & 48 & 0 & 0 & 0 & 24 & 100\% & 100\% & 100\% \\
+GPT-OSS/P1 & 25 & 17 & 6 & 0 & 24 & 100\% & 52,08\% & 68,49\% \\
+GPT-OSS/P2 & 46 & 2 & 0 & 0 & 24 & 100\% & 95,83\% & 97,87\% \\
+\midrule
+Total & 161 & 25 & 6 & 0 & 96 & 100\% & 83,85\% & 91,22\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Precisão de 100\% indica que todas as recomendações positivas ocorreram em cenários positivos; não significa recuperação de todas as oportunidades. GPT-OSS/P1 exemplifica a diferença: precisão de 100\%, mas recall de 52,08\%. Excluir suas abstenções elevaria o recall para 25/42 (59,52\%) e o F1 para 74,63\%; esses valores auxiliares não substituem as métricas principais. A Figura~\ref{fig:metricas} apresenta o contraste entre condições.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{figuras/precisao_recall_f1.pdf}
+\caption{Precisão, recall e F1 da identificação de oportunidades nas 288 respostas. Abstenções positivas permanecem no denominador do recall/F1; cada condição agrega os mesmos 24 cenários em três repetições.}
+\label{fig:metricas}
+\Description{Gráfico de precisão, recall e F1 para Gemini e GPT-OSS sob P1 e P2. A precisão é 100 por cento nas quatro condições; recall e F1 são maiores sob P2.}
+\end{figure*}
+
+As taxas de falsos negativos explícitos foram 6/48 (12,50\%) para Gemini/P1, 17/48 (35,42\%) para GPT-OSS/P1 e 2/48 (4,17\%) para GPT-OSS/P2; Gemini/P2 não apresentou omissões. As seis abstenções ocorreram apenas em GPT-OSS/P1: 6/72 respostas (8,33\%) ou 6/48 positivos (12,50\%). A taxa de falsos positivos foi 0/24 por condição e 0/96 no conjunto completo.
+
+\textbf{Síntese de RQ1.} Os modelos evitaram recomendações positivas nos controles avaliados, mas omitiram oportunidades, sobretudo sob P1. O contexto esteve associado a maior recall, sem demonstrar taxa nula de falsos positivos fora desta amostra.
+
+\subsection{RQ2: padrão, localização e justificativa}
+Detectar uma oportunidade não garante indicar o padrão esperado. Entre as 192 respostas positivas, 161 reconheceram oportunidade, 157 coincidiram estritamente com o padrão e 160 foram adequadas considerando alternativas previamente aceitas (Tabela~\ref{tab:padrao}). As proporções foram 81,77\% para coincidência estrita e 83,33\% para adequação, mantendo omissões e abstenções no denominador.
+
+\begin{table}[t]
+\centering
+\caption{Detecção e recomendação do padrão nas três repetições; denominador de 48 positivos por condição.}
+\label{tab:padrao}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Condição & Detecção & Estrito & Adequado \\
+\midrule
+Gemini/P1 & 42/48 & 39/48 & 42/48 \\
+Gemini/P2 & 48/48 & 48/48 & 48/48 \\
+GPT-OSS/P1 & 25/48 & 24/48 & 24/48 \\
+GPT-OSS/P2 & 46/48 & 46/48 & 46/48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A diferença de quatro respostas entre detecção e coincidência estrita reúne três Proxy em C16 (Gemini/P1, uma por repetição) e uma Strategy em C09 (GPT-OSS/P1, repetição 1). As três Proxy foram aceitas por descreverem cache e auditoria envolvendo \texttt{Repositorio}, segundo a alternativa prevista. Permanecem divergentes de Decorator no critério estrito. Strategy/C09 identifica o problema de criação de sessões, mas não foi aceita como equivalente ao Factory Method esperado. Entre as 161 detecções, houve 157/161 coincidências estritas (97,52\%) e 160/161 recomendações adequadas (99,38\%); essas proporções condicionais não substituem as calculadas sobre os 192 positivos.
+
+A Tabela~\ref{tab:familias} separa as famílias. Observer teve o menor recall sob P1 em ambos os modelos: 7/12 no Gemini e 4/12 no GPT-OSS. Strategy e Factory Method foram detectados em todas as respostas do Gemini e, sob P2, de ambos os modelos. As únicas omissões do GPT-OSS/P2 foram C14 (Observer) e C17 (Decorator), na primeira repetição; nas repetições 2 e 3, houve 16/16 detecções positivas em cada uma. As diferenças por família descrevem apenas quatro cenários de cada padrão.
+
+\begin{table*}[t]
+\centering
+\caption{Resultados por família nas três repetições. Cada célula positiva apresenta detecções / padrões estritos / recomendações adequadas, cada contagem com denominador 12. Nos controles: negativos corretos e rótulos nenhum, com denominador 24.}
+\label{tab:familias}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Referência & Gemini/P1 & Gemini/P2 & GPT-OSS/P1 & GPT-OSS/P2 \\
+\midrule
+Strategy & 12/12/12 & 12/12/12 & 6/6/6 & 12/12/12 \\
+Factory Method & 12/12/12 & 12/12/12 & 9/8/8 & 12/12/12 \\
+Observer & 7/7/7 & 12/12/12 & 4/4/4 & 11/11/11 \\
+Decorator & 11/8/11 & 12/12/12 & 6/6/6 & 11/11/11 \\
+\midrule
+Controles: TN e nenhum & 24/24 & 24/24 & 24/24 & 24/24 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Localização e justificativa: somente a primeira repetição.}
+As 96 avaliações humanas atribuíram nota 2 a 81 justificativas (84,38\%), nota 1 a 13 (13,54\%) e nota 0 a duas (2,08\%). Houve 53 locais corretos, zero incorretos e 43 não aplicáveis (Tabela~\ref{tab:justificativas}). A proporção 53/53 corresponde exclusivamente às recomendações positivas com localização aplicável. Negativas e inconclusivos são excluídos desse denominador, mesmo quando omitem uma oportunidade. Portanto, não se trata de 96/96 ou 288/288 localizações corretas.
+
+\begin{table}[t]
+\centering
+\caption{Avaliação humana das 96 respostas da primeira repetição, 24 por condição. C: local correto; N/A: não aplicável. Não se atribuíram notas às outras 192 respostas.}
+\label{tab:justificativas}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Condição & Nota 0 & Nota 1 & Nota 2 & C & N/A \\
+\midrule
+Gemini/P1 & 0 & 2 & 22 & 14 & 10 \\
+Gemini/P2 & 0 & 0 & 24 & 16 & 8 \\
+GPT-OSS/P1 & 0 & 10 & 14 & 9 & 15 \\
+GPT-OSS/P2 & 2 & 1 & 21 & 14 & 10 \\
+\midrule
+Total & 2 & 13 & 81 & 53 & 43 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Síntese de RQ2.} A principal perda quantitativa ocorreu antes da escolha do nome: reconhecer oportunidades foi menos frequente que indicar padrões adequados entre as detecções. Os julgamentos humanos foram majoritariamente favoráveis, mas se limitam à primeira repetição e à revisão assistida, sem concordância interavaliadores medida.
+
+\subsection{RQ3a: erros e divergências}
+Predominaram as 25 negativas em positivos, seguidas por seis abstenções; não houve falsos positivos. As abstenções ocorreram no GPT-OSS sob P1: duas em C10 e uma em cada um de C05, C11, C12 e C15. A única recomendação positiva fora do padrão estrito ou das alternativas aceitas foi Strategy/C09. As três Proxy/C16 são alternativas técnicas aceitas, não novos erros, embora permaneçam divergências nominais.
+
+Os exemplos seguintes são paráfrases de respostas reais, rastreáveis por cenário, condição, repetição e prefixo único do ID; o mapeamento integral está em \path{exemplos_rastreaveis.csv}:
+\begin{itemize}
+\item \textbf{Acerto positivo:} C01, Gemini/P2, repetição 1, ID \path{7a9cc9175f51}, associa regras de desconto e novas campanhas a Strategy, em \texttt{Caixa.calcular}.
+\item \textbf{Controle correto:} C04, Gemini/P1, repetição 1, ID \path{08930165bf16}, considera a classe de empréstimo e o resumo de devoluções suficientes, sem novo padrão.
+\item \textbf{Padrão divergente:} C09, GPT-OSS/P1, repetição 1, ID \path{8a77630b07be}, reconhece o \texttt{instanceof} que seleciona sessões, mas recomenda Strategy em vez de Factory Method.
+\item \textbf{Abstenção:} C10, GPT-OSS/P1, repetição 1, ID \path{ee2bb1f5f04f}, declara inconclusivo, embora argumente pela simplicidade do código; isso não autoriza convertê-lo em ``não''.
+\item \textbf{Omissão:} C17, GPT-OSS/P2, repetição 1, ID \path{59604397b751}, nega a necessidade de encadear transformações apesar das combinações reversíveis exigidas em P2.
+\end{itemize}
+
+FN relativo ao gabarito não implica que toda defesa de simplicidade esteja tecnicamente errada. Sob P1, o código pode não demonstrar a evolução explicitada em P2. Em C12 e C14, parte das negativas argumenta que consumidores fixos podem ser coordenados diretamente. A referência congelada permite comparação reprodutível, mas essa ambiguidade acompanha a interpretação. Os controles também não desafiam todas as situações em que uma recomendação excessiva poderia ocorrer.
+
+\textbf{Síntese de RQ3a.} Predominaram omissões e abstenções, especialmente para Observer sob P1. Não detecção, nome divergente e alternativa aceita são situações distintas, sem gravidade técnica automaticamente equivalente.
+
+\subsection{RQ3b: contexto e consistência}
+A comparação reúne 144 pares de mesmo cenário, modelo e repetição, 72 por modelo. Houve 27 mudanças de decisão de não acerto sob P1 para acerto sob P2: seis no Gemini e 21 no GPT-OSS; nenhuma no sentido inverso. No GPT-OSS, 15 transições foram de ``não'' para ``sim'' e seis de inconclusivo para ``sim''; os seis ganhos do Gemini foram de ``não'' para ``sim''. Os nomes dos padrões mudaram em 31 pares: nove no Gemini e 22 no GPT-OSS. Três mudanças do Gemini correspondem a Proxy para Decorator, elevando a coincidência estrita sem modificar a adequação já aceita.
+
+A Tabela~\ref{tab:consistencia} apresenta igualdade das três saídas por combinação. Gemini/P2 teve decisões e padrões idênticos em 24/24 cenários. GPT-OSS/P1 foi menos consistente: 16/24 para decisão e 15/24 para padrão. Consistência não significa correção: Gemini/P1 foi estável nas três negativas de C14, enquanto o gabarito esperava Observer. Uma trinca pode reproduzir a mesma divergência em todas as chamadas.
+
+\begin{table}[t]
+\centering
+\caption{Combinações com três rótulos idênticos. Há 24 trincas por condição, uma por cenário; inconclusivo permanece uma categoria.}
+\label{tab:consistencia}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Condição & Decisão igual 3/3 & Padrão igual 3/3 \\
+\midrule
+Gemini/P1 & 22/24 & 22/24 \\
+Gemini/P2 & 24/24 & 24/24 \\
+GPT-OSS/P1 & 16/24 & 15/24 \\
+GPT-OSS/P2 & 22/24 & 22/24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Síntese de RQ3b.} P2 esteve associado a mais decisões coincidentes e maior consistência. Como fornece requisitos adicionais, esses ganhos não isolam um efeito de redação nem estabelecem superioridade causal ou generalizável.
+
+\subsection{Discussão dos achados}
+A associação entre contexto e recuperação de oportunidades é compatível com Liu et al. \cite{liu}, mas os objetos diferem: aquele estudo examina refatorações gerais em projetos reais; aqui, quatro padrões em casos sintéticos. Informar que campanhas serão ampliadas ou interessados entram e saem de uma sessão fornece razões para abstrações ausentes em P1. O benefício de um padrão depende do contexto, em consonância com a refatoração orientada a padrões de Kerievsky \cite{kerievsky}.
+
+Separar detecção e seleção complementa estudos centrados em implementar estruturas solicitadas \cite{kim,zisa}. O diagnóstico pode ser o obstáculo mesmo quando a recomendação emitida é adequada. Isso é compatível com a distinção entre etapas cognitivas e implementação observada por Ampatzoglou et al. \cite{ampatzoglou}, sem comparar diretamente seus participantes aos modelos deste estudo. Christopoulou et al. \cite{christopoulou} mostram outra possibilidade: critérios de análise de código específicos para oportunidades de Strategy; não comparamos desempenho com essa ferramenta.
+
+A ausência de falsos positivos deve ser interpretada com os controles e os prompts que autorizam responder ``nenhum''. Kjellberg et al. \cite{kjellberg} examinam uma situação diferente, induzindo um padrão dispensável: aderência não demonstra julgamento sobre necessidade. Além disso, operações simples de soma, conversão e consulta podem facilitar a recusa neste corpus. Futuras avaliações devem incluir controles próximos dos positivos e com complexidade comparável.
+
+As alternativas Proxy mostram que a pertinência de uma recomendação não é apenas correspondência textual. A coexistência dos critérios estrito e com alternativas mantém a análise auditável, sem ampliar retrospectivamente o gabarito. O menor recall de Observer sob P1 não prova dificuldade universal com o padrão: seus quatro cenários dependem especialmente de requisitos de propagação e inscrição, mais explícitos em P2. Os resultados contribuem para avaliar a aplicação contextual de conhecimento de projeto reutilizável, sem demonstrar benefícios de refatorações não executadas.

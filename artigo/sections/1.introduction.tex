@@ -1,0 +1,18 @@
+\section{Introdução}
+\label{sec:introducao}
+
+Reúso de software envolve aproveitar ativos existentes na construção de novos sistemas, incluindo abstrações e conhecimento de projeto, além de código-fonte \cite{krueger,frakes}. O catálogo de Gamma et al. \cite{gamma} sistematiza esse conhecimento por meio dos padrões conhecidos como \textit{Gang of Four} (GoF): soluções recorrentes que descrevem problemas, estruturas e consequências de design orientado a objetos. Entretanto, reconhecer uma solução conhecida não basta para justificar sua aplicação. Em um sistema existente, a introdução de um padrão deve responder a uma necessidade concreta, pois abstrações antecipadas podem aumentar a complexidade sem benefício proporcional \cite{kerievsky}.
+
+O uso de inteligência artificial (IA), particularmente de modelos de linguagem de grande escala (do inglês, \textit{large language models}, LLMs), ampliou as possibilidades de assistência à compreensão e à transformação de código. Estudos investigam refatorações gerais \cite{liu}, implementação de padrões \cite{kim,zisa} e geração de soluções aderentes a um padrão solicitado \cite{kjellberg}. Essas tarefas diferem da decisão anterior: identificar se existe uma oportunidade, recomendar um padrão e justificar onde ele seria pertinente. Resultados sobre a implementação de uma solução não demonstram, por si, capacidade de reconhecer quando ela é necessária. Ampatzoglou et al. \cite{ampatzoglou} distinguem benefícios da assistência na implementação e dificuldades nas etapas cognitivas do diagnóstico.
+
+A lacuna investigada é a avaliação conjunta de identificação, recomendação e recusa de padrões desnecessários. Uma avaliação limitada a casos positivos ou a instruções que já nomeiam o padrão não esclarece se o modelo discrimina problemas de design de operações que não exigem abstrações adicionais. Este trabalho examina essa decisão em Java, sem solicitar código refatorado, por meio das seguintes questões de pesquisa:
+\begin{itemize}
+    \item \textbf{RQ1:} em que medida as LLMs identificam oportunidades e evitam recomendações desnecessárias?
+    \item \textbf{RQ2:} em que medida recomendam padrões adequados, nos locais corretos e com justificativas coerentes?
+    \item \textbf{RQ3a:} quais erros e divergências são mais frequentes?
+    \item \textbf{RQ3b:} como as decisões variam com o contexto do prompt e entre três repetições?
+\end{itemize}
+
+As contribuições são um corpus de 24 cenários Java com gabaritos e controles negativos; uma análise quantitativa de 288 respostas de dois modelos, dois prompts e três repetições; e uma avaliação humana detalhada de 96 respostas da primeira repetição. Os artefatos permitem separar recuperação de oportunidades, coincidência nominal do padrão e adequação com alternativas previamente aceitas. O estudo trata do reúso de conhecimento de projeto no diagnóstico; não mede implementação, preservação comportamental ou efeitos de refatorações sobre a qualidade do software.
+
+As Seções~\ref{sec:Background} e~\ref{sec:relacionados} apresentam a fundamentação e os trabalhos relacionados; as Seções~\ref{sec:Research-Method} e~\ref{sec:case} descrevem o método e a execução; a Seção~\ref{sec:results} responde às RQs; e as Seções~\ref{sec:threats} e~\ref{sec:conclusion} discutem limitações e conclusões.

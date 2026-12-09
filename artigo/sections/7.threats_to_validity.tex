@@ -1,0 +1,16 @@
+\section{Ameaças à validade}
+\label{sec:threats}
+
+\subsection{Validade de construção}
+Os gabaritos operacionalizam um julgamento de design, não uma verdade única. Nos positivos sob P1, a ausência de requisitos de evolução pode tornar uma negativa defensável, especialmente em C12 e C14; P2 acrescenta indícios que podem mudar a própria necessidade do padrão. Manter a referência congelada evita redefinir acertos após observar as saídas, mas não elimina esse descompasso. Proxy/C16 evidencia a diferença entre nome esperado e alternativa adequada. O denominador de localização exclui respostas sem recomendação positiva; 53/53 não mede a qualidade integral de todas as recomendações. Os controles podem ser simples demais para expor recomendações excessivas em código real.
+
+\subsection{Validade interna}
+Os próprios pesquisadores construíram os casos com auxílio do Codex e avaliaram as respostas; estruturas sintéticas podem explicitar excessivamente os padrões. Pré-anotações e pareceres de IA podem induzir os julgamentos. A equipe tem experiência limitada com padrões; a revisão não foi cega nem teve dupla avaliação independente. Não há medida de concordância interavaliadores, e as notas devem ser lidas com essa limitação. A inspeção de 22 casos foi dirigida a exceções, não uma amostra aleatória das repetições 2/3.
+
+A coleta usou APIs, opções de raciocínio, projetos e horários diferentes, com retomadas. Os registros permitem conferir parâmetros, mas não igualar a capacidade dos modelos ou garantir determinismo. O snapshot exato do coletor associado a oito respostas GPT-OSS de C01--C04, repetição 1, não foi localizado no histórico consultado. Os textos, requisições e metadados foram preservados e auditados; a lacuna limita a reprodução dessa versão da infraestrutura, sem evidência de alteração dos dados. Os hashes atuais de dois scripts diferem dos snapshots do congelamento, enquanto códigos Java, prompts e gabaritos permanecem coincidentes.
+
+\subsection{Validade externa}
+Os 24 exemplos autocontidos não representam a diversidade de sistemas reais, suas dependências, histórico ou restrições de manutenção. Somente quatro padrões e dois modelos específicos foram avaliados; resultados não sustentam rankings gerais. As 96 avaliações qualitativas da primeira repetição não descrevem a variabilidade de todas as 288 justificativas. Como nenhuma transformação foi implementada, não há evidência de preservação comportamental ou de ganhos de qualidade após refatoração.
+
+\subsection{Validade de conclusão}
+As três respostas de uma mesma combinação compartilham o cenário e não são novos casos independentes. Adotaram-se contagens e proporções descritivas, sem inferência estatística baseada em 288 cenários. Precisão de 100\% reflete ausência observada de falsos positivos e não elimina omissões; consistência não equivale a correção. Os critérios estrito e com alternativas e os denominadores com abstenções foram mantidos separados para evitar conclusões baseadas em métricas incompatíveis.

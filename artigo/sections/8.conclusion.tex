@@ -1,0 +1,8 @@
+\section{Conclusão e trabalhos futuros}
+\label{sec:conclusion}
+
+Este estudo examinou a identificação e a recomendação de padrões GoF em 24 cenários Java, sob dois modelos, dois prompts e três repetições. Para \textbf{RQ1}, as 288 respostas apresentaram 161 detecções em 192 oportunidades, 25 falsos negativos, seis abstenções e nenhum falso positivo nas 96 respostas de controle. Para \textbf{RQ2}, 157 recomendações coincidiram estritamente com o padrão e 160 foram adequadas incluindo Proxy/C16; as 96 avaliações humanas da primeira repetição atribuíram nota máxima a 81 justificativas e julgaram corretas as 53 localizações aplicáveis.
+
+Quanto à \textbf{RQ3a}, predominaram omissões, e Observer foi a família de menor recall sob P1 em ambos os modelos; Strategy e Factory Method foram integralmente detectados sob P2. Para \textbf{RQ3b}, houve 27 transições favoráveis a P2, sem perdas pareadas, e maior consistência de decisões nas condições contextualizadas. Esses achados se limitam à referência e aos exemplos avaliados: P2 acrescenta requisitos, e a avaliação qualitativa não teve dupla revisão independente.
+
+O corpus Java e seus gabaritos, controles e registros rastreáveis são contribuições para investigar o reúso de conhecimento de projeto na etapa anterior à refatoração. As LLMs podem apoiar esse diagnóstico, mas a decisão depende da necessidade de abstração e das alternativas do contexto. Não se demonstraram superioridade geral de modelos, correção de código refatorado ou efeitos sobre qualidade. Trabalhos futuros devem utilizar casos de sistemas reais, controles mais desafiadores e avaliações humanas independentes, além de distinguir recomendação de implementação.

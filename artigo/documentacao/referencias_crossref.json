@@ -1,0 +1,918 @@
+{
+  "krueger": {
+    "DOI": "10.1145/130844.130856",
+    "title": [
+      "Software reuse"
+    ],
+    "author": [
+      {
+        "given": "Charles W.",
+        "family": "Krueger",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Computer Science, G'arnegie Mellon University, Pittsburgh, Pennsylvania"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "ACM Computing Surveys"
+    ],
+    "volume": "24",
+    "issue": "2",
+    "page": "131-183",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          1992,
+          6
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1145/130844.130856",
+    "link": [
+      {
+        "URL": "https://dl.acm.org/doi/10.1145/130844.130856",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://dl.acm.org/doi/pdf/10.1145/130844.130856",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  "frakes": {
+    "DOI": "10.1109/tse.2005.85",
+    "title": [
+      "Software reuse research: status and future"
+    ],
+    "author": [
+      {
+        "given": "W.B.",
+        "family": "Frakes",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "family": "Kyo Kang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Software Engineering"
+    ],
+    "volume": "31",
+    "issue": "7",
+    "page": "529-536",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2005,
+          7
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1109/tse.2005.85",
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx5/32/32074/01492369.pdf?arnumber=1492369",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  "ampatzoglou": {
+    "DOI": "10.1016/j.jss.2026.112862",
+    "title": [
+      "AI-assisted code refactoring: Where can it be helpful and where do humans outperform it?"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-5764-7302",
+        "authenticated-orcid": false,
+        "given": "Apostolos",
+        "family": "Ampatzoglou",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2638-6410",
+        "authenticated-orcid": false,
+        "given": "Elvira-Maria",
+        "family": "Arvanitou",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0003-1895-2173",
+        "authenticated-orcid": false,
+        "given": "Stavros",
+        "family": "Almpanopoulos",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3061-7864",
+        "authenticated-orcid": false,
+        "given": "Nikolaos",
+        "family": "Mittas",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5381-8418",
+        "authenticated-orcid": false,
+        "given": "Alexander",
+        "family": "Chatzigeorgiou",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Journal of Systems and Software"
+    ],
+    "volume": "238",
+    "issue": null,
+    "page": "112862",
+    "article-number": "112862",
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          8
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1016/j.jss.2026.112862",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0164121226000956?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0164121226000956?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ]
+  },
+  "kim": {
+    "DOI": "10.1016/j.jss.2025.112519",
+    "title": [
+      "Comparative analysis of design pattern implementation validity in LLM-based code refactoring"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-7133-9111",
+        "authenticated-orcid": false,
+        "given": "Dae-Kyoo",
+        "family": "Kim",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Journal of Systems and Software"
+    ],
+    "volume": "230",
+    "issue": null,
+    "page": "112519",
+    "article-number": "112519",
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          12
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1016/j.jss.2025.112519",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0164121225001876?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0164121225001876?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ]
+  },
+  "kjellberg": {
+    "DOI": "10.1145/3803846.3807469",
+    "title": [
+      "Strategies for Guiding LLMs to Use Software Design Patterns: A Case of Singleton"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0009-0006-4330-2385",
+        "authenticated-orcid": false,
+        "given": "Viktor",
+        "family": "Kjellberg",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Departement of Computer Science and Engineering, University of Gothenburg and Chalmers University of Technology, Gothenburg, Sweden"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5385-0381",
+        "authenticated-orcid": false,
+        "given": "Farnaz",
+        "family": "Fotrousi",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Departement of Computer Science and Engineering, University of Gothenburg and Chalmers University of Technology, Gothenburg, Sweden"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9052-0864",
+        "authenticated-orcid": false,
+        "given": "Miroslaw",
+        "family": "Staron",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Departement of Computer Science and Engineering, University of Gothenburg and Chalmers University of Technology, Gothenburg, Sweden"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Proceedings of the 22nd International Conference on Predictive Models and Data Analytics in Software Engineering"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "91-100",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          5
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1145/3803846.3807469",
+    "link": null
+  },
+  "liu": {
+    "DOI": "10.1007/s10515-025-00500-0",
+    "title": [
+      "Exploring the potential of general purpose LLMs in automated software refactoring: an empirical study"
+    ],
+    "author": [
+      {
+        "given": "Bo",
+        "family": "Liu",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yanjie",
+        "family": "Jiang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yuxia",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nan",
+        "family": "Niu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Guangjie",
+        "family": "Li",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hui",
+        "family": "Liu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Automated Software Engineering"
+    ],
+    "volume": "32",
+    "issue": "1",
+    "page": null,
+    "article-number": "26",
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          3,
+          1
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1007/s10515-025-00500-0",
+    "link": [
+      {
+        "URL": "https://link.springer.com/content/pdf/10.1007/s10515-025-00500-0.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://link.springer.com/article/10.1007/s10515-025-00500-0/fulltext.html",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://link.springer.com/content/pdf/10.1007/s10515-025-00500-0.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  "christopoulou": {
+    "DOI": "10.1016/j.infsof.2012.05.004",
+    "title": [
+      "Automated refactoring to the Strategy design pattern"
+    ],
+    "author": [
+      {
+        "given": "Aikaterini",
+        "family": "Christopoulou",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "E.A.",
+        "family": "Giakoumakis",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Vassilis E.",
+        "family": "Zafeiris",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Vasiliki",
+        "family": "Soukara",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Information and Software Technology"
+    ],
+    "volume": "54",
+    "issue": "11",
+    "page": "1202-1214",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2012,
+          11
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1016/j.infsof.2012.05.004",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0950584912001024?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0950584912001024?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ]
+  },
+  "mens": {
+    "DOI": "10.1109/tse.2004.1265817",
+    "title": [
+      "A survey of software refactoring"
+    ],
+    "author": [
+      {
+        "given": "T.",
+        "family": "Mens",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "T.",
+        "family": "Tourwe",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Software Engineering"
+    ],
+    "volume": "30",
+    "issue": "2",
+    "page": "126-139",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2004,
+          2
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1109/tse.2004.1265817",
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx5/32/28308/01265817.pdf?arnumber=1265817",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  "wohlin": {
+    "DOI": "10.1007/978-3-642-29044-2",
+    "title": [
+      "Experimentation in Software Engineering"
+    ],
+    "author": [
+      {
+        "given": "Claes",
+        "family": "Wohlin",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Per",
+        "family": "Runeson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Martin",
+        "family": "Höst",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Magnus C.",
+        "family": "Ohlsson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Björn",
+        "family": "Regnell",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Anders",
+        "family": "Wesslén",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [],
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1007/978-3-642-29044-2",
+    "link": [
+      {
+        "URL": "http://link.springer.com/content/pdf/10.1007/978-3-642-29044-2.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "http://link.springer.com/content/pdf/10.1007/978-3-642-29044-2",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  "kitchenham": {
+    "DOI": "10.1109/tse.2002.1027796",
+    "title": [
+      "Preliminary guidelines for empirical research in software engineering"
+    ],
+    "author": [
+      {
+        "given": "B.A.",
+        "family": "Kitchenham",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Dept. of Comput. Sci., Keele Univ., UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "S.L.",
+        "family": "Pfleeger",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "L.M.",
+        "family": "Pickard",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "P.W.",
+        "family": "Jones",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "D.C.",
+        "family": "Hoaglin",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "K.",
+        "family": "El Emam",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "J.",
+        "family": "Rosenberg",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Software Engineering"
+    ],
+    "volume": "28",
+    "issue": "8",
+    "page": "721-734",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2002,
+          8
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1109/tse.2002.1027796",
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx5/32/22077/01027796.pdf?arnumber=1027796",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  "zisa": {
+    "DOI": "10.1109/saner67736.2026.00033",
+    "title": [
+      "Design Pattern-Based Code Refactoring with LLMs"
+    ],
+    "author": [
+      {
+        "given": "Bartolomeo",
+        "family": "Zisa",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "University of Pisa,Pisa,Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Lucia",
+        "family": "Passaro",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Pisa,Pisa,Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jacopo",
+        "family": "Soldani",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Pisa,Pisa,Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "2026 IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)"
+    ],
+    "volume": null,
+    "issue": null,
+    "page": "222-227",
+    "article-number": null,
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          3,
+          17
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1109/saner67736.2026.00033",
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx8/11576582/11576527/11576692.pdf?arnumber=11576692",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+\section{Execução e integridade dos dados}
+\label{sec:case}
+
+Os 24 programas foram verificados tecnicamente por compilação em Java 11 e execução de seus métodos \texttt{main}, conforme os registros do artefato. A matriz final contém 288 combinações únicas, 144 respostas por modelo e 96 por repetição. Não foram identificadas respostas vazias, truncamentos ou divergências de integridade. Oito registros históricos de erro do Gemini 2.5 foram mantidos fora da matriz, sem substituir respostas desfavoráveis. A coleta Gemini exigiu retomadas com diferentes projetos de API devido às cotas disponíveis; tentativas e configurações foram preservadas.
+
+A análise utiliza os JSONs individuais reais, as avaliações consolidadas e a conferência das repetições 2/3. Os CSVs de métricas e o relatório das 288 respostas foram gerados sem novas chamadas aos modelos. Os hashes de 431 arquivos de fonte foram conferidos antes e depois da análise. IDs completos permitem relacionar cada classificação ao texto original; os exemplos da Seção~\ref{sec:results} usam prefixos únicos, com o mapeamento integral nos artefatos. A aprovação dos cenários antes da coleta é distinta da avaliação posterior das respostas.

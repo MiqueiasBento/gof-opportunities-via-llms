@@ -1,0 +1,40 @@
+\section{Trabalhos relacionados}
+\label{sec:relacionados}
+
+\subsection{LLMs na identificação de oportunidades de refatoração}
+Liu et al. \cite{liu} investigaram ChatGPT e Gemini em 180 refatorações de 20 projetos Java, abrangendo operações de extração, incorporação e renomeação. A identificação espontânea foi limitada, enquanto informações adicionais sobre a transformação esperada ampliaram os acertos. O estudo distingue identificar oportunidades de produzir soluções, mas não avalia a seleção entre padrões GoF. Seu resultado motiva examinar o papel do contexto sem confundir instruções adicionais com evidência de superioridade geral de um modelo.
+
+Ampatzoglou et al. \cite{ampatzoglou} compararam desenvolvedores iniciantes com e sem assistência de IA em tarefas envolvendo padrões e princípios de projeto. A assistência favoreceu a implementação, enquanto o grupo sem IA apresentou vantagens em etapas cognitivas, como identificação do problema. O foco na atuação de desenvolvedores difere da avaliação direta de recomendações das LLMs realizada aqui.
+
+\subsection{LLMs na aplicação de padrões de projeto}
+Kim \cite{kim} avaliou implementações de padrões produzidas por LLMs em dois sistemas Java, utilizando especificações em lógica de predicados e métricas de conformidade. O objeto central é a validade da implementação, enquanto neste trabalho o diagnóstico e a recomendação são avaliados sem transformar o código.
+
+Zisa, Passaro e Soldani \cite{zisa} propuseram uma abordagem orientada a testes para introduzir um padrão informado em código existente, com comparação entre GPT-4o e Gemini 2.5 Flash Preview. Sua avaliação enfatiza instanciação do padrão e equivalência comportamental, em contraste com a decisão de aplicar ou não um padrão.
+
+Kjellberg, Fotrousi e Staron \cite{kjellberg} estudaram 13 LLMs em 164 tarefas Java, comparando estratégias para induzir o uso de \textit{Singleton}. As tarefas não exigiam esse padrão, mas o objetivo era medir aderência à estrutura solicitada e funcionalidade, não a recusa de abstrações dispensáveis. Essa distinção torna os controles negativos do presente experimento relevantes para avaliar pertinência, em vez de obediência à instrução de implementar um padrão.
+
+\subsection{Identificação automatizada para padrões}
+Christopoulou et al. \cite{christopoulou} desenvolveram um algoritmo para identificar condicionais candidatos a \textit{Strategy} e uma transformação integrada ao JDeodorant. A avaliação em projetos Java considera oportunidades identificadas e sua relevância segundo especialistas. A abordagem demonstra que a identificação pode ser operacionalizada por critérios específicos de análise de código; aqui, examinam-se quatro padrões e a capacidade de LLMs de recomendar ou rejeitar sua introdução.
+
+\subsection{Posicionamento deste trabalho}
+A Tabela~\ref{tab:trabalhos-relacionados} separa identificação, seleção e transformação. A indicação ``NR'' significa que não foi identificado, nas fontes consultadas, um protocolo de controles negativos voltado à recusa de padrões; não afirma que esses estudos desconheçam casos em que refatorações são desnecessárias. Este trabalho combina uma referência explícita de oportunidades com controles e duas condições de contexto, sem avaliar a qualidade de implementações refatoradas.
+
+\begin{table*}[t]
+\centering
+\caption{Escopo dos trabalhos relacionados. Identificação e execução são tarefas distintas; NR: controles negativos de pertinência não reportados nas fontes consultadas.}
+\label{tab:trabalhos-relacionados}
+\small
+\begin{tabularx}{\textwidth}{@{}p{.17\textwidth}XXXX@{}}
+\toprule
+Estudo & Identificação de oportunidades & Seleção do padrão & Execução de refatoração & Controles negativos \\
+\midrule
+Liu et al. \cite{liu} & Refatorações gerais & Não avalia GoF & Soluções de refatoração & NR \\
+Ampatzoglou et al. \cite{ampatzoglou} & Diagnóstico por desenvolvedores & Com ou sem apoio de IA & Sim & NR \\
+Kim \cite{kim} & Não é o foco da avaliação & Padrões-alvo avaliados & Sim, conformidade GoF & NR \\
+Zisa et al. \cite{zisa} & Não é o foco & Padrão informado & Sim, guiada por testes & NR \\
+Kjellberg et al. \cite{kjellberg} & Não é o foco & Singleton imposto & Geração de código, não refatoração & Padrão dispensável; recusa não avaliada \\
+Christopoulou et al. \cite{christopoulou} & Algoritmo para Strategy & Strategy predefinido & Sim & NR \\
+Este trabalho & Diagnóstico pela LLM & Até uma recomendação principal & Não & Oito cenários sem novo padrão \\
+\bottomrule
+\end{tabularx}
+\end{table*}

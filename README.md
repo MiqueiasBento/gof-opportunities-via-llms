@@ -1,3 +1,27 @@
+# Versão final do estudo — 09/12/2026
+
+O experimento completo contém **24 cenários Java e 288 respostas reais**. Os resultados de decisão/padrão abrangem as três repetições; localização e justificativa têm **96 avaliações humanas**, restritas à primeira repetição. Os 22 casos complementares foram conferidos, preservando as seis abstenções e a aceitação condicional de Proxy/C16.
+
+- [Artigo ACM revisado, PDF e compilação](artigo/README.md).
+- [Pacote de fontes para Overleaf](entrega/artigo_overleaf_2026-12-09.zip).
+- [Análise completa por RQ](analise/completa_288_2026-12-08/RELATORIO_288_RQs.md), com CSVs e figuras PDF/SVG/PNG.
+- [Avaliações humanas consolidadas](analise/avaliacao_final/avaliacao_humana.csv) e [conferência das repetições 2/3](analise/avaliacao_final/revisao_repeticoes_2_3.csv).
+
+## Reprodução local sem chamadas às APIs
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements_analise.txt
+python3 -m unittest discover -s tests -v
+python3 consolidar_avaliacao_final.py --verificar
+python3 analisar_experimento_completo.py --saida analise/reproducao_288
+```
+
+Use uma pasta de análise nova/vazia. O último comando audita os registros locais e bloqueia chamadas pelo adaptador de API; não executa coleta. Para compilar o artigo, consulte `artigo/README.md`. Os exemplos históricos de coleta abaixo são documentação do desenvolvimento e **não são necessários para reproduzir esta análise**. A revisão foi assistida e não teve dupla avaliação independente, conforme as limitações documentadas no artigo.
+
+## Histórico do desenvolvimento e instruções originais
+
 > **Atualização em 04/12/2026:** a equipe confirmou nesta conversa a aprovação humana de todos os cenários. Os estados anteriores abaixo são históricos. A versão aprovada e os parâmetros estão registrados em `analise/CONGELAMENTO_2026-12-04.json` (caminho a partir da raiz do repositório). O gabarito original do piloto foi preservado; sua aprovação está registrada no acompanhamento.
 
 # Piloto: identificação de oportunidades GoF por LLMs
